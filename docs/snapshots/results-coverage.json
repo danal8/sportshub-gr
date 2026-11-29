@@ -1,26 +1,12 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-11-29T10:55:17.440Z",
+  "checkedAt": "2026-11-29T19:02:08.278Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "bund-83249",
-          "competition": "bund",
-          "date": "2026-11-29",
-          "home": "SC Freiburg",
-          "away": "RB Leipzig"
-        },
-        {
-          "id": "bund-83248",
-          "competition": "bund",
-          "date": "2026-11-29",
-          "home": "TSG Hoffenheim",
-          "away": "FC Augsburg"
-        },
         {
           "id": "bund-83246",
           "competition": "bund",
@@ -30,7 +16,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 96
+      "finals": 98
     },
     {
       "competition": "cl",
@@ -149,17 +135,9 @@
     {
       "competition": "greece-basket",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "365-4761768",
-          "competition": "greece-basket",
-          "date": "2026-11-29",
-          "home": "Ισπανία",
-          "away": "Ελλάδα"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 7
+      "finals": 8
     },
     {
       "competition": "greece-football",
@@ -363,13 +341,6 @@
           "away": "Villarreal CF"
         },
         {
-          "id": "laliga-2026-11-29-Valencia CF-CA Osasuna-133",
-          "competition": "laliga",
-          "date": "2026-11-29",
-          "home": "Valencia CF",
-          "away": "CA Osasuna"
-        },
-        {
           "id": "laliga-2026-11-29-RCD Espanyol de Barcelona-Getafe CF-135",
           "competition": "laliga",
           "date": "2026-11-29",
@@ -382,17 +353,10 @@
           "date": "2026-11-29",
           "home": "Real Sociedad de Fútbol",
           "away": "Sevilla FC"
-        },
-        {
-          "id": "laliga-2026-11-29-RC Deportivo La Coruña-FC Barcelona-138",
-          "competition": "laliga",
-          "date": "2026-11-29",
-          "home": "RC Deportivo La Coruña",
-          "away": "FC Barcelona"
         }
       ],
       "sourceError": null,
-      "finals": 112
+      "finals": 114
     },
     {
       "competition": "ligue1",
@@ -427,20 +391,6 @@
           "away": "Stade Brestois 29"
         },
         {
-          "id": "ligue1-2026-11-29-AJ Auxerre-Olympique de Marseille-105",
-          "competition": "ligue1",
-          "date": "2026-11-29",
-          "home": "AJ Auxerre",
-          "away": "Olympique de Marseille"
-        },
-        {
-          "id": "ligue1-2026-11-29-Toulouse FC-Stade Rennais FC 1901-106",
-          "competition": "ligue1",
-          "date": "2026-11-29",
-          "home": "Toulouse FC",
-          "away": "Stade Rennais FC 1901"
-        },
-        {
           "id": "ligue1-2026-11-29-Olympique Lyonnais-AS Monaco FC-107",
           "competition": "ligue1",
           "date": "2026-11-29",
@@ -449,7 +399,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 101
+      "finals": 103
     },
     {
       "competition": "nations",
@@ -490,52 +440,9 @@
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "pl-86642",
-          "competition": "pl",
-          "date": "2026-11-29",
-          "home": "Everton FC",
-          "away": "FC Liverpool"
-        },
-        {
-          "id": "pl-86640",
-          "competition": "pl",
-          "date": "2026-11-29",
-          "home": "Brighton & Hove Albion",
-          "away": "Newcastle United FC"
-        },
-        {
-          "id": "pl-86641",
-          "competition": "pl",
-          "date": "2026-11-29",
-          "home": "Crystal Palace FC",
-          "away": "Hull City"
-        },
-        {
-          "id": "pl-86643",
-          "competition": "pl",
-          "date": "2026-11-29",
-          "home": "Fulham FC",
-          "away": "AFC Bournemouth"
-        },
-        {
-          "id": "pl-86648",
-          "competition": "pl",
-          "date": "2026-11-29",
-          "home": "Sunderland",
-          "away": "Tottenham Hotspur FC"
-        },
-        {
-          "id": "pl-86639",
-          "competition": "pl",
-          "date": "2026-11-29",
-          "home": "FC Arsenal",
-          "away": "Manchester City"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 114
+      "finals": 120
     },
     {
       "competition": "seriea",
@@ -547,13 +454,6 @@
           "date": "2026-11-23",
           "home": "Juventus FC",
           "away": "Venezia FC"
-        },
-        {
-          "id": "seriea-2026-11-29-US Sassuolo Calcio-SSC Napoli-120",
-          "competition": "seriea",
-          "date": "2026-11-29",
-          "home": "US Sassuolo Calcio",
-          "away": "SSC Napoli"
         },
         {
           "id": "seriea-2026-11-29-Cagliari Calcio-AC Milan-121",
@@ -570,29 +470,15 @@
           "away": "Juventus FC"
         },
         {
-          "id": "seriea-2026-11-29-AS Roma-AC Monza-123",
-          "competition": "seriea",
-          "date": "2026-11-29",
-          "home": "AS Roma",
-          "away": "AC Monza"
-        },
-        {
           "id": "seriea-2026-11-29-US Lecce-Atalanta BC-127",
           "competition": "seriea",
           "date": "2026-11-29",
           "home": "US Lecce",
           "away": "Atalanta BC"
-        },
-        {
-          "id": "seriea-2026-11-29-Udinese Calcio-ACF Fiorentina-128",
-          "competition": "seriea",
-          "date": "2026-11-29",
-          "home": "Udinese Calcio",
-          "away": "ACF Fiorentina"
         }
       ],
       "sourceError": null,
-      "finals": 123
+      "finals": 126
     },
     {
       "competition": "sl",
@@ -604,20 +490,6 @@
           "date": "2026-10-17",
           "home": "Atromitos",
           "away": "AEK"
-        },
-        {
-          "id": "sl-2026-11-29-Atromitos-Panathinaikos",
-          "competition": "sl",
-          "date": "2026-11-29",
-          "home": "Atromitos",
-          "away": "Panathinaikos"
-        },
-        {
-          "id": "sl-2026-11-29-OFI-Levadiakos",
-          "competition": "sl",
-          "date": "2026-11-29",
-          "home": "OFI",
-          "away": "Levadiakos"
         },
         {
           "id": "sl-2026-11-29-Aris Thessaloniki-Olympiakos Piraeus",
@@ -635,43 +507,14 @@
         }
       ],
       "sourceError": null,
-      "finals": 79
+      "finals": 81
     },
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl2-2627098",
-          "competition": "sl2",
-          "date": "2026-11-29",
-          "home": "ΕΛΛΑΣ ΣΥΡΟΥ",
-          "away": "ΑΕΛ NOVIBET"
-        },
-        {
-          "id": "sl2-2627104",
-          "competition": "sl2",
-          "date": "2026-11-29",
-          "home": "ΑΝΑΓ. ΚΑΡΔΙΤΣΑΣ",
-          "away": "ΟΛΥΜΠΙΑΚΟΣ Β'"
-        },
-        {
-          "id": "sl2-2627100",
-          "competition": "sl2",
-          "date": "2026-11-29",
-          "home": "ΠΑΝΙΩΝΙΟΣ",
-          "away": "ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ"
-        },
-        {
-          "id": "sl2-2627102",
-          "competition": "sl2",
-          "date": "2026-11-29",
-          "home": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
-          "away": "ΠΑΝΘΡΑΚΙΚΟΣ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 99
+      "finals": 103
     },
     {
       "competition": "volley-m",
@@ -698,24 +541,9 @@
     {
       "competition": "volley-w",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-88199",
-          "competition": "volley-w",
-          "date": "2026-11-29",
-          "home": "Π.Α.Ο.Κ. F&U",
-          "away": "Α.Σ.Π. Θέτις"
-        },
-        {
-          "id": "volley-88198",
-          "competition": "volley-w",
-          "date": "2026-11-29",
-          "home": "Παναθηναϊκός Α.Ο.",
-          "away": "Πανιώνιος Betsson"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 45
+      "finals": 47
     }
   ]
 }
