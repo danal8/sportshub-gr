@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-11-29T02:29:52.256Z",
+  "checkedAt": "2026-11-29T10:55:17.440Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -56,45 +56,9 @@
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "elite-10-ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ-ΓΣ ΣΟΦΑΔΩΝ ΒΙΚΟΣ COLA",
-          "competition": "elite",
-          "date": "2026-11-28",
-          "home": "ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ",
-          "away": "ΓΣ ΣΟΦΑΔΩΝ ΒΙΚΟΣ COLA"
-        },
-        {
-          "id": "elite-10-EVERTECH ΠΑΠΑΓΟΥ-ΜΕΓΑΡΑ ΟΝΕΧ BC",
-          "competition": "elite",
-          "date": "2026-11-28",
-          "home": "EVERTECH ΠΑΠΑΓΟΥ",
-          "away": "ΜΕΓΑΡΑ ΟΝΕΧ BC"
-        },
-        {
-          "id": "elite-10-ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ-ΑΟ ΑΜΥΝΤΑΣ",
-          "competition": "elite",
-          "date": "2026-11-28",
-          "home": "ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ",
-          "away": "ΑΟ ΑΜΥΝΤΑΣ"
-        },
-        {
-          "id": "elite-10-Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ-ΑΕΠΣ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ",
-          "competition": "elite",
-          "date": "2026-11-28",
-          "home": "Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ",
-          "away": "ΑΕΠΣ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ"
-        },
-        {
-          "id": "elite-10-ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ-ΑΕ ΨΥΧΙΚΟΥ",
-          "competition": "elite",
-          "date": "2026-11-28",
-          "home": "ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ",
-          "away": "ΑΕ ΨΥΧΙΚΟΥ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 74
+      "finals": 79
     },
     {
       "competition": "eurocup",
@@ -499,27 +463,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910048",
-          "competition": "nba",
-          "date": "2026-11-29",
-          "home": "Chicago Bulls",
-          "away": "Indiana Pacers"
-        },
-        {
-          "id": "nba-401910049",
-          "competition": "nba",
-          "date": "2026-11-29",
-          "home": "Milwaukee Bucks",
-          "away": "Oklahoma City Thunder"
-        },
-        {
-          "id": "nba-401910050",
-          "competition": "nba",
-          "date": "2026-11-29",
-          "home": "Houston Rockets",
-          "away": "Philadelphia 76ers"
-        },
-        {
           "id": "nba-401910054",
           "competition": "nba",
           "date": "2026-11-29",
@@ -542,7 +485,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 283
+      "finals": 286
     },
     {
       "competition": "pl",
@@ -713,18 +656,18 @@
           "away": "ΟΛΥΜΠΙΑΚΟΣ Β'"
         },
         {
-          "id": "sl2-2627102",
-          "competition": "sl2",
-          "date": "2026-11-29",
-          "home": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
-          "away": "ΠΑΝΘΡΑΚΙΚΟΣ"
-        },
-        {
           "id": "sl2-2627100",
           "competition": "sl2",
           "date": "2026-11-29",
           "home": "ΠΑΝΙΩΝΙΟΣ",
           "away": "ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ"
+        },
+        {
+          "id": "sl2-2627102",
+          "competition": "sl2",
+          "date": "2026-11-29",
+          "home": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
+          "away": "ΠΑΝΘΡΑΚΙΚΟΣ"
         }
       ],
       "sourceError": null,
