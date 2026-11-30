@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-11-30T10:17:40.397Z",
+  "checkedAt": "2026-11-30T23:18:27.978Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -34,17 +34,9 @@
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "elite-10-KERAKOLL ΑΓΕΧ-ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL",
-          "competition": "elite",
-          "date": "2026-11-30",
-          "home": "KERAKOLL ΑΓΕΧ",
-          "away": "ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 79
+      "finals": 80
     },
     {
       "competition": "eurocup",
@@ -339,17 +331,10 @@
           "date": "2026-11-22",
           "home": "Levante UD",
           "away": "Elche CF"
-        },
-        {
-          "id": "laliga-2026-11-29-RCD Espanyol de Barcelona-Getafe CF-135",
-          "competition": "laliga",
-          "date": "2026-11-29",
-          "home": "RCD Espanyol de Barcelona",
-          "away": "Getafe CF"
         }
       ],
       "sourceError": null,
-      "finals": 115
+      "finals": 116
     },
     {
       "competition": "ligue1",
@@ -397,14 +382,72 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "nba-401910061",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Charlotte Hornets",
+          "away": "Washington Wizards"
+        },
+        {
+          "id": "nba-401910062",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Detroit Pistons",
+          "away": "Denver Nuggets"
+        },
+        {
+          "id": "nba-401910063",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Brooklyn Nets",
+          "away": "Oklahoma City Thunder"
+        },
+        {
+          "id": "nba-401910064",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Houston Rockets",
+          "away": "Los Angeles Lakers"
+        },
+        {
+          "id": "nba-401910066",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Milwaukee Bucks",
+          "away": "San Antonio Spurs"
+        },
+        {
+          "id": "nba-401910065",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Dallas Mavericks",
+          "away": "Boston Celtics"
+        },
+        {
+          "id": "nba-401910067",
+          "competition": "nba",
+          "date": "2026-12-01",
+          "home": "Sacramento Kings",
+          "away": "New Orleans Pelicans"
+        }
+      ],
       "sourceError": null,
       "finals": 296
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "pl-86653",
+          "competition": "pl",
+          "date": "2026-12-01",
+          "home": "Coventry City",
+          "away": "Ipswich Town"
+        }
+      ],
       "sourceError": null,
       "finals": 120
     },
@@ -418,24 +461,10 @@
           "date": "2026-11-23",
           "home": "Juventus FC",
           "away": "Venezia FC"
-        },
-        {
-          "id": "seriea-2026-11-29-Cagliari Calcio-AC Milan-121",
-          "competition": "seriea",
-          "date": "2026-11-29",
-          "home": "Cagliari Calcio",
-          "away": "AC Milan"
-        },
-        {
-          "id": "seriea-2026-11-29-US Lecce-Atalanta BC-127",
-          "competition": "seriea",
-          "date": "2026-11-29",
-          "home": "US Lecce",
-          "away": "Atalanta BC"
         }
       ],
       "sourceError": null,
-      "finals": 127
+      "finals": 129
     },
     {
       "competition": "sl",
@@ -455,17 +484,9 @@
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl2-2627103",
-          "competition": "sl2",
-          "date": "2026-11-30",
-          "home": "ATHENS KALLITHEA",
-          "away": "ΖΑΚΥΝΘΟΣ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 103
+      "finals": 104
     },
     {
       "competition": "volley-m",
