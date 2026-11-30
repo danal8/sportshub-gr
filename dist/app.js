@@ -1,3 +1,4 @@
+import {volleyStandings} from './volley-standings.js';
 import{standingsTable}from'./standings-table.js?v=79';
 import{pointsAdjustment}from'./match-standings.js?v=83';
 import{sourceStatusText}from'./source-status.js?v=77';
@@ -151,6 +152,7 @@ function render(){
 }
 function renderTable(c){
  const meta=state.meta,football=c.sport==='football';let rows=meta?.standings||[],computed=false;
+ if(!rows.length&&c.id==='volley-m'){rows=volleyStandings(state.matches);computed=true;}
  if(!rows.length&&((c.file&&!['pl','laliga'].includes(c.id))||c.id==='sl')&&state.matches.length){rows=calculateTable(state.matches,athensDay());computed=true;}
  if(!rows.length){$('view').innerHTML=empty('Δεν υπάρχει διαθέσιμη βαθμολογία',c.note||'Δεν έχει συνδεθεί πηγή για αυτή τη σεζόν.',c.ranking||c.url);return;}
  if(meta?.standingsSource)$('source-note').innerHTML+=`<br>${link(meta.standingsSource,'Πηγή κατάταξης')}`;
