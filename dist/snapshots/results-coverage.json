@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-11-30T01:16:37.341Z",
+  "checkedAt": "2026-11-30T10:06:17.484Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -397,52 +397,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910057",
-          "competition": "nba",
-          "date": "2026-11-30",
-          "home": "Toronto Raptors",
-          "away": "Denver Nuggets"
-        },
-        {
-          "id": "nba-401910056",
-          "competition": "nba",
-          "date": "2026-11-30",
-          "home": "New York Knicks",
-          "away": "Atlanta Hawks"
-        },
-        {
-          "id": "nba-401910055",
-          "competition": "nba",
-          "date": "2026-11-30",
-          "home": "Detroit Pistons",
-          "away": "Orlando Magic"
-        },
-        {
-          "id": "nba-401910058",
-          "competition": "nba",
-          "date": "2026-11-30",
-          "home": "Portland Trail Blazers",
-          "away": "New Orleans Pelicans"
-        },
-        {
-          "id": "nba-401910059",
-          "competition": "nba",
-          "date": "2026-11-30",
-          "home": "Golden State Warriors",
-          "away": "LA Clippers"
-        },
-        {
-          "id": "nba-401910060",
-          "competition": "nba",
-          "date": "2026-11-30",
-          "home": "Sacramento Kings",
-          "away": "Minnesota Timberwolves"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 290
+      "finals": 296
     },
     {
       "competition": "pl",
