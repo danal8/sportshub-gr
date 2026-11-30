@@ -1,22 +1,14 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-11-29T19:02:08.278Z",
+  "checkedAt": "2026-11-30T01:16:37.341Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "bund-83246",
-          "competition": "bund",
-          "date": "2026-11-29",
-          "home": "Borussia Dortmund",
-          "away": "Bayer 04 Leverkusen"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 98
+      "finals": 99
     },
     {
       "competition": "cl",
@@ -42,7 +34,15 @@
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "elite-10-KERAKOLL ΑΓΕΧ-ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL",
+          "competition": "elite",
+          "date": "2026-11-30",
+          "home": "KERAKOLL ΑΓΕΧ",
+          "away": "ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL"
+        }
+      ],
       "sourceError": null,
       "finals": 79
     },
@@ -334,11 +334,11 @@
           "away": "Real Betis Balompié"
         },
         {
-          "id": "laliga-2026-11-29-RC Celta de Vigo-Villarreal CF-130",
+          "id": "laliga-2026-11-22-Levante UD-Elche CF-129",
           "competition": "laliga",
-          "date": "2026-11-29",
-          "home": "RC Celta de Vigo",
-          "away": "Villarreal CF"
+          "date": "2026-11-22",
+          "home": "Levante UD",
+          "away": "Elche CF"
         },
         {
           "id": "laliga-2026-11-29-RCD Espanyol de Barcelona-Getafe CF-135",
@@ -346,17 +346,10 @@
           "date": "2026-11-29",
           "home": "RCD Espanyol de Barcelona",
           "away": "Getafe CF"
-        },
-        {
-          "id": "laliga-2026-11-29-Real Sociedad de Fútbol-Sevilla FC-136",
-          "competition": "laliga",
-          "date": "2026-11-29",
-          "home": "Real Sociedad de Fútbol",
-          "away": "Sevilla FC"
         }
       ],
       "sourceError": null,
-      "finals": 114
+      "finals": 115
     },
     {
       "competition": "ligue1",
@@ -389,17 +382,10 @@
           "date": "2026-10-31",
           "home": "FC Lorient",
           "away": "Stade Brestois 29"
-        },
-        {
-          "id": "ligue1-2026-11-29-Olympique Lyonnais-AS Monaco FC-107",
-          "competition": "ligue1",
-          "date": "2026-11-29",
-          "home": "Olympique Lyonnais",
-          "away": "AS Monaco FC"
         }
       ],
       "sourceError": null,
-      "finals": 103
+      "finals": 104
     },
     {
       "competition": "nations",
@@ -413,29 +399,50 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910054",
+          "id": "nba-401910057",
           "competition": "nba",
-          "date": "2026-11-29",
-          "home": "Cleveland Cavaliers",
-          "away": "Miami Heat"
+          "date": "2026-11-30",
+          "home": "Toronto Raptors",
+          "away": "Denver Nuggets"
         },
         {
-          "id": "nba-401910052",
+          "id": "nba-401910056",
           "competition": "nba",
-          "date": "2026-11-29",
-          "home": "San Antonio Spurs",
-          "away": "Boston Celtics"
+          "date": "2026-11-30",
+          "home": "New York Knicks",
+          "away": "Atlanta Hawks"
         },
         {
-          "id": "nba-401910051",
+          "id": "nba-401910055",
           "competition": "nba",
-          "date": "2026-11-29",
-          "home": "Memphis Grizzlies",
-          "away": "Los Angeles Lakers"
+          "date": "2026-11-30",
+          "home": "Detroit Pistons",
+          "away": "Orlando Magic"
+        },
+        {
+          "id": "nba-401910058",
+          "competition": "nba",
+          "date": "2026-11-30",
+          "home": "Portland Trail Blazers",
+          "away": "New Orleans Pelicans"
+        },
+        {
+          "id": "nba-401910059",
+          "competition": "nba",
+          "date": "2026-11-30",
+          "home": "Golden State Warriors",
+          "away": "LA Clippers"
+        },
+        {
+          "id": "nba-401910060",
+          "competition": "nba",
+          "date": "2026-11-30",
+          "home": "Sacramento Kings",
+          "away": "Minnesota Timberwolves"
         }
       ],
       "sourceError": null,
-      "finals": 286
+      "finals": 290
     },
     {
       "competition": "pl",
@@ -463,13 +470,6 @@
           "away": "AC Milan"
         },
         {
-          "id": "seriea-2026-11-29-Como 1907-Juventus FC-122",
-          "competition": "seriea",
-          "date": "2026-11-29",
-          "home": "Como 1907",
-          "away": "Juventus FC"
-        },
-        {
           "id": "seriea-2026-11-29-US Lecce-Atalanta BC-127",
           "competition": "seriea",
           "date": "2026-11-29",
@@ -478,7 +478,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 126
+      "finals": 127
     },
     {
       "competition": "sl",
@@ -490,29 +490,23 @@
           "date": "2026-10-17",
           "home": "Atromitos",
           "away": "AEK"
-        },
-        {
-          "id": "sl-2026-11-29-Aris Thessaloniki-Olympiakos Piraeus",
-          "competition": "sl",
-          "date": "2026-11-29",
-          "home": "Aris Thessaloniki",
-          "away": "Olympiakos Piraeus"
-        },
-        {
-          "id": "sl-2026-11-29-AEK-PAOK",
-          "competition": "sl",
-          "date": "2026-11-29",
-          "home": "AEK",
-          "away": "PAOK"
         }
       ],
       "sourceError": null,
-      "finals": 81
+      "finals": 83
     },
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "sl2-2627103",
+          "competition": "sl2",
+          "date": "2026-11-30",
+          "home": "ATHENS KALLITHEA",
+          "away": "ΖΑΚΥΝΘΟΣ"
+        }
+      ],
       "sourceError": null,
       "finals": 103
     },
