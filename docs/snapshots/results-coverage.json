@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-02T10:36:12.069Z",
+  "checkedAt": "2026-12-02T18:23:06.228Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -155,6 +155,62 @@
           "date": "2026-10-29",
           "home": "Βόλος Elabet",
           "away": "Ατρόμητος Αθηνών"
+        },
+        {
+          "id": "greek-cup-5-αεκ-αστερας",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "ΑΕΚ",
+          "away": "Αστέρας AKTOR"
+        },
+        {
+          "id": "greek-cup-5-καλαματα-παοκ",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "Καλαμάτα",
+          "away": "ΠΑΟΚ"
+        },
+        {
+          "id": "greek-cup-5-ολυμπιακος-παναθηναικος",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "Ολυμπιακός",
+          "away": "Παναθηναϊκός"
+        },
+        {
+          "id": "greek-cup-5-αρης-πανσερραικος",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "Άρης",
+          "away": "Πανσερραϊκός"
+        },
+        {
+          "id": "greek-cup-5-ατρομητος-νεστοςχρυσουπολης",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "Ατρόμητος",
+          "away": "Νέστος Χρυσούπολης"
+        },
+        {
+          "id": "greek-cup-5-οφη-βολος",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "ΟΦΗ",
+          "away": "Βόλος Elabet"
+        },
+        {
+          "id": "greek-cup-5-κηφισιαtutudeals-αελ",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "Κηφισιά TUTU DEALS",
+          "away": "ΑΕΛ Novibet"
+        },
+        {
+          "id": "greek-cup-5-νικηβολου-μαρκο",
+          "competition": "greek-cup",
+          "date": "2026-12-02",
+          "home": "Νίκη Βόλου",
+          "away": "Μαρκό"
         }
       ],
       "sourceError": null,
@@ -162,7 +218,15 @@
     },
     {
       "competition": "laliga",
-      "unmatchedResults": [],
+      "unmatchedResults": [
+        {
+          "id": "espn-401882698",
+          "competition": "laliga",
+          "date": "2026-12-02",
+          "home": "Real Sociedad",
+          "away": "Real Madrid"
+        }
+      ],
       "awaitingResults": [
         {
           "id": "laliga-2026-10-10-Rayo Vallecano de Madrid-Athletic Club-70",
