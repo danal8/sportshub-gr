@@ -29,3 +29,19 @@ test('Cup fixtures remain in season and TV archives; daily coverage follows its 
  }
  for(const m of season.matches.filter(m=>m.date>=daily.start&&m.date<=daily.end)){const d=dailySelection(daily,{season:'2026-27',date:m.date,competitionIDs:['greek-cup']});assert.ok(d.matches.some(x=>x.id===m.id),'Every Cup fixture inside the rolling range is published');}
 });
+test('EPO shared kickoff programme feeds all fifth-round matches into daily and TV views',async()=>{
+ const source='https://www.epo.gr/el/arthra/i-megali-ora-tis-league-phase-toy-superbet-kypelloy-elladas';
+ const article='<h1>Η μεγάλη ώρα του Superbet Κυπέλλου Ελλάδας</h1><p class="epo-cta">30 / 11 / 2026</p><div class="field--name-field-paragraph-text"><p>Αναλυτικά το πρόγραμμα της 5ης αγωνιστικής και οι τηλεοπτικές μεταδόσεις:</p><p><strong>Τετάρτη 2 Δεκεμβρίου | 19:00</strong></p><p><span>Ολυμπιακός – Παναθηναϊκός</span><br><span>«Γ. Καραϊσκάκης» | ΣΚΑΪ &amp; ΣΠΟΡ FM TV 4</span></p></div>';
+ const [derby]=parseCupSchedule(article,source);
+ assert.deepEqual([derby.date,derby.time,derby.round,derby.channel],['2026-12-02','19:00','League Phase · 5','ΣΚΑΪ & ΣΠΟΡ FM TV 4']);
+ const daily=JSON.parse(await readFile('docs/snapshots/daily-2026-27.json','utf8'));
+ const tv=JSON.parse(await readFile('docs/snapshots/tv-guide-2026-27.json','utf8'));
+ const broadcasts=selectTVGuide(tv,derby.date,'greek-cup').matches;
+ assert.equal(broadcasts.length,8);
+ assert.ok(broadcasts.some(m=>m.id==='tv-'+derby.id&&m.channel===derby.channel));
+ if(derby.date>=daily.start&&derby.date<=daily.end){
+  const games=dailySelection(daily,{season:'2026-27',date:derby.date,competitionIDs:['greek-cup']}).matches;
+  assert.equal(games.length,8);
+  assert.deepEqual(games.map(m=>m.id).sort(),broadcasts.map(m=>m.id.replace(/^tv-/,'')).sort());
+ }
+});
