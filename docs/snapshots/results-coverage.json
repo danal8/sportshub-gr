@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-01T11:57:31.475Z",
+  "checkedAt": "2026-12-02T10:36:12.069Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -384,22 +384,71 @@
       "unmatchedResults": [],
       "awaitingResults": [],
       "sourceError": null,
-      "finals": 303
+      "finals": 311
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86653",
+          "id": "pl-86652",
           "competition": "pl",
-          "date": "2026-12-01",
-          "home": "Coventry City",
-          "away": "Ipswich Town"
+          "date": "2026-12-02",
+          "home": "Chelsea FC",
+          "away": "Crystal Palace FC"
+        },
+        {
+          "id": "pl-86654",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "Hull City",
+          "away": "Nottingham Forest"
+        },
+        {
+          "id": "pl-86655",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "FC Liverpool",
+          "away": "Sunderland"
+        },
+        {
+          "id": "pl-86656",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "Manchester City",
+          "away": "Leeds United"
+        },
+        {
+          "id": "pl-86649",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "AFC Bournemouth",
+          "away": "Brighton & Hove Albion"
+        },
+        {
+          "id": "pl-86650",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "Aston Villa",
+          "away": "Everton FC"
+        },
+        {
+          "id": "pl-86651",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "Brentford F.C.",
+          "away": "FC Arsenal"
+        },
+        {
+          "id": "pl-86657",
+          "competition": "pl",
+          "date": "2026-12-02",
+          "home": "Newcastle United FC",
+          "away": "Manchester United FC"
         }
       ],
       "sourceError": null,
-      "finals": 120
+      "finals": 121
     },
     {
       "competition": "seriea",
@@ -443,13 +492,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "volley-m-6-34",
-          "competition": "volley-m",
-          "date": "2026-11-28",
-          "home": "Π.Α.Ο.Κ.",
-          "away": "Ολυμπιακός Σ.Φ.Π. ΟΝΕΧ"
-        },
-        {
           "id": "volley-m-6-35",
           "competition": "volley-m",
           "date": "2026-11-29",
@@ -458,7 +500,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 34
+      "finals": 35
     },
     {
       "competition": "volley-w",
