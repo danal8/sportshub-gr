@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-02T18:23:06.228Z",
+  "checkedAt": "2026-12-03T09:38:54.416Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -27,7 +27,57 @@
     {
       "competition": "el",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "E-149",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "Virtus Bologna",
+          "away": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "id": "E-148",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "Kosner Baskonia Vitoria-Gasteiz",
+          "away": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "id": "E-145",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "Real Madrid",
+          "away": "FC Barcelona"
+        },
+        {
+          "id": "E-143",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "FC Bayern Munich",
+          "away": "Paris Basketball"
+        },
+        {
+          "id": "E-141",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "Hapoel IBI Tel Aviv",
+          "away": "Armani Olimpia Milan"
+        },
+        {
+          "id": "E-144",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "Fenerbahce Tarfin Istanbul",
+          "away": "Crvena Zvezda Meridianbet Belgrade"
+        },
+        {
+          "id": "E-142",
+          "competition": "el",
+          "date": "2026-12-03",
+          "home": "Anadolu Efes Istanbul",
+          "away": "Valencia Basket"
+        }
+      ],
       "sourceError": null,
       "finals": 140
     },
@@ -47,22 +97,7 @@
     },
     {
       "competition": "europa",
-      "unmatchedResults": [
-        {
-          "id": "espn-401915520",
-          "competition": "europa",
-          "date": "2026-11-26",
-          "home": "RB Salzburg",
-          "away": "Ararat-Armenia"
-        },
-        {
-          "id": "espn-401915515",
-          "competition": "europa",
-          "date": "2026-11-26",
-          "home": "TSG Hoffenheim",
-          "away": "SK Sturm Graz"
-        }
-      ],
+      "unmatchedResults": [],
       "awaitingResults": [],
       "sourceError": null,
       "finals": 90
@@ -218,15 +253,7 @@
     },
     {
       "competition": "laliga",
-      "unmatchedResults": [
-        {
-          "id": "espn-401882698",
-          "competition": "laliga",
-          "date": "2026-12-02",
-          "home": "Real Sociedad",
-          "away": "Real Madrid"
-        }
-      ],
+      "unmatchedResults": [],
       "awaitingResults": [
         {
           "id": "laliga-2026-10-10-Rayo Vallecano de Madrid-Athletic Club-70",
@@ -398,7 +425,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 116
+      "finals": 118
     },
     {
       "competition": "ligue1",
@@ -448,71 +475,22 @@
       "unmatchedResults": [],
       "awaitingResults": [],
       "sourceError": null,
-      "finals": 311
+      "finals": 322
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86652",
+          "id": "pl-86658",
           "competition": "pl",
-          "date": "2026-12-02",
-          "home": "Chelsea FC",
-          "away": "Crystal Palace FC"
-        },
-        {
-          "id": "pl-86654",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "Hull City",
-          "away": "Nottingham Forest"
-        },
-        {
-          "id": "pl-86655",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "FC Liverpool",
-          "away": "Sunderland"
-        },
-        {
-          "id": "pl-86656",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "Manchester City",
-          "away": "Leeds United"
-        },
-        {
-          "id": "pl-86649",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "AFC Bournemouth",
-          "away": "Brighton & Hove Albion"
-        },
-        {
-          "id": "pl-86650",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "Aston Villa",
-          "away": "Everton FC"
-        },
-        {
-          "id": "pl-86651",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "Brentford F.C.",
-          "away": "FC Arsenal"
-        },
-        {
-          "id": "pl-86657",
-          "competition": "pl",
-          "date": "2026-12-02",
-          "home": "Newcastle United FC",
-          "away": "Manchester United FC"
+          "date": "2026-12-03",
+          "home": "Tottenham Hotspur FC",
+          "away": "Fulham FC"
         }
       ],
       "sourceError": null,
-      "finals": 121
+      "finals": 129
     },
     {
       "competition": "seriea",
