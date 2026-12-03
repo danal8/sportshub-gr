@@ -1,6 +1,6 @@
 import{sectionStatus}from'./source-status.js?v=77';
 import{isExplicitLive,broadcastDetails}from'./tv-meta.js?v=77';
-export function novaURL(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Μη έγκυρη ημερομηνία');return 'https://www.novasports.gr/wp-admin/admin-ajax.php?action=nova_get_template&template=tv-program/broadcast&dt='+date;}
+export function novaURL(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw Error('Μη έγκυρη ημερομηνία');return 'https://admin.novasports.gr/wp-admin/admin-ajax.php?action=nova_get_template&template=tv-program/broadcast&dt='+date;}
 const clean=s=>s.replace(/<[^>]*>/g,'').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&amp;|&#038;/g,'&').replace(/&nbsp;/g,' ').trim();
 export function parseNova(html,requestedDate){
  const stamp=html.match(/name="match-center-date"[^>]*value="(\d{2}-\d{2}-\d{4})"/)?.[1];
@@ -20,10 +20,19 @@ export function parseNova(html,requestedDate){
  }
  return{date:base,matches,source:novaURL(base),retrievedAt:new Date().toISOString(),notice:'Μόνο ρητά δηλωμένες ζωντανές μεταδόσεις Novasports.'};
 }
+// Nova's data endpoint does not allow the GitHub Pages origin. Actions fetch it
+// server-side; the browser reads the verified, date-specific Pages snapshot.
 export async function loadNova(date){
- try{const r=await fetch(novaURL(date),{cache:'no-store',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Nova HTTP '+r.status);const p=parseNova(await r.text(),date);p.sections={broadcasts:sectionStatus(null,{data:p.matches,source:p.source})};try{localStorage.setItem('sh-tv-'+date,JSON.stringify(p));}catch{}return p;}
- catch(error){try{const r=await fetch('./snapshots/tv-'+date+'.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(r.ok){const p=await r.json();if(p.date===date&&Array.isArray(p.matches))return{...p,fallback:error.message,sections:{...p.sections,broadcasts:sectionStatus(p.sections?.broadcasts,{data:p.matches,source:p.source,error:error.message})}};}}catch{}
-  try{const p=JSON.parse(localStorage.getItem('sh-tv-'+date));if(p?.date===date&&Array.isArray(p.matches))return{...p,fallback:error.message,sections:{...p.sections,broadcasts:sectionStatus(p.sections?.broadcasts,{data:p.matches,source:p.source,error:error.message})}};}catch{}throw error;
+ novaURL(date);
+ const key='sh-tv-'+date,valid=p=>p?.date===date&&Array.isArray(p.matches);
+ try{
+  const r=await fetch('./snapshots/tv-'+date+'.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if(!r.ok)throw Error('Nova snapshot HTTP '+r.status);
+  const p=await r.json();if(!valid(p))throw Error('Μη έγκυρο αποθηκευμένο πρόγραμμα Nova');
+  try{localStorage.setItem(key,JSON.stringify(p));}catch{}
+  return p;
+ }catch(error){
+  try{const p=JSON.parse(localStorage.getItem(key));if(valid(p))return{...p,fallback:error.message,sections:{...p.sections,broadcasts:sectionStatus(p.sections?.broadcasts,{data:p.matches,source:p.source,error:error.message})}};}catch{}
+  throw error;
  }
 }
-

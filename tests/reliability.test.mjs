@@ -6,8 +6,16 @@ test('TV parses date-specific AJAX fragments, excludes repeats, handles midnight
  const html='<div class="channel-title bold">Novasports Prime</div><div class="channel-program">'+broadcast('20:00','Α – Β (Ε)')+broadcast('22:00','Γ – Δ (Ζ)')+broadcast('01:00','Ε – Ζ (Z)')+'</div>';
  const p=parseNova(html,'2026-10-23');assert.equal(p.matches.length,2);assert.equal(p.matches[0].date,'2026-10-23');assert.equal(p.matches[1].date,'2026-10-24');assert.ok(novaURL('2026-10-23').endsWith('dt=2026-10-23'));assert.throws(()=>novaURL('../secret'));assert.throws(()=>parseNova('<input name="match-center-date" value="21-10-2026">'+html,'2026-10-23'));assert.throws(()=>parseNova('blocked','2026-10-23'));
 });
-test('TV CORS failure uses only the requested day snapshot and preserves actual check time',async()=>{
- const old=globalThis.fetch,urls=[];globalThis.fetch=async u=>{urls.push(u);if(u.startsWith('https:'))throw Error('CORS');return{ok:true,json:async()=>({date:'2026-10-23',matches:[],retrievedAt:'2026-10-21T00:00:00Z'})};};try{const p=await loadNova('2026-10-23');assert.equal(p.fallback,'CORS');assert.equal(p.retrievedAt,'2026-10-21T00:00:00Z');assert.equal(urls[1],'./snapshots/tv-2026-10-23.json');}finally{globalThis.fetch=old;}
+test('Nova uses the current endpoint for Actions but fetches only same-origin snapshots in browsers',async()=>{
+ assert.equal(new URL(novaURL('2026-10-23')).hostname,'admin.novasports.gr');
+ const old=globalThis.fetch,urls=[],retrievedAt='2026-10-21T00:00:00Z';
+ const sections={broadcasts:{status:'failed',error:'Nova 404',lastSuccessAt:retrievedAt}};
+ globalThis.fetch=async u=>{urls.push(u);return{ok:true,json:async()=>({date:'2026-10-23',matches:[],retrievedAt,sections})};};
+ try{
+  const p=await loadNova('2026-10-23');assert.equal(p.retrievedAt,retrievedAt);assert.deepEqual(p.sections,sections);
+  assert.deepEqual(urls,['./snapshots/tv-2026-10-23.json']);
+  await assert.rejects(loadNova('2026-10-24'),/Μη έγκυρο/);
+ }finally{globalThis.fetch=old;}
 });
 test('Women have complete same-origin season data and never require a CORS-blocked federation request',async()=>{
  const p=JSON.parse(await readFile(new URL('../dist/snapshots/volley-w-2026-27.json',import.meta.url)));assert.equal(p.season,'2026-27');assert.equal(p.matches.length,132);assert.equal(new Set(p.matches.map(m=>m.id)).size,132);assert.equal(new Set(p.matches.map(m=>m.round)).size,22);
