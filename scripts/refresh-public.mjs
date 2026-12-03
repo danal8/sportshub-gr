@@ -6,7 +6,7 @@ import{loadEuropeanLeague,preferCompleteFootballStandings,validSpanishLeague}fro
 import{readFile,writeFile}from'node:fs/promises';
 import{directProvider}from'../dist/direct.js';
 import{loadNBA}from'../dist/nba.js';
-import{parseNova,novaURL}from'../dist/tv.js';
+import{fetchNovaSchedule}from'./nova-tv-source.mjs';
 import{parseMen}from'./refresh-pages.mjs';
 const root=new URL('../dist/snapshots/',import.meta.url);
 export async function refreshPublic(){
@@ -20,8 +20,7 @@ export async function refreshPublic(){
  }catch(e){try{const file=new URL(id+'-2026-27.json',root),saved=JSON.parse(await readFile(file));saved.sections={...saved.sections,matches:sectionStatus(saved.sections?.matches,{data:saved.matches,source:saved.source,error:e.message}),...(saved.standingsSource?{standings:sectionStatus(saved.sections?.standings,{data:saved.standings,source:saved.standingsSource,error:e.message})}:{})};await writeFile(file,JSON.stringify(saved));}catch{}reports.push({id,ok:false,error:e.message});}}));
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  await Promise.all(Array.from({length:9},(_,i)=>i-1).map(async offset=>{const d=new Date(today+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+offset);const date=d.toISOString().slice(0,10);let previous;try{previous=JSON.parse(await readFile(new URL('tv-'+date+'.json',root)));}catch{}try{
-  const r=await fetch(novaURL(date),{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('Nova '+r.status);
-  const p=parseNova(await r.text(),date);p.sections={broadcasts:sectionStatus(previous?.sections?.broadcasts,{data:p.matches,previousData:previous?.matches,source:p.source})};await writeFile(new URL('tv-'+date+'.json',root),JSON.stringify(p));reports.push({id:'tv-'+date,ok:true,matches:p.matches.length});
+  const p=await fetchNovaSchedule(date,{today});p.sections={broadcasts:sectionStatus(previous?.sections?.broadcasts,{data:p.matches,previousData:previous?.matches,source:p.source})};await writeFile(new URL('tv-'+date+'.json',root),JSON.stringify(p));reports.push({id:'tv-'+date,ok:true,matches:p.matches.length});
  }catch(e){if(previous){previous.sections={...previous.sections,broadcasts:sectionStatus(previous.sections?.broadcasts,{data:previous.matches,source:previous.source,error:e.message})};await writeFile(new URL('tv-'+date+'.json',root),JSON.stringify(previous));}reports.push({id:'tv-'+date,ok:false,error:e.message,retained:!!previous,lastSuccessAt:previous?.sections?.broadcasts?.lastSuccessAt||null});}}));
  await writeFile(new URL('source-health.json',root),JSON.stringify({checkedAt:new Date().toISOString(),reports}));
  console.log(reports);
