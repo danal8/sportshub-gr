@@ -45,3 +45,36 @@ test('EPO shared kickoff programme feeds all fifth-round matches into daily and 
   assert.deepEqual(games.map(m=>m.id).sort(),broadcasts.map(m=>m.id.replace(/^tv-/,'')).sort());
  }
 });
+
+const roundResultsURL='https://www.epo.gr/el/arthra/superbet-kypello-elladas-i-proti-tetrada-tis-league-phase';
+const expectedRound5=[
+ ['Ολυμπιακός','Παναθηναϊκός',3,0],['ΑΕΚ','Αστέρας AKTOR',1,0],['Καλαμάτα','ΠΑΟΚ',2,2],
+ ['Ατρόμητος','Νέστος Χρυσούπολης',5,0],['Άρης','Πανσερραϊκός',2,0],['ΟΦΗ','Βόλος',2,1],
+ ['Κηφισιά','ΑΕΛ',1,0],['Νίκη Βόλου','Μαρκό',2,1],
+];
+const summaryArticle=(rows=expectedRound5)=>'<h1>Superbet Κύπελλο Ελλάδας: τελική κατάταξη</h1><p class="epo-cta">02 / 12 / 2026</p><div class="field--name-field-paragraph-text"><p><strong>Τα αποτελέσματα της 5ης και τελευταίας αγωνιστικής της League Phase:</strong></p>'+rows.map(([h,a,x,y])=>'<p>'+h+' -'+a+' '+x+'-'+y+'</p>').join('')+'</div>';
+const baseRound5=expectedRound5.map(([h,a],i)=>({id:'r5-'+i,home:h==='Κηφισιά'?'Κηφισιά TUTU DEALS':h,away:a==='ΑΕΛ'?'ΑΕΛ Novibet':a==='Βόλος'?'Βόλος Elabet':a,date:'2026-12-02',time:'19:00',round:'League Phase · 5',channel:'ΣΠΟΡ FM TV '+(i+1),score:null,scoreState:null}));
+const refreshWithSummary=(previous,rows)=>refreshGreekCup({previous:{matches:previous},fetchText:async u=>u===roundResultsURL?summaryArticle(rows):u===cupNewsURL?'':html});
+test('Official round recap fills all eight fifth-round scores without altering fixture IDs, times or channels',async()=>{
+ const p=await refreshWithSummary(baseRound5);
+ const round=p.matches.filter(m=>m.round==='League Phase · 5');
+ assert.equal(round.length,8);assert.equal(p.sections.matches.status,'ok');
+ for(const [i,m] of round.entries()){
+  assert.deepEqual([m.id,m.date,m.time,m.channel],[baseRound5[i].id,baseRound5[i].date,baseRound5[i].time,baseRound5[i].channel]);
+  assert.deepEqual(m.score,expectedRound5[i].slice(2));
+  assert.equal(m.scoreState,'final');assert.equal(m.scoreSource,roundResultsURL);
+ }
+});
+test('Incomplete or ambiguous round results are flagged without creating fixtures or overwriting conflicting scores',async()=>{
+ const p=await refreshWithSummary([...baseRound5.slice(0,7),{...baseRound5[7],score:[1,1],scoreState:'final'}]);
+ assert.equal(p.sections.matches.status,'failed');assert.match(p.sections.matches.error,/7\/8/);
+ assert.deepEqual(p.matches.find(m=>m.id==='r5-7').score,[1,1]);
+ const missingFixture=await refreshWithSummary(baseRound5.slice(0,7));
+ assert.equal(missingFixture.sections.matches.status,'failed');assert.match(missingFixture.sections.matches.error,/Δεν αντιστοιχίστηκε/);
+ assert.equal(missingFixture.matches.filter(m=>m.round==='League Phase · 5').length,7);
+});
+test('A partial official recap cannot be reported as a successful refresh',async()=>{
+ const p=await refreshWithSummary(baseRound5,expectedRound5.slice(0,7));
+ assert.equal(p.sections.matches.status,'failed');assert.match(p.sections.matches.error,/7\/8/);
+ assert.equal(p.matches.find(m=>m.id==='r5-7').score,null);
+});
