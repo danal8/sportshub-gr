@@ -1,12 +1,20 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-03T12:52:20.804Z",
+  "checkedAt": "2026-12-04T06:34:01.688Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "bund-83255",
+          "competition": "bund",
+          "date": "2026-12-04",
+          "home": "FC Bayern München",
+          "away": "SC Paderborn 07"
+        }
+      ],
       "sourceError": null,
       "finals": 99
     },
@@ -29,57 +37,29 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "E-149",
+          "id": "E-150",
           "competition": "el",
-          "date": "2026-12-03",
-          "home": "Virtus Bologna",
-          "away": "Partizan Mozzart Bet Belgrade"
+          "date": "2026-12-04",
+          "home": "Olympiacos Piraeus",
+          "away": "LDLC ASVEL Villeurbanne"
         },
         {
-          "id": "E-148",
+          "id": "E-147",
           "competition": "el",
-          "date": "2026-12-03",
-          "home": "Kosner Baskonia Vitoria-Gasteiz",
-          "away": "Maccabi Rapyd Tel Aviv"
+          "date": "2026-12-04",
+          "home": "Zalgiris Kaunas",
+          "away": "Dubai Basketball"
         },
         {
-          "id": "E-145",
+          "id": "E-146",
           "competition": "el",
-          "date": "2026-12-03",
-          "home": "Real Madrid",
-          "away": "FC Barcelona"
-        },
-        {
-          "id": "E-143",
-          "competition": "el",
-          "date": "2026-12-03",
-          "home": "FC Bayern Munich",
-          "away": "Paris Basketball"
-        },
-        {
-          "id": "E-141",
-          "competition": "el",
-          "date": "2026-12-03",
-          "home": "Hapoel IBI Tel Aviv",
-          "away": "Armani Olimpia Milan"
-        },
-        {
-          "id": "E-144",
-          "competition": "el",
-          "date": "2026-12-03",
-          "home": "Fenerbahce Tarfin Istanbul",
-          "away": "Crvena Zvezda Meridianbet Belgrade"
-        },
-        {
-          "id": "E-142",
-          "competition": "el",
-          "date": "2026-12-03",
-          "home": "Anadolu Efes Istanbul",
-          "away": "Valencia Basket"
+          "date": "2026-12-04",
+          "home": "Besiktas Fuzul Istanbul",
+          "away": "Panathinaikos AKTOR Athens"
         }
       ],
       "sourceError": null,
-      "finals": 140
+      "finals": 147
     },
     {
       "competition": "elite",
@@ -190,66 +170,10 @@
           "date": "2026-10-29",
           "home": "Βόλος Elabet",
           "away": "Ατρόμητος Αθηνών"
-        },
-        {
-          "id": "greek-cup-5-αεκ-αστερας",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "ΑΕΚ",
-          "away": "Αστέρας AKTOR"
-        },
-        {
-          "id": "greek-cup-5-καλαματα-παοκ",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "Καλαμάτα",
-          "away": "ΠΑΟΚ"
-        },
-        {
-          "id": "greek-cup-5-ολυμπιακος-παναθηναικος",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "Ολυμπιακός",
-          "away": "Παναθηναϊκός"
-        },
-        {
-          "id": "greek-cup-5-αρης-πανσερραικος",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "Άρης",
-          "away": "Πανσερραϊκός"
-        },
-        {
-          "id": "greek-cup-5-ατρομητος-νεστοςχρυσουπολης",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "Ατρόμητος",
-          "away": "Νέστος Χρυσούπολης"
-        },
-        {
-          "id": "greek-cup-5-οφη-βολος",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "ΟΦΗ",
-          "away": "Βόλος Elabet"
-        },
-        {
-          "id": "greek-cup-5-κηφισιαtutudeals-αελ",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "Κηφισιά TUTU DEALS",
-          "away": "ΑΕΛ Novibet"
-        },
-        {
-          "id": "greek-cup-5-νικηβολου-μαρκο",
-          "competition": "greek-cup",
-          "date": "2026-12-02",
-          "home": "Νίκη Βόλου",
-          "away": "Μαρκό"
         }
       ],
       "sourceError": null,
-      "finals": 6
+      "finals": 14
     },
     {
       "competition": "laliga",
@@ -475,22 +399,14 @@
       "unmatchedResults": [],
       "awaitingResults": [],
       "sourceError": null,
-      "finals": 322
+      "finals": 325
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "pl-86658",
-          "competition": "pl",
-          "date": "2026-12-03",
-          "home": "Tottenham Hotspur FC",
-          "away": "Fulham FC"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 129
+      "finals": 130
     },
     {
       "competition": "seriea",
