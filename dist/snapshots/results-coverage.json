@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-04T06:34:01.688Z",
+  "checkedAt": "2026-12-04T08:14:10.619Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -346,10 +346,17 @@
           "date": "2026-11-22",
           "home": "Levante UD",
           "away": "Elche CF"
+        },
+        {
+          "id": "laliga-2026-11-29-Levante UD-Real Racing Club de Santander-137",
+          "competition": "laliga",
+          "date": "2026-11-29",
+          "home": "Levante UD",
+          "away": "Real Racing Club de Santander"
         }
       ],
       "sourceError": null,
-      "finals": 118
+      "finals": 117
     },
     {
       "competition": "ligue1",
@@ -418,10 +425,17 @@
           "date": "2026-11-23",
           "home": "Juventus FC",
           "away": "Venezia FC"
+        },
+        {
+          "id": "seriea-2026-11-29-Venezia FC-Bologna FC 1909-126",
+          "competition": "seriea",
+          "date": "2026-11-29",
+          "home": "Venezia FC",
+          "away": "Bologna FC 1909"
         }
       ],
       "sourceError": null,
-      "finals": 129
+      "finals": 128
     },
     {
       "competition": "sl",
