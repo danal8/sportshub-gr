@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-05T04:36:25.176Z",
+  "checkedAt": "2026-12-05T05:39:35.084Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -566,17 +566,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401909451",
-          "competition": "nba",
-          "date": "2026-12-05",
-          "home": "Dallas Mavericks",
-          "away": "San Antonio Spurs"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 326
+      "finals": 327
     },
     {
       "competition": "pl",
