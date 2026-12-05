@@ -6,6 +6,19 @@ const clubs={MYK:['ΜΥΚΟΝΟΣBETSSONBC'],ARI:['ΑΡΗΣ'],LEF:['ΔΟΞΑΛΕ
 const code=n=>Object.keys(clubs).find(c=>clubs[c].some(v=>key(v)===key(n)));
 const text=s=>s.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
 const valid=s=>Array.isArray(s)&&s.length===2&&s.every(n=>Number.isInteger(n)&&n>=0&&n<300);
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function widgetDate(markup) {
+ const label = markup.match(/class\s*=\s*"spls_datefield">([^<]+)/)?.[1].trim();
+ const numeric = label?.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+ if (numeric) return `${numeric[3]}-${numeric[2]}-${numeric[1]}`;
+ const named = label?.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+ if (!named) return null;
+ const month = months.indexOf(named[2]) + 1;
+ if (!month) return null;
+ const date = `${named[3]}-${String(month).padStart(2, '0')}-${named[1].padStart(2, '0')}`;
+ const parsed = new Date(date);
+ return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === date ? date : null;
+}
 export function parseGblWidget(script,matches,{today,checkedAt=new Date().toISOString()}={}){
  const literal=script.match(/var html\s*=\s*("(?:[^"\\]|\\.)*")\s*;/)?.[1];if(!literal)throw Error('Missing ESAKE live data');
  const html=JSON.parse(literal),entries=[],unmatched=[];
@@ -15,7 +28,7 @@ export function parseGblWidget(script,matches,{today,checkedAt=new Date().toISOS
   if(!fid||!['Live','Final'].includes(state))continue;
   const teams=[...b.matchAll(/class="teamname">([^<]+)</g)].map(m=>text(m[1])),score=[...b.matchAll(/class="score[^>]*>([^<]*)</g)].map(m=>/^\d+$/.test(m[1].trim())?Number(m[1]):NaN);
   if(teams.length!==2||!valid(score)||state==='Final'&&(score[0]===score[1]||!score.some(Boolean)))continue;
-  const d=b.match(/class\s*=\s*"spls_datefield">\s*(\d{2})\/(\d{2})\/(\d{4})/),date=d?`${d[3]}-${d[2]}-${d[1]}`:state==='Live'?today:null;
+  const date=widgetDate(b)??(state==='Live'?today:null);
   if(!date)continue;
   const hits=matches.filter(m=>m.date===date&&code(m.home)===teams[0]&&code(m.away)===teams[1]);
   if(hits.length!==1){unmatched.push({date,teams,fid});continue;}

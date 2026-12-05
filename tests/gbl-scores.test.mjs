@@ -12,3 +12,14 @@ test('Official GBL fixture IDs match all live and final matches with verified se
  assert.equal(verifiedGblEntries({...payload,entries:[{...live,home:live.away,away:live.home}]},matches,Date.parse(at)).length,0);
  assert.equal(verifiedGblEntries({...payload,entries:[{...live,checkedAt:'2026-10-25T00:00:00Z'}]},matches,Date.parse(at)).length,0);
 });
+
+test('ESAKE final scores accept English month abbreviations and single-digit days', () => {
+ const fixture = matches.find(match => match.id === 'gbl-BD2162B8');
+ const decemberMatch = {...fixture, date: '2026-12-05'};
+ const updatedWidget = script.replaceAll('24\\/10\\/2026', '5 Dec 2026');
+ const {entries} = parseGblWidget(updatedWidget, [fixture, decemberMatch], {today: '2026-12-06'});
+ assert.equal(entries.length, 1);
+ assert.equal(entries[0].date, '2026-12-05');
+ assert.equal(entries[0].scoreState, 'final');
+ assert.deepEqual(entries[0].score, [65, 62]);
+});
