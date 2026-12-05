@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-04T23:52:40.177Z",
+  "checkedAt": "2026-12-05T04:36:25.176Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -426,6 +426,20 @@
           "away": "Elche CF"
         },
         {
+          "id": "laliga-2026-11-29-Elche CF-Club Atlético de Madrid-131",
+          "competition": "laliga",
+          "date": "2026-11-29",
+          "home": "Elche CF",
+          "away": "Club Atlético de Madrid"
+        },
+        {
+          "id": "laliga-2026-11-29-Real Betis Balompié-Rayo Vallecano de Madrid-132",
+          "competition": "laliga",
+          "date": "2026-11-29",
+          "home": "Real Betis Balompié",
+          "away": "Rayo Vallecano de Madrid"
+        },
+        {
           "id": "laliga-2026-11-29-Real Madrid CF-Deportivo Alavés-134",
           "competition": "laliga",
           "date": "2026-11-29",
@@ -438,10 +452,17 @@
           "date": "2026-11-29",
           "home": "Levante UD",
           "away": "Real Racing Club de Santander"
+        },
+        {
+          "id": "laliga-2026-11-29-Málaga CF-Athletic Club-139",
+          "competition": "laliga",
+          "date": "2026-11-29",
+          "home": "Málaga CF",
+          "away": "Athletic Club"
         }
       ],
       "sourceError": null,
-      "finals": 117
+      "finals": 114
     },
     {
       "competition": "ligue1",
@@ -547,13 +568,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401909450",
-          "competition": "nba",
-          "date": "2026-12-05",
-          "home": "Atlanta Hawks",
-          "away": "Philadelphia 76ers"
-        },
-        {
           "id": "nba-401909451",
           "competition": "nba",
           "date": "2026-12-05",
@@ -562,7 +576,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 325
+      "finals": 326
     },
     {
       "competition": "pl",
@@ -633,6 +647,20 @@
           "away": "Venezia FC"
         },
         {
+          "id": "seriea-2026-11-29-Frosinone Calcio-Parma Calcio 1913-124",
+          "competition": "seriea",
+          "date": "2026-11-29",
+          "home": "Frosinone Calcio",
+          "away": "Parma Calcio 1913"
+        },
+        {
+          "id": "seriea-2026-11-29-Torino FC-SS Lazio-125",
+          "competition": "seriea",
+          "date": "2026-11-29",
+          "home": "Torino FC",
+          "away": "SS Lazio"
+        },
+        {
           "id": "seriea-2026-11-29-Venezia FC-Bologna FC 1909-126",
           "competition": "seriea",
           "date": "2026-11-29",
@@ -648,7 +676,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 128
+      "finals": 126
     },
     {
       "competition": "sl",
