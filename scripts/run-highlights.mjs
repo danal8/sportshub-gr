@@ -1,4 +1,5 @@
-import{readFile,writeFile}from'node:fs/promises';import{execFileSync}from'node:child_process';
+import{readFile,writeFile}from'node:fs/promises';
+import{publishHighlightFile}from'./highlight-publication.mjs';
 import{retainHighlightIndex,highlightsHealth}from'./highlight-health.mjs';
 const file='dist/snapshots/highlights-2026-27.json',branch='gbl-live-data',name='highlights-2026-27.json';
 console.log('Starting independent highlights collection');
@@ -12,10 +13,6 @@ const health=highlightsHealth(matches,index);await writeFile(file,JSON.stringify
 console.log('HIGHLIGHTS HEALTH',JSON.stringify({status:health.status,sourceErrors:health.sourceErrors.length,unmatched:health.unmatchedVideos.length,awaiting:health.awaitingVideo.length}));
 if(health.unmatchedVideos.length)console.log('::warning::Published highlight videos need match reconciliation; see highlights-health.json');
 if(process.argv.includes('--publish'))for(const [path,payload]of [[name,index],['highlights-health.json',health]]){
- const endpoint=`repos/${process.env.GITHUB_REPOSITORY}/contents/${path}`;
- let published=false;for(let attempt=0;attempt<3;attempt++){
-  let sha;try{sha=JSON.parse(execFileSync('gh',['api',endpoint+'?ref='+branch],{encoding:'utf8',stdio:['pipe','pipe','pipe']})).sha;}catch{}
-  try{execFileSync('gh',['api','--method','PUT',endpoint,'--input','-'],{input:JSON.stringify({branch,message:'Refresh verified highlights and coverage',content:Buffer.from(JSON.stringify(payload)).toString('base64'),...(sha?{sha}:{})}),stdio:['pipe','pipe','pipe']});published=true;break;}catch(e){if(attempt===2)throw Error('Highlights publication failed after retry: '+path);}
- }
- if(!published)throw Error('Highlights publication was not completed: '+path);
+ publishHighlightFile({repository:process.env.GITHUB_REPOSITORY,branch,path,payload});
+ console.log('Published '+path);
 }
