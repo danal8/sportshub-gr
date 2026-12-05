@@ -5,7 +5,7 @@ import{sourceStatusText}from'./source-status.js?v=77';
 import{standingsCoverage}from'./standings-health.js?v=77';
 import{refreshNBAStandings}from'./nba.js?v=77';
 import{tvOnlyCompetitions}from'./tv-meta.js?v=77';
-import{loadTVGuide}from'./tv-guide.js?v=77';
+import{loadTVGuide,normalizeTVListing}from'./tv-guide.js?v=90';
 import{loadDailySchedule}from'./daily-schedule.js?v=77';
 import{savePreference}from'./preference-storage.js?v=77';
 import{FAVORITES_KEY,sanitizeFavorites,isFavorite,toggleFavorite,favoriteMatches}from'./fixture-favorites.js?v=77';
@@ -99,7 +99,7 @@ async function load(force=false){const request=++state.request,c=current(),seaso
    const show=()=>{if(request!==state.request)return;state.tvSources=feeds.map(id=>tvCache.get(tvKey(id))).filter(Boolean);state.matches=applyTVDetails(state.tvSources.flatMap(p=>p.matches).filter(m=>m.live&&m.date&&m.time&&m.channel&&(c.id==='all-tv'||m.competition===c.id)),tvDetailsCache.get(tvDate)?.entries||[]);};
    show();notify('Ενημέρωση…');
    const tasks=feeds.map(async id=>{try{const p=await(id==='nova'?loadNova(tvDate):loadProvider(id,season,{force}));if(request!==state.request)return;
-    const competition=competitions.find(x=>x.id===id);const matches=id==='nova'?p.matches:p.matches.filter(m=>m.date&&m.time&&m.channel).map(m=>({...m,id:'tv-'+m.id,competition:id,competitionLabel:competition.name,sportLabel:competition.sport==='football'?'Ποδόσφαιρο':competition.sport==='volleyball'?'Βόλεϊ':'Μπάσκετ',live:true,source:m.source||p.source}));
+    const competition=competitions.find(x=>x.id===id);const matches=id==='nova'?p.matches.map(normalizeTVListing):p.matches.filter(m=>m.date&&m.time&&m.channel).map(m=>({...m,id:'tv-'+m.id,competition:id,competitionLabel:competition.name,sportLabel:competition.sport==='football'?'Ποδόσφαιρο':competition.sport==='volleyball'?'Βόλεϊ':'Μπάσκετ',live:true,source:m.source||p.source}));
     rememberBadges(p,id);tvCache.set(tvKey(id),{...p,matches});show();
    }catch(error){if(request===state.request){state.tvErrors.push(id+': '+error.message);const old=tvCache.get(tvKey(id));if(old)tvCache.set(tvKey(id),{...old,fallback:error.message});}}});
    await Promise.allSettled(tasks);
