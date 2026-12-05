@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-05T07:38:06.224Z",
+  "checkedAt": "2026-12-05T14:43:30.528Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -255,7 +255,15 @@
     },
     {
       "competition": "laliga",
-      "unmatchedResults": [],
+      "unmatchedResults": [
+        {
+          "id": "espn-401882780",
+          "competition": "laliga",
+          "date": "2026-12-05",
+          "home": "Racing Santander",
+          "away": "Deportivo"
+        }
+      ],
       "awaitingResults": [
         {
           "id": "laliga-2026-10-10-Rayo Vallecano de Madrid-Athletic Club-70",
@@ -575,13 +583,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86662",
-          "competition": "pl",
-          "date": "2026-12-05",
-          "home": "Chelsea FC",
-          "away": "FC Liverpool"
-        },
-        {
           "id": "pl-86659",
           "competition": "pl",
           "date": "2026-12-05",
@@ -625,11 +626,19 @@
         }
       ],
       "sourceError": null,
-      "finals": 130
+      "finals": 131
     },
     {
       "competition": "seriea",
-      "unmatchedResults": [],
+      "unmatchedResults": [
+        {
+          "id": "espn-401874975",
+          "competition": "seriea",
+          "date": "2026-12-05",
+          "home": "Monza",
+          "away": "Como"
+        }
+      ],
       "awaitingResults": [
         {
           "id": "seriea-2026-11-23-Juventus FC-Venezia FC-119",
@@ -697,13 +706,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "sl2-2627105",
-          "competition": "sl2",
-          "date": "2026-12-05",
-          "home": "ΕΛΛΑΣ ΣΥΡΟΥ",
-          "away": "ASTERAS AKTOR Β'"
-        },
-        {
           "id": "sl2-2627111",
           "competition": "sl2",
           "date": "2026-12-05",
@@ -712,7 +714,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 104
+      "finals": 105
     },
     {
       "competition": "volley-m",
