@@ -5,6 +5,7 @@ import{collectVolleyResults}from'./volley-results.mjs';
 import{loadWomenResults}from'../dist/volley-scores.js';
 import{mergeResultUpdates}from'../dist/result-reconciliation.js';
 import{athensDay,shiftDay}from'../dist/core.js';
+import{reconcileVerifiedFixtures}from'../dist/verified-fixtures.js';
 const root=new URL('../dist/snapshots/',import.meta.url);
 export async function refreshVolley({fetchText,fetchJSON:fetchOverride}={}){
  const today=athensDay(),checkedAt=new Date().toISOString(),errors=[],entries=[];
@@ -12,7 +13,7 @@ export async function refreshVolley({fetchText,fetchJSON:fetchOverride}={}){
  await Promise.all(['volley-m','volley-w'].map(async id=>{
   const file=new URL(id+'-2026-27.json',root),p=JSON.parse(await readFile(file)),matches=p.matches.map(m=>({...m,competition:id}));
   if(id==='volley-m'){
-   const r=await collectVolleyResults(matches,{...(fetchText?{fetchText}:{})});p.matches=r.matches;errors.push(...r.errors.map(error=>({competition:id,error})));
+   const r=await collectVolleyResults(matches,{...(fetchText?{fetchText}:{})});p.matches=reconcileVerifiedFixtures(id,r.matches);errors.push(...r.errors.map(error=>({competition:id,error})));
   }else{
    const dates=[...new Set(matches.filter(m=>m.date&&m.date<=today&&m.date>=shiftDay(today,-14)&&m.scoreState!=='final').map(m=>m.date))];let updates=[];
    for(const date of dates){const r=await loadWomenResults(matches,date,{fetchJSON,checkedAt});updates.push(...r.entries);errors.push(...r.errors.map(error=>({competition:id,error})));}

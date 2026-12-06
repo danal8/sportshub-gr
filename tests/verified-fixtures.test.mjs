@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {reconcileVerifiedFixtures} from '../dist/verified-fixtures.js';
+import {volleyStandings} from '../dist/volley-standings.js';
+const snapshot=id=>JSON.parse(readFileSync(new URL('../dist/snapshots/'+id+'-2026-27.json',import.meta.url))).matches;
+test('schedule corrections preserve identities and prefer an upstream rescheduled fixture',()=>{
+ for(const [id,home,away,date,time] of [
+  ['ligue1','ES Troyes AC','Olympique Lyonnais','2026-12-06','16:00'],
+  ['ligue1','Stade Rennais FC 1901','Stade Brestois 29','2026-12-06','18:15'],
+  ['ligue1','Olympique de Marseille','OGC Nice','2026-12-06','21:45'],
+  ['sl','Olympiakos Piraeus','AEK','2026-12-23','20:00'],
+ ]){
+  const old={id:'old',round:13,home,away,date:'2026-12-05',time:null};
+  const fixed=reconcileVerifiedFixtures(id,[old])[0];
+  assert.deepEqual([fixed.id,fixed.date,fixed.time],['old',date,time]);
+  assert.deepEqual(reconcileVerifiedFixtures(id,[old,{...fixed,id:'upstream'}]).map(m=>m.id),['upstream']);
+  assert.deepEqual(reconcileVerifiedFixtures(id,[{...old,round:14}])[0].date,old.date);
+ }
+});
+test('all six verified volleyball finals update standings without overriding confirmed scores',()=>{
+ const old=snapshot('volley-m').map(m=>[37,39,40].some(n=>m.id==='volley-m-7-'+n)?{...m,scoreState:null,score:null}:m);
+ const matches=reconcileVerifiedFixtures('volley-m',old),round=matches.filter(m=>String(m.round)==='7');
+ assert.equal(round.length,6);
+ assert.ok(round.every(m=>m.scoreState==='final'));
+ assert.equal(volleyStandings(matches).find(t=>t.team==='Παναθηναϊκός Α.Ο.').played,7);
+ assert.deepEqual(reconcileVerifiedFixtures('volley-m',[{...round.find(m=>m.id==='volley-m-7-40'),score:[3,1]}])[0].score,[3,1]);
+ assert.deepEqual(reconcileVerifiedFixtures('volley-m',matches),matches);
+});
