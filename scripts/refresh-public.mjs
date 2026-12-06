@@ -7,11 +7,11 @@ import{readFile,writeFile}from'node:fs/promises';
 import{directProvider}from'../dist/direct.js';
 import{loadNBA}from'../dist/nba.js';
 import{fetchNovaSchedule}from'./nova-tv-source.mjs';
-import{parseMen}from'./refresh-pages.mjs';
+import{mergeOfficialMenSchedule}from'./men-volley-schedule.mjs';
 const root=new URL('../dist/snapshots/',import.meta.url);
 export async function refreshPublic(){
  const reports=[];
- try{const source='https://www.volleyleague.gr/index.php/season/2026-27/volley-league-2026-27',r=await fetch(source,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('ESAP '+r.status);const matches=parseMen(await r.text()),old=JSON.parse(await readFile(new URL('volley-m-2026-27.json',root)));for(const m of matches){const previous=old.matches.find(g=>g.home===m.home&&g.away===m.away&&g.round===m.round);m.homeBadge=previous?.homeBadge;m.awayBadge=previous?.awayBadge;}await writeFile(new URL('volley-m-2026-27.json',root),JSON.stringify(updatePayloadSections(preserveConfirmedResults({...old,matches,retrievedAt:new Date().toISOString()},old,'volley-m'),old)));reports.push({id:'volley-m',ok:true,matches:matches.length});}catch(e){reports.push({id:'volley-m',ok:false,error:e.message});}
+ try{const source='https://www.volleyleague.gr/index.php/season/2026-27/volley-league-2026-27',r=await fetch(source,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('ESAP '+r.status);const old=JSON.parse(await readFile(new URL('volley-m-2026-27.json',root))),matches=mergeOfficialMenSchedule(await r.text(),old.matches);await writeFile(new URL('volley-m-2026-27.json',root),JSON.stringify(updatePayloadSections(preserveConfirmedResults({...old,matches,retrievedAt:new Date().toISOString()},old,'volley-m'),old)));reports.push({id:'volley-m',ok:true,matches:matches.length});}catch(e){reports.push({id:'volley-m',ok:false,error:e.message});}
  await Promise.all(['sl','pl','bund','laliga','cl','europa','el','eurocup','volley-w','nba','seriea','ligue1'].map(async id=>{try{
   let old;try{old=JSON.parse(await readFile(new URL(id+'-2026-27.json',root)));}catch{}const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const p=['seriea','ligue1','laliga'].includes(id)?await loadEuropeanLeague(id):id==='nba'?await loadNBA({matches:old?.matches,full:old?.scheduleCheckedAt!==today}):await directProvider(id,'2026-27');if(id==='nba'&&!p.scheduleCheckedAt)p.scheduleCheckedAt=old?.scheduleCheckedAt;
