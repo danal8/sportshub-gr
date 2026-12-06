@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-06T03:10:57.330Z",
+  "checkedAt": "2026-12-06T04:31:50.281Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -719,13 +719,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "volley-m-6-35",
-          "competition": "volley-m",
-          "date": "2026-11-29",
-          "home": "Α.Ο.Π. Κηφισιάς",
-          "away": "Α.Ο.Καλαμάτα Affidea V.C"
-        },
-        {
           "id": "volley-m-7-37",
           "competition": "volley-m",
           "date": "2026-12-05",
@@ -748,7 +741,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 38
+      "finals": 39
     },
     {
       "competition": "volley-w",
