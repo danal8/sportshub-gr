@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-06T04:31:50.281Z",
+  "checkedAt": "2026-12-06T09:29:26.681Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -490,13 +490,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401909453",
-          "competition": "nba",
-          "date": "2026-12-06",
-          "home": "Portland Trail Blazers",
-          "away": "Memphis Grizzlies"
-        },
-        {
           "id": "nba-401937096",
           "competition": "nba",
           "date": "2026-12-06",
@@ -505,7 +498,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 328
+      "finals": 329
     },
     {
       "competition": "pl",
@@ -717,31 +710,9 @@
     {
       "competition": "volley-m",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-m-7-37",
-          "competition": "volley-m",
-          "date": "2026-12-05",
-          "home": "Ν.Ο.Π.Ε.Ρεθύμνου",
-          "away": "Ο.Φ.Η."
-        },
-        {
-          "id": "volley-m-7-39",
-          "competition": "volley-m",
-          "date": "2026-12-05",
-          "home": "Α.Ο.Φλοίσβος Members Paron",
-          "away": "Π.Α.Ο.Κ."
-        },
-        {
-          "id": "volley-m-7-40",
-          "competition": "volley-m",
-          "date": "2026-12-05",
-          "home": "Παναθηναϊκός Α.Ο.",
-          "away": "Πανιώνιος Betsson"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 39
+      "finals": 42
     },
     {
       "competition": "volley-w",
