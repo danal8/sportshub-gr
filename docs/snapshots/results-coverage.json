@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-05T22:02:02.664Z",
+  "checkedAt": "2026-12-06T03:10:57.330Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -177,15 +177,7 @@
     },
     {
       "competition": "laliga",
-      "unmatchedResults": [
-        {
-          "id": "espn-401882783",
-          "competition": "laliga",
-          "date": "2026-12-05",
-          "home": "Barcelona",
-          "away": "Celta Vigo"
-        }
-      ],
+      "unmatchedResults": [],
       "awaitingResults": [
         {
           "id": "laliga-2026-10-10-Rayo Vallecano de Madrid-Athletic Club-70",
@@ -412,13 +404,6 @@
           "away": "Real Betis Balompié"
         },
         {
-          "id": "laliga-2026-12-06-FC Barcelona-RC Celta de Vigo-145",
-          "competition": "laliga",
-          "date": "2026-12-06",
-          "home": "FC Barcelona",
-          "away": "RC Celta de Vigo"
-        },
-        {
           "id": "laliga-2026-12-06-Getafe CF-Valencia CF-146",
           "competition": "laliga",
           "date": "2026-12-06",
@@ -434,7 +419,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 117
+      "finals": 118
     },
     {
       "competition": "ligue1",
@@ -476,20 +461,6 @@
           "away": "Olympique Lyonnais"
         },
         {
-          "id": "ligue1-2026-12-05-AS Monaco FC-Angers SCO-109",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "AS Monaco FC",
-          "away": "Angers SCO"
-        },
-        {
-          "id": "ligue1-2026-12-05-Racing Club de Lens-Le Havre AC-110",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "Racing Club de Lens",
-          "away": "Le Havre AC"
-        },
-        {
           "id": "ligue1-2026-12-05-Olympique de Marseille-OGC Nice-112",
           "competition": "ligue1",
           "date": "2026-12-05",
@@ -502,24 +473,10 @@
           "date": "2026-12-05",
           "home": "Stade Rennais FC 1901",
           "away": "Stade Brestois 29"
-        },
-        {
-          "id": "ligue1-2026-12-05-RC Strasbourg Alsace-FC Lorient-115",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "RC Strasbourg Alsace",
-          "away": "FC Lorient"
-        },
-        {
-          "id": "ligue1-2026-12-05-Paris FC-Le Mans FC-116",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "Paris FC",
-          "away": "Le Mans FC"
         }
       ],
       "sourceError": null,
-      "finals": 106
+      "finals": 110
     },
     {
       "competition": "nations",
@@ -532,13 +489,6 @@
       "competition": "nba",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "nba-401909452",
-          "competition": "nba",
-          "date": "2026-12-06",
-          "home": "Detroit Pistons",
-          "away": "Boston Celtics"
-        },
         {
           "id": "nba-401909453",
           "competition": "nba",
@@ -555,19 +505,12 @@
         }
       ],
       "sourceError": null,
-      "finals": 327
+      "finals": 328
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "pl-86661",
-          "competition": "pl",
-          "date": "2026-12-05",
-          "home": "Brentford F.C.",
-          "away": "Manchester City"
-        },
         {
           "id": "pl-86663",
           "competition": "pl",
@@ -591,19 +534,11 @@
         }
       ],
       "sourceError": null,
-      "finals": 136
+      "finals": 137
     },
     {
       "competition": "seriea",
-      "unmatchedResults": [
-        {
-          "id": "espn-401874788",
-          "competition": "seriea",
-          "date": "2026-12-05",
-          "home": "Napoli",
-          "away": "Lecce"
-        }
-      ],
+      "unmatchedResults": [],
       "awaitingResults": [
         {
           "id": "seriea-2026-11-23-Juventus FC-Venezia FC-119",
@@ -681,17 +616,10 @@
           "date": "2026-12-06",
           "home": "Venezia FC",
           "away": "US Sassuolo Calcio"
-        },
-        {
-          "id": "seriea-2026-12-06-SSC Napoli-US Lecce-139",
-          "competition": "seriea",
-          "date": "2026-12-06",
-          "home": "SSC Napoli",
-          "away": "US Lecce"
         }
       ],
       "sourceError": null,
-      "finals": 128
+      "finals": 129
     },
     {
       "competition": "sl",
