@@ -3,6 +3,11 @@
 const lfp='https://ligue1.com/en/articles/l1_article_5979-programmation-tv-de-la-j13-a-la-j18';
 const olympiacos='https://www.olympiacos.org/en/vathmologies/super-league/';
 const dates={
+ seriea:[
+  ['14','Venezia FC','US Sassuolo Calcio','2026-12-06','2026-12-07','19:30','https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-14a'],
+  ['14','ACF Fiorentina','Cagliari Calcio','2026-12-06','2026-12-07','21:45','https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-14a'],
+ ],
+ laliga:[['15','Sevilla FC','Málaga CF','2026-12-06','2026-12-07','22:00','https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-15']],
  ligue1:[
   ['13','ES Troyes AC','Olympique Lyonnais','2026-12-05','2026-12-06','16:00',lfp],
   ['13','Stade Rennais FC 1901','Stade Brestois 29','2026-12-05','2026-12-06','18:15',lfp],

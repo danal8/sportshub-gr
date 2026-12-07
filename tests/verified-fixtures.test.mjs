@@ -27,3 +27,16 @@ test('all six verified volleyball finals update standings without overriding con
  assert.deepEqual(reconcileVerifiedFixtures('volley-m',[{...round.find(m=>m.id==='volley-m-7-40'),score:[3,1]}])[0].score,[3,1]);
  assert.deepEqual(reconcileVerifiedFixtures('volley-m',matches),matches);
 });
+test('Monday kickoffs do not appear in the Sunday results denominator',()=>{
+ for(const [id,round,home,away,time] of [
+  ['seriea',14,'Venezia FC','US Sassuolo Calcio','19:30'],
+  ['seriea',14,'ACF Fiorentina','Cagliari Calcio','21:45'],
+  ['laliga',15,'Sevilla FC','Málaga CF','22:00'],
+ ]){
+  const old={id:'fixture',round,home,away,date:'2026-12-06',time:null};
+  const fixed=reconcileVerifiedFixtures(id,[old])[0];
+  assert.deepEqual([fixed.id,fixed.date,fixed.time],['fixture','2026-12-07',time]);
+  const final={...old,scoreState:'final',score:[2,0]};
+  assert.deepEqual(reconcileVerifiedFixtures(id,[final]),[final]);
+ }
+});
