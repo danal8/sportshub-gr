@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-07T04:30:23.381Z",
+  "checkedAt": "2026-12-07T10:38:19.582Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -554,18 +554,18 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "sl2-2627110",
-          "competition": "sl2",
-          "date": "2026-12-07",
-          "home": "ΠΥΡΓΟΣ",
-          "away": "ATHENS KALLITHEA"
-        },
-        {
           "id": "sl2-2627109",
           "competition": "sl2",
           "date": "2026-12-07",
           "home": "ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ",
           "away": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ"
+        },
+        {
+          "id": "sl2-2627110",
+          "competition": "sl2",
+          "date": "2026-12-07",
+          "home": "ΠΥΡΓΟΣ",
+          "away": "ATHENS KALLITHEA"
         }
       ],
       "sourceError": null,
