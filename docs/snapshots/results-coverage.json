@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-07T10:38:19.582Z",
+  "checkedAt": "2026-12-07T17:17:13.416Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -36,13 +36,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "elite-11-ΑΣΑ ΚΟΡΟΙΒΟΣ-ΑΣΑ ΑΝΑΓΕΝΝΗΣΗ",
-          "competition": "elite",
-          "date": "2026-12-07",
-          "home": "ΑΣΑ ΚΟΡΟΙΒΟΣ",
-          "away": "ΑΣΑ ΑΝΑΓΕΝΝΗΣΗ"
-        },
-        {
           "id": "elite-11-ΜΕΓΑΡΑ ΟΝΕΧ BC-ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ",
           "competition": "elite",
           "date": "2026-12-07",
@@ -58,7 +51,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 84
+      "finals": 85
     },
     {
       "competition": "eurocup",
@@ -552,24 +545,9 @@
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl2-2627109",
-          "competition": "sl2",
-          "date": "2026-12-07",
-          "home": "ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ",
-          "away": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ"
-        },
-        {
-          "id": "sl2-2627110",
-          "competition": "sl2",
-          "date": "2026-12-07",
-          "home": "ΠΥΡΓΟΣ",
-          "away": "ATHENS KALLITHEA"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 110
+      "finals": 112
     },
     {
       "competition": "volley-m",
