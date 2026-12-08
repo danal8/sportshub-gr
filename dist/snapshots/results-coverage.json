@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-08T10:51:13.549Z",
+  "checkedAt": "2026-12-08T22:09:13.032Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -15,71 +15,71 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "cl-87478",
+          "id": "cl-87487",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "Villarreal CF",
-          "away": "Sabah"
+          "date": "2026-12-09",
+          "home": "Real Betis",
+          "away": "Como 1907"
         },
         {
-          "id": "cl-87479",
+          "id": "cl-87488",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "Viking",
-          "away": "Feyenoord Rotterdam"
+          "date": "2026-12-09",
+          "home": "Slovan Bratislava",
+          "away": "Shakhtar Donetsk"
         },
         {
-          "id": "cl-87480",
+          "id": "cl-87489",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "FC Barcelona",
-          "away": "Manchester City"
+          "date": "2026-12-09",
+          "home": "FC Arsenal",
+          "away": "Real Madrid"
         },
         {
-          "id": "cl-87481",
+          "id": "cl-87490",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "Aston Villa",
-          "away": "Paris St. Germain"
+          "date": "2026-12-09",
+          "home": "Borussia Dortmund",
+          "away": "Inter Mailand"
         },
         {
-          "id": "cl-87482",
+          "id": "cl-87491",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "FC Bayern München",
-          "away": "Slavia Prag"
+          "date": "2026-12-09",
+          "home": "PSV Eindhoven",
+          "away": "Atletico Madrid"
         },
         {
-          "id": "cl-87483",
+          "id": "cl-87492",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "SSC Napoli ",
-          "away": "FC Brügge"
+          "date": "2026-12-09",
+          "home": "FC Liverpool",
+          "away": "FC Porto"
         },
         {
-          "id": "cl-87484",
+          "id": "cl-87493",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "AS Rom",
-          "away": "Sporting CP"
+          "date": "2026-12-09",
+          "home": "RC Lens",
+          "away": "FK Bodö/Glimt"
         },
         {
-          "id": "cl-87485",
+          "id": "cl-87494",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "Manchester United FC",
-          "away": "RB Leipzig"
+          "date": "2026-12-09",
+          "home": "LASK",
+          "away": "Fenerbahçe SK"
         },
         {
-          "id": "cl-87486",
+          "id": "cl-87495",
           "competition": "cl",
-          "date": "2026-12-08",
-          "home": "AEK Athen",
-          "away": "Galatasaray Istanbul"
+          "date": "2026-12-09",
+          "home": "VfB Stuttgart",
+          "away": "Lille OSC"
         }
       ],
       "sourceError": null,
-      "finals": 90
+      "finals": 99
     },
     {
       "competition": "conference",
@@ -107,50 +107,85 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
+          "id": "U-136",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Maxima Roma",
+          "away": "Turk Telekom Ankara"
+        },
+        {
+          "id": "U-129",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Recoletas Salud San Pablo Burgos",
+          "away": "Aris Thessaloniki"
+        },
+        {
+          "id": "U-140",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Napoli Basketball",
+          "away": "Buducnost VOLI Podgorica"
+        },
+        {
+          "id": "U-135",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Umana Reyer Venice",
+          "away": "U-BT Cluj-Napoca"
+        },
+        {
+          "id": "U-132",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Hapoel Midtown Jerusalem",
+          "away": "Cedevita Olimpija Ljubljana"
+        },
+        {
+          "id": "U-143",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "ratiopharm ulm",
+          "away": "Kids&Us Manresa"
+        },
+        {
+          "id": "U-137",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Slask Wroclaw",
+          "away": "Dolomiti Energia Trento"
+        },
+        {
+          "id": "U-141",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Lietkabelis Panevezys",
+          "away": "Roma Basketball"
+        },
+        {
+          "id": "U-139",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Tofas Bursa",
+          "away": "Cosea JL Bourg-en-Bresse"
+        },
+        {
+          "id": "U-131",
+          "competition": "eurocup",
+          "date": "2026-12-09",
+          "home": "Riga Zelli",
+          "away": "Rostock Seawolves"
+        },
+        {
           "id": "U-133",
           "competition": "eurocup",
           "date": "2026-12-08",
           "home": "La Laguna Tenerife",
           "away": "London Lions"
-        },
-        {
-          "id": "U-130",
-          "competition": "eurocup",
-          "date": "2026-12-08",
-          "home": "Le Mans Sarthe Basket",
-          "away": "Baglietto Derthona Tortona"
-        },
-        {
-          "id": "U-144",
-          "competition": "eurocup",
-          "date": "2026-12-08",
-          "home": "PAOK Thessaloniki",
-          "away": "BOSNA BH Telecom Sarajevo"
-        },
-        {
-          "id": "U-138",
-          "competition": "eurocup",
-          "date": "2026-12-08",
-          "home": "Neptunas Klaipeda",
-          "away": "NINERS Chemnitz"
-        },
-        {
-          "id": "U-134",
-          "competition": "eurocup",
-          "date": "2026-12-08",
-          "home": "Siauliai Basketball",
-          "away": "Skyliners Frankfurt"
-        },
-        {
-          "id": "U-142",
-          "competition": "eurocup",
-          "date": "2026-12-08",
-          "home": "Bahcesehir College Istanbul",
-          "away": "Balkan Botevgrad"
         }
       ],
       "sourceError": null,
-      "finals": 128
+      "finals": 133
     },
     {
       "competition": "europa",
@@ -516,7 +551,22 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "nba-401937079",
+          "competition": "nba",
+          "date": "2026-12-09",
+          "home": "Atlanta Hawks",
+          "away": "Boston Celtics"
+        },
+        {
+          "id": "nba-401937080",
+          "competition": "nba",
+          "date": "2026-12-09",
+          "home": "Memphis Grizzlies",
+          "away": "San Antonio Spurs"
+        }
+      ],
       "sourceError": null,
       "finals": 340
     },
@@ -623,7 +673,15 @@
     {
       "competition": "volley-w",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "volley-88197",
+          "competition": "volley-w",
+          "date": "2026-12-09",
+          "home": "Ζ.Α.Ο.Ν.",
+          "away": "Ολυμπιακός Σ.Φ.Π."
+        }
+      ],
       "sourceError": null,
       "finals": 53
     }
