@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-08T22:09:13.032Z",
+  "checkedAt": "2026-12-09T06:44:25.470Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -175,17 +175,10 @@
           "date": "2026-12-09",
           "home": "Riga Zelli",
           "away": "Rostock Seawolves"
-        },
-        {
-          "id": "U-133",
-          "competition": "eurocup",
-          "date": "2026-12-08",
-          "home": "La Laguna Tenerife",
-          "away": "London Lions"
         }
       ],
       "sourceError": null,
-      "finals": 133
+      "finals": 134
     },
     {
       "competition": "europa",
@@ -503,7 +496,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 122
+      "finals": 120
     },
     {
       "competition": "ligue1",
@@ -551,24 +544,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401937079",
-          "competition": "nba",
-          "date": "2026-12-09",
-          "home": "Atlanta Hawks",
-          "away": "Boston Celtics"
-        },
-        {
-          "id": "nba-401937080",
-          "competition": "nba",
-          "date": "2026-12-09",
-          "home": "Memphis Grizzlies",
-          "away": "San Antonio Spurs"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 340
+      "finals": 342
     },
     {
       "competition": "pl",
