@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-09T06:44:25.470Z",
+  "checkedAt": "2026-12-09T21:48:04.995Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -14,20 +14,6 @@
       "competition": "cl",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "cl-87487",
-          "competition": "cl",
-          "date": "2026-12-09",
-          "home": "Real Betis",
-          "away": "Como 1907"
-        },
-        {
-          "id": "cl-87488",
-          "competition": "cl",
-          "date": "2026-12-09",
-          "home": "Slovan Bratislava",
-          "away": "Shakhtar Donetsk"
-        },
         {
           "id": "cl-87489",
           "competition": "cl",
@@ -79,7 +65,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 99
+      "finals": 101
     },
     {
       "competition": "conference",
@@ -107,78 +93,15 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "U-136",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Maxima Roma",
-          "away": "Turk Telekom Ankara"
-        },
-        {
           "id": "U-129",
           "competition": "eurocup",
           "date": "2026-12-09",
           "home": "Recoletas Salud San Pablo Burgos",
           "away": "Aris Thessaloniki"
-        },
-        {
-          "id": "U-140",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Napoli Basketball",
-          "away": "Buducnost VOLI Podgorica"
-        },
-        {
-          "id": "U-135",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Umana Reyer Venice",
-          "away": "U-BT Cluj-Napoca"
-        },
-        {
-          "id": "U-132",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Hapoel Midtown Jerusalem",
-          "away": "Cedevita Olimpija Ljubljana"
-        },
-        {
-          "id": "U-143",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "ratiopharm ulm",
-          "away": "Kids&Us Manresa"
-        },
-        {
-          "id": "U-137",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Slask Wroclaw",
-          "away": "Dolomiti Energia Trento"
-        },
-        {
-          "id": "U-141",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Lietkabelis Panevezys",
-          "away": "Roma Basketball"
-        },
-        {
-          "id": "U-139",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Tofas Bursa",
-          "away": "Cosea JL Bourg-en-Bresse"
-        },
-        {
-          "id": "U-131",
-          "competition": "eurocup",
-          "date": "2026-12-09",
-          "home": "Riga Zelli",
-          "away": "Rostock Seawolves"
         }
       ],
       "sourceError": null,
-      "finals": 134
+      "finals": 143
     },
     {
       "competition": "europa",
@@ -284,13 +207,6 @@
       "competition": "laliga",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "laliga-2026-10-10-Rayo Vallecano de Madrid-Athletic Club-70",
-          "competition": "laliga",
-          "date": "2026-10-10",
-          "home": "Rayo Vallecano de Madrid",
-          "away": "Athletic Club"
-        },
         {
           "id": "laliga-2026-10-25-Rayo Vallecano de Madrid-Elche CF-90",
           "competition": "laliga",
@@ -496,7 +412,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 120
+      "finals": 121
     },
     {
       "competition": "ligue1",
@@ -651,17 +567,9 @@
     {
       "competition": "volley-w",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-88197",
-          "competition": "volley-w",
-          "date": "2026-12-09",
-          "home": "Ζ.Α.Ο.Ν.",
-          "away": "Ολυμπιακός Σ.Φ.Π."
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 53
+      "finals": 54
     }
   ]
 }
