@@ -3,6 +3,7 @@
 const lfp='https://ligue1.com/en/articles/l1_article_5979-programmation-tv-de-la-j13-a-la-j18';
 const olympiacos='https://www.olympiacos.org/en/vathmologies/super-league/';
 const dates={
+ europa:[['6','NK Celje','Olympiakos Piräus','2026-12-10','2026-12-10','19:45','https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/']],
  seriea:[
   ['14','Venezia FC','US Sassuolo Calcio','2026-12-06','2026-12-07','19:30','https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-14a'],
   ['14','ACF Fiorentina','Cagliari Calcio','2026-12-06','2026-12-07','21:45','https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-14a'],
@@ -25,7 +26,7 @@ export function reconcileVerifiedFixtures(id,matches){
  const corrections=dates[id]||[];
  return matches.flatMap(m=>{
   for(const [round,home,away,wrong,date,time,scheduleSource] of corrections){
-   if(m.date!==wrong||!pair(m,round,home,away)||m.scoreState==='final')continue;
+   if(m.date!==wrong||!pair(m,round,home,away)||m.scoreState==='final'||(wrong===date&&m.time===time))continue;
    if(matches.some(other=>other!==m&&pair(other,round,home,away)&&other.date===date))return [];
    return [{...m,date,time,scheduleSource,provisional:false}];
   }

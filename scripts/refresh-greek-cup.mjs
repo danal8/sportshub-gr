@@ -25,7 +25,28 @@ export function parseCupSchedule(html,source){
   if(!m||!/^([01]\d|2[0-3]):[0-5]\d$/.test(m[1])||!/ΣΚΑΪ|ΣΠΟΡ\s*FM\s*TV|COSMOTE|ΕΡΤ|Novasports/i.test(m[5]))continue;
   const home=m[3],away=m[4];matches.push({id:'greek-cup-'+(round||date)+'-'+key(home)+'-'+key(away),home,away,date,time:m[1],round:round?'League Phase · '+round:'',venue:m[2],channel:m[5],source,score:null,scoreState:null});
  }
- return [...matches,...parseCupParagraphSchedule(html,source)];
+ return [...matches,...parseCupParagraphSchedule(html,source),...parsePlayoffSchedule(html,source,title)];
+}
+function parsePlayoffSchedule(html,source,title){
+ if(!/πρόγραμμα.*play[- ]offs/i.test(title))return[];
+ const body=html.match(/<div\b[^>]*class="[^"]*field--name-field-paragraph-text[^"]*"[^>]*>([\s\S]*?)<\/div>/i)?.[1]||'';
+ let date=null;
+ const matches=[];
+ for(const [,p] of body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)){
+  const s=clean(p);
+  const day=s.match(/^\S+\s+(\d{1,2})\s+(\S+)\s+(20\d{2})$/);
+  if(day){
+   const month=months.findIndex(m=>key(m)===key(day[2]))+1;
+   date=month?day[3]+'-'+String(month).padStart(2,'0')+'-'+day[1].padStart(2,'0'):null;
+   continue;
+  }
+  if(!date||!inSeason(date))continue;
+  const m=s.match(/^((?:[01]\d|2[0-3]):[0-5]\d):\s*(.+?)\s+[–—-]\s+(.+?)\s+\(([^()]+)\)\.?$/);
+  if(!m)continue;
+  const [,time,home,away,venue]=m;
+  matches.push({id:'greek-cup-playoffs-'+resultKey(home)+'-'+resultKey(away),home,away,date,time,round:'Play-offs',venue,channel:null,source,score:null,scoreState:null});
+ }
+ return matches;
 }
 function parseCupParagraphSchedule(html,source){
  const publication=html.match(/<p\b[^>]*class="[^"]*\bepo-cta\b[^"]*"[^>]*>\s*(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(20\d{2})/i);
