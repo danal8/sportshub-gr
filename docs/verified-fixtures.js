@@ -26,7 +26,13 @@ export function reconcileVerifiedFixtures(id,matches){
  const corrections=dates[id]||[];
  return matches.flatMap(m=>{
   for(const [round,home,away,wrong,date,time,scheduleSource] of corrections){
-   if(m.date!==wrong||!pair(m,round,home,away)||m.scoreState==='final'||(wrong===date&&m.time===time))continue;
+   if(m.date!==wrong||!pair(m,round,home,away))continue;
+   // A final locks the result, not a separately verified same-day kickoff.
+   if(wrong===date){
+    if(m.time===time)continue;
+    return [{...m,time,scheduleSource,provisional:false}];
+   }
+   if(m.scoreState==='final')continue;
    if(matches.some(other=>other!==m&&pair(other,round,home,away)&&other.date===date))return [];
    return [{...m,date,time,scheduleSource,provisional:false}];
   }

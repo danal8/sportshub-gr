@@ -40,3 +40,10 @@ test('Monday kickoffs do not appear in the Sunday results denominator',()=>{
   assert.deepEqual(reconcileVerifiedFixtures(id,[final]),[final]);
  }
 });
+test('official same-day kickoff survives collection of the Celje final',()=>{
+ const old={id:'europa-87865',round:'6',home:'NK Celje',away:'Olympiakos Piräus',date:'2026-12-10',time:'22:00',score:[1,1],scoreState:'final',scoreProvider:'ESPN'};
+ const [fixed]=reconcileVerifiedFixtures('europa',[old]);
+ assert.deepEqual(fixed,{...old,time:'19:45',scheduleSource:'https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/',provisional:false});
+ assert.deepEqual(reconcileVerifiedFixtures('europa',[fixed]),[fixed]);
+ assert.deepEqual(reconcileVerifiedFixtures('europa',[{...old,round:'7'}]),[{...old,round:'7'}]);
+});
