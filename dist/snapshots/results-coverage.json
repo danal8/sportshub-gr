@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-11T04:36:55.449Z",
+  "checkedAt": "2026-12-11T19:52:52.462Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -56,32 +56,17 @@
           "date": "2026-12-11",
           "home": "Panathinaikos AKTOR Athens",
           "away": "Olympiacos Piraeus"
-        },
-        {
-          "id": "E-156",
-          "competition": "el",
-          "date": "2026-12-11",
-          "home": "Dubai Basketball",
-          "away": "Besiktas Fuzul Istanbul"
         }
       ],
       "sourceError": null,
-      "finals": 156
+      "finals": 157
     },
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "elite-12-ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ-ΑΕ ΨΥΧΙΚΟΥ",
-          "competition": "elite",
-          "date": "2026-12-11",
-          "home": "ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ",
-          "away": "ΑΕ ΨΥΧΙΚΟΥ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 87
+      "finals": 88
     },
     {
       "competition": "eurocup",
@@ -476,38 +461,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401937116",
-          "competition": "nba",
-          "date": "2026-12-11",
-          "home": "Sacramento Kings",
-          "away": "Minnesota Timberwolves"
-        },
-        {
-          "id": "nba-401937115",
-          "competition": "nba",
-          "date": "2026-12-11",
-          "home": "Los Angeles Lakers",
-          "away": "Utah Jazz"
-        },
-        {
-          "id": "nba-401937114",
-          "competition": "nba",
-          "date": "2026-12-11",
-          "home": "Golden State Warriors",
-          "away": "Denver Nuggets"
-        },
-        {
-          "id": "nba-401937117",
-          "competition": "nba",
-          "date": "2026-12-11",
-          "home": "LA Clippers",
-          "away": "Houston Rockets"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 351
+      "finals": 355
     },
     {
       "competition": "pl",
