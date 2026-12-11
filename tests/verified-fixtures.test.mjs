@@ -47,3 +47,15 @@ test('official same-day kickoff survives collection of the Celje final',()=>{
  assert.deepEqual(reconcileVerifiedFixtures('europa',[fixed]),[fixed]);
  assert.deepEqual(reconcileVerifiedFixtures('europa',[{...old,round:'7'}]),[{...old,round:'7'}]);
 });
+test('official Friday kickoffs replace provisional round dates without duplicates',()=>{
+ for(const [id,round,home,away,wrong,time] of [
+  ['seriea',15,'Udinese Calcio','Frosinone Calcio','2026-12-13','21:45'],
+  ['laliga',16,'Elche CF','Sevilla FC','2026-12-13','22:00'],
+  ['ligue1',14,'AJ Auxerre','Toulouse FC','2026-12-12','21:45'],
+ ]){
+  const old={id:'fixture',round,home,away,date:wrong,time:null};
+  const fixed=reconcileVerifiedFixtures(id,[old])[0];
+  assert.deepEqual([fixed.id,fixed.date,fixed.time,fixed.provisional],['fixture','2026-12-11',time,false]);
+  assert.deepEqual(reconcileVerifiedFixtures(id,[old,fixed]),[fixed]);
+ }
+});
