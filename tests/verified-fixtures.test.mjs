@@ -59,3 +59,23 @@ test('official Friday kickoffs replace provisional round dates without duplicate
   assert.deepEqual(reconcileVerifiedFixtures(id,[old,fixed]),[fixed]);
  }
 });
+test('11 December final updates require exact match and update the volleyball table',()=>{
+ const rows=snapshot('volley-m');
+ const fixture=rows.find(m=>m.id==='volley-m-8-44');
+ const blank={...fixture,score:null,scoreState:null};
+ const fixed=reconcileVerifiedFixtures('volley-m',[blank])[0];
+ assert.deepEqual(fixed.score,[3,1]);
+ assert.equal(fixed.scoreState,'final');
+ assert.equal(reconcileVerifiedFixtures('volley-m',[{...blank,date:'2026-12-12'}])[0].scoreState,null);
+ const table=volleyStandings(rows.map(m=>m.id===fixture.id?fixed:m));
+ assert.deepEqual(table.filter(t=>[fixture.home,fixture.away].includes(t.team)).map(t=>[t.played,t.points]),[[8,11],[8,7]]);
+ const ownFinal={...fixture,score:[3,2],scoreState:'final'};
+ assert.deepEqual(reconcileVerifiedFixtures('volley-m',[ownFinal]),[ownFinal]);
+});
+test('provisional Saturday league games move to official Athens dates and times',()=>{
+ const games=[['seriea','15','Cagliari Calcio','Venezia FC','2026-12-13','2026-12-12','16:00'],['laliga','16','Málaga CF','FC Barcelona','2026-12-13','2026-12-12','19:30'],['ligue1','14','FC Lorient','Lille OSC','2026-12-12','2026-12-13','16:00']];
+ for(const [id,round,home,away,wrong,date,time] of games){
+  const [m]=reconcileVerifiedFixtures(id,[{id:'m',round,home,away,date:wrong,time:null}]);
+  assert.deepEqual([m.id,m.date,m.time],['m',date,time]);
+ }
+});
