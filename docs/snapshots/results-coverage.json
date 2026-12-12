@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-12T04:31:12.596Z",
+  "checkedAt": "2026-12-12T10:23:48.895Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -476,6 +476,20 @@
           "away": "RCD Espanyol de Barcelona"
         },
         {
+          "id": "laliga-2026-12-06-Real Racing Club de Santander-RC Deportivo La Coruña-144",
+          "competition": "laliga",
+          "date": "2026-12-06",
+          "home": "Real Racing Club de Santander",
+          "away": "RC Deportivo La Coruña"
+        },
+        {
+          "id": "laliga-2026-12-06-FC Barcelona-RC Celta de Vigo-145",
+          "competition": "laliga",
+          "date": "2026-12-06",
+          "home": "FC Barcelona",
+          "away": "RC Celta de Vigo"
+        },
+        {
           "id": "laliga-2026-12-06-Villarreal CF-Real Sociedad de Fútbol-148",
           "competition": "laliga",
           "date": "2026-12-06",
@@ -491,7 +505,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 119
+      "finals": 117
     },
     {
       "competition": "ligue1",
@@ -701,10 +715,24 @@
           "date": "2026-12-06",
           "home": "Bologna FC 1909",
           "away": "AS Roma"
+        },
+        {
+          "id": "seriea-2026-12-06-AC Monza-Como 1907-138",
+          "competition": "seriea",
+          "date": "2026-12-06",
+          "home": "AC Monza",
+          "away": "Como 1907"
+        },
+        {
+          "id": "seriea-2026-12-06-SSC Napoli-US Lecce-139",
+          "competition": "seriea",
+          "date": "2026-12-06",
+          "home": "SSC Napoli",
+          "away": "US Lecce"
         }
       ],
       "sourceError": null,
-      "finals": 132
+      "finals": 130
     },
     {
       "competition": "sl",
