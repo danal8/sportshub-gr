@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-13T04:37:39.130Z",
+  "checkedAt": "2026-12-13T15:59:34.362Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -159,13 +159,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "gbl-92DA3A6C",
-          "competition": "gbl",
-          "date": "2026-12-13",
-          "home": "ΟΛΥΜΠΙΑΚΟΣ",
-          "away": "ΠΑΟΚ"
-        },
-        {
           "id": "gbl-70C1151C",
           "competition": "gbl",
           "date": "2026-12-13",
@@ -181,7 +174,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 67
+      "finals": 68
     },
     {
       "competition": "greece-basket",
@@ -488,17 +481,10 @@
           "date": "2026-12-13",
           "home": "Real Sociedad de Fútbol",
           "away": "Getafe CF"
-        },
-        {
-          "id": "laliga-2026-12-13-Club Atlético de Madrid-Valencia CF-159",
-          "competition": "laliga",
-          "date": "2026-12-13",
-          "home": "Club Atlético de Madrid",
-          "away": "Valencia CF"
         }
       ],
       "sourceError": null,
-      "finals": 121
+      "finals": 122
     },
     {
       "competition": "ligue1",
@@ -568,13 +554,6 @@
           "away": "AS Monaco FC"
         },
         {
-          "id": "ligue1-2026-12-12-FC Lorient-Lille OSC-123",
-          "competition": "ligue1",
-          "date": "2026-12-12",
-          "home": "FC Lorient",
-          "away": "Lille OSC"
-        },
-        {
           "id": "ligue1-2026-12-13-Olympique Lyonnais-Olympique de Marseille-125",
           "competition": "ligue1",
           "date": "2026-12-13",
@@ -583,7 +562,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 115
+      "finals": 116
     },
     {
       "competition": "nations",
@@ -596,20 +575,6 @@
       "competition": "nba",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "nba-401910096",
-          "competition": "nba",
-          "date": "2026-12-13",
-          "home": "Utah Jazz",
-          "away": "Denver Nuggets"
-        },
-        {
-          "id": "nba-401910097",
-          "competition": "nba",
-          "date": "2026-12-13",
-          "home": "Portland Trail Blazers",
-          "away": "Atlanta Hawks"
-        },
         {
           "id": "nba-401910098",
           "competition": "nba",
@@ -626,33 +591,12 @@
         }
       ],
       "sourceError": null,
-      "finals": 362
+      "finals": 364
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "pl-86669",
-          "competition": "pl",
-          "date": "2026-12-13",
-          "home": "FC Arsenal",
-          "away": "AFC Bournemouth"
-        },
-        {
-          "id": "pl-86670",
-          "competition": "pl",
-          "date": "2026-12-13",
-          "home": "Brighton & Hove Albion",
-          "away": "Everton FC"
-        },
-        {
-          "id": "pl-86678",
-          "competition": "pl",
-          "date": "2026-12-13",
-          "home": "Sunderland",
-          "away": "Nottingham Forest"
-        },
         {
           "id": "pl-86671",
           "competition": "pl",
@@ -669,7 +613,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 144
+      "finals": 147
     },
     {
       "competition": "seriea",
@@ -767,13 +711,6 @@
           "away": "ACF Fiorentina"
         },
         {
-          "id": "seriea-2026-12-13-FC Internazionale Milano-Torino FC-146",
-          "competition": "seriea",
-          "date": "2026-12-13",
-          "home": "FC Internazionale Milano",
-          "away": "Torino FC"
-        },
-        {
           "id": "seriea-2026-12-13-Juventus FC-AC Monza-147",
           "competition": "seriea",
           "date": "2026-12-13",
@@ -786,17 +723,10 @@
           "date": "2026-12-13",
           "home": "Atalanta BC",
           "away": "Genoa CFC"
-        },
-        {
-          "id": "seriea-2026-12-13-SS Lazio-AS Roma-149",
-          "competition": "seriea",
-          "date": "2026-12-13",
-          "home": "SS Lazio",
-          "away": "AS Roma"
         }
       ],
       "sourceError": null,
-      "finals": 133
+      "finals": 135
     },
     {
       "competition": "sl",
@@ -844,45 +774,9 @@
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl2-2627116",
-          "competition": "sl2",
-          "date": "2026-12-13",
-          "home": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
-          "away": "ΑΕΛ NOVIBET"
-        },
-        {
-          "id": "sl2-2627120",
-          "competition": "sl2",
-          "date": "2026-12-13",
-          "home": "ΖΑΚΥΝΘΟΣ",
-          "away": "ΠΑΝΘΡΑΚΙΚΟΣ"
-        },
-        {
-          "id": "sl2-2627114",
-          "competition": "sl2",
-          "date": "2026-12-13",
-          "home": "ΠΑΝΙΩΝΙΟΣ",
-          "away": "ΕΛΛΑΣ ΣΥΡΟΥ"
-        },
-        {
-          "id": "sl2-2627119",
-          "competition": "sl2",
-          "date": "2026-12-13",
-          "home": "ΟΛΥΜΠΙΑΚΟΣ Β'",
-          "away": "ΠΥΡΓΟΣ"
-        },
-        {
-          "id": "sl2-2627117",
-          "competition": "sl2",
-          "date": "2026-12-13",
-          "home": "ATHENS KALLITHEA",
-          "away": "ΠΑΟΚ Β'"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 114
+      "finals": 119
     },
     {
       "competition": "volley-m",
@@ -916,17 +810,10 @@
           "date": "2026-12-13",
           "home": "Π.Α.Ο.Κ. F&U",
           "away": "Ολυμπιακός Σ.Φ.Π."
-        },
-        {
-          "id": "volley-88210",
-          "competition": "volley-w",
-          "date": "2026-12-13",
-          "home": "Παναθηναϊκός Α.Ο.",
-          "away": "Α.Σ. Άρης"
         }
       ],
       "sourceError": null,
-      "finals": 58
+      "finals": 59
     }
   ]
 }
