@@ -19,7 +19,7 @@ test('schedule corrections preserve identities and prefer an upstream reschedule
  }
 });
 test('all six verified volleyball finals update standings without overriding confirmed scores',()=>{
- const old=snapshot('volley-m').map(m=>[37,39,40].some(n=>m.id==='volley-m-7-'+n)?{...m,scoreState:null,score:null}:m);
+ const old=snapshot('volley-m').filter(m=>Number(m.round)<=7).map(m=>[37,39,40].some(n=>m.id==='volley-m-7-'+n)?{...m,scoreState:null,score:null}:m);
  const matches=reconcileVerifiedFixtures('volley-m',old),round=matches.filter(m=>String(m.round)==='7');
  assert.equal(round.length,6);
  assert.ok(round.every(m=>m.scoreState==='final'));
@@ -60,7 +60,7 @@ test('official Friday kickoffs replace provisional round dates without duplicate
  }
 });
 test('11 December final updates require exact match and update the volleyball table',()=>{
- const rows=snapshot('volley-m');
+ const rows=snapshot('volley-m').filter(m=>m.date<='2026-12-11');
  const fixture=rows.find(m=>m.id==='volley-m-8-44');
  const blank={...fixture,score:null,scoreState:null};
  const fixed=reconcileVerifiedFixtures('volley-m',[blank])[0];
