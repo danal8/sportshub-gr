@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-13T04:35:28.221Z",
+  "checkedAt": "2026-12-13T04:37:39.130Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -533,11 +533,25 @@
           "away": "Stade Brestois 29"
         },
         {
+          "id": "ligue1-2026-12-05-ES Troyes AC-Olympique Lyonnais-108",
+          "competition": "ligue1",
+          "date": "2026-12-05",
+          "home": "ES Troyes AC",
+          "away": "Olympique Lyonnais"
+        },
+        {
           "id": "ligue1-2026-12-05-Olympique de Marseille-OGC Nice-112",
           "competition": "ligue1",
           "date": "2026-12-05",
           "home": "Olympique de Marseille",
           "away": "OGC Nice"
+        },
+        {
+          "id": "ligue1-2026-12-05-Stade Rennais FC 1901-Stade Brestois 29-113",
+          "competition": "ligue1",
+          "date": "2026-12-05",
+          "home": "Stade Rennais FC 1901",
+          "away": "Stade Brestois 29"
         },
         {
           "id": "ligue1-2026-12-05-Toulouse FC-Paris Saint-Germain FC-114",
@@ -569,7 +583,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 117
+      "finals": 115
     },
     {
       "competition": "nations",
