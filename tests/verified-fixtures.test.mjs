@@ -79,3 +79,19 @@ test('provisional Saturday league games move to official Athens dates and times'
   assert.deepEqual([m.id,m.date,m.time],['m',date,time]);
  }
 });
+
+test('verified Serie A matchday 15 supplies Sunday times and moves the two Monday matches',()=>{
+ for(const [home,away,day,time] of [
+  ['SS Lazio','AS Roma','13','13:30'],
+  ['FC Internazionale Milano','Torino FC','13','16:00'],
+  ['Parma Calcio 1913','ACF Fiorentina','13','19:00'],
+  ['SSC Napoli','AC Milan','13','21:45'],
+  ['Atalanta BC','Genoa CFC','14','19:30'],
+  ['Juventus FC','AC Monza','14','21:45'],
+ ]){
+  const original={id:home,round:15,home,away,date:'2026-12-13',time:null};
+  const fixed=reconcileVerifiedFixtures('seriea',[original])[0];
+  assert.deepEqual([fixed.id,fixed.date,fixed.time,fixed.provisional],[home,'2026-12-'+day,time,false]);
+  assert.deepEqual(reconcileVerifiedFixtures('seriea',[fixed]),[fixed]);
+ }
+});

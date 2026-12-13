@@ -7,6 +7,14 @@ const liga='https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-16
 const dates={
  europa:[['6','NK Celje','Olympiakos Piräus','2026-12-10','2026-12-10','19:45','https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/']],
  seriea:[
+  ...[
+   ['SS Lazio','AS Roma','13','13:30'],
+   ['FC Internazionale Milano','Torino FC','13','16:00'],
+   ['Parma Calcio 1913','ACF Fiorentina','13','19:00'],
+   ['SSC Napoli','AC Milan','13','21:45'],
+   ['Atalanta BC','Genoa CFC','14','19:30'],
+   ['Juventus FC','AC Monza','14','21:45'],
+  ].map(([h,a,day,t])=>['15',h,a,'2026-12-13','2026-12-'+day,t,'https://images.legaseriea.it/image/private/fl_attachment/prd/uregsxswxv7ddacwghha.pdf#page=2']),
   ['15','Cagliari Calcio','Venezia FC','2026-12-13','2026-12-12','16:00',serie],
   ['15','US Lecce','US Sassuolo Calcio','2026-12-13','2026-12-12','19:00',serie],
   ['15','Como 1907','Bologna FC 1909','2026-12-13','2026-12-12','21:45',serie],
