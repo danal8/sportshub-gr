@@ -1,36 +1,14 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-13T15:59:34.362Z",
+  "checkedAt": "2026-12-14T04:34:47.431Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "bund-83267",
-          "competition": "bund",
-          "date": "2026-12-13",
-          "home": "1. FSV Mainz 05",
-          "away": "SC Freiburg"
-        },
-        {
-          "id": "bund-83266",
-          "competition": "bund",
-          "date": "2026-12-13",
-          "home": "TSG Hoffenheim",
-          "away": "FC Bayern München"
-        },
-        {
-          "id": "bund-83271",
-          "competition": "bund",
-          "date": "2026-12-13",
-          "home": "SV Werder Bremen",
-          "away": "Bayer 04 Leverkusen"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 114
+      "finals": 117
     },
     {
       "competition": "cl",
@@ -58,15 +36,15 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "elite-12-EVERTECH ΠΑΠΑΓΟΥ-ΑΣΑ ΚΟΡΟΙΒΟΣ",
+          "id": "elite-12-ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ-KRONOS BC PLASIS",
           "competition": "elite",
-          "date": "2026-12-13",
-          "home": "EVERTECH ΠΑΠΑΓΟΥ",
-          "away": "ΑΣΑ ΚΟΡΟΙΒΟΣ"
+          "date": "2026-12-14",
+          "home": "ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ",
+          "away": "KRONOS BC PLASIS"
         }
       ],
       "sourceError": null,
-      "finals": 93
+      "finals": 94
     },
     {
       "competition": "eurocup",
@@ -142,39 +120,17 @@
           "date": "2026-11-13",
           "home": "Jordan",
           "away": "Indonesia"
-        },
-        {
-          "id": "espn-401930977",
-          "competition": "friendly",
-          "date": "2026-12-13",
-          "home": "United States",
-          "away": "Jamaica"
         }
       ],
       "sourceError": null,
-      "finals": 117
+      "finals": 118
     },
     {
       "competition": "gbl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "gbl-70C1151C",
-          "competition": "gbl",
-          "date": "2026-12-13",
-          "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
-          "away": "ΗΡΑΚΛΗΣ"
-        },
-        {
-          "id": "gbl-B524306F",
-          "competition": "gbl",
-          "date": "2026-12-13",
-          "home": "VIKOS ΦALCONS",
-          "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 68
+      "finals": 70
     },
     {
       "competition": "greece-basket",
@@ -460,31 +416,10 @@
           "date": "2026-12-13",
           "home": "RCD Espanyol de Barcelona",
           "away": "RC Celta de Vigo"
-        },
-        {
-          "id": "laliga-2026-12-13-Real Madrid CF-CA Osasuna-152",
-          "competition": "laliga",
-          "date": "2026-12-13",
-          "home": "Real Madrid CF",
-          "away": "CA Osasuna"
-        },
-        {
-          "id": "laliga-2026-12-13-RC Deportivo La Coruña-Athletic Club-153",
-          "competition": "laliga",
-          "date": "2026-12-13",
-          "home": "RC Deportivo La Coruña",
-          "away": "Athletic Club"
-        },
-        {
-          "id": "laliga-2026-12-13-Real Sociedad de Fútbol-Getafe CF-158",
-          "competition": "laliga",
-          "date": "2026-12-13",
-          "home": "Real Sociedad de Fútbol",
-          "away": "Getafe CF"
         }
       ],
       "sourceError": null,
-      "finals": 122
+      "finals": 125
     },
     {
       "competition": "ligue1",
@@ -545,24 +480,10 @@
           "date": "2026-12-05",
           "home": "Toulouse FC",
           "away": "Paris Saint-Germain FC"
-        },
-        {
-          "id": "ligue1-2026-12-12-Stade Rennais FC 1901-AS Monaco FC-122",
-          "competition": "ligue1",
-          "date": "2026-12-12",
-          "home": "Stade Rennais FC 1901",
-          "away": "AS Monaco FC"
-        },
-        {
-          "id": "ligue1-2026-12-13-Olympique Lyonnais-Olympique de Marseille-125",
-          "competition": "ligue1",
-          "date": "2026-12-13",
-          "home": "Olympique Lyonnais",
-          "away": "Olympique de Marseille"
         }
       ],
       "sourceError": null,
-      "finals": 116
+      "finals": 118
     },
     {
       "competition": "nations",
@@ -574,46 +495,24 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910098",
-          "competition": "nba",
-          "date": "2026-12-13",
-          "home": "Brooklyn Nets",
-          "away": "Boston Celtics"
-        },
-        {
-          "id": "nba-401910099",
-          "competition": "nba",
-          "date": "2026-12-13",
-          "home": "Oklahoma City Thunder",
-          "away": "Toronto Raptors"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 364
+      "finals": 370
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86671",
+          "id": "pl-86674",
           "competition": "pl",
-          "date": "2026-12-13",
-          "home": "Coventry City",
-          "away": "Aston Villa"
-        },
-        {
-          "id": "pl-86672",
-          "competition": "pl",
-          "date": "2026-12-13",
-          "home": "Crystal Palace FC",
-          "away": "Manchester United FC"
+          "date": "2026-12-14",
+          "home": "Hull City",
+          "away": "Tottenham Hotspur FC"
         }
       ],
       "sourceError": null,
-      "finals": 147
+      "finals": 149
     },
     {
       "competition": "seriea",
@@ -697,20 +596,6 @@
           "away": "US Lecce"
         },
         {
-          "id": "seriea-2026-12-13-SSC Napoli-AC Milan-140",
-          "competition": "seriea",
-          "date": "2026-12-13",
-          "home": "SSC Napoli",
-          "away": "AC Milan"
-        },
-        {
-          "id": "seriea-2026-12-13-Parma Calcio 1913-ACF Fiorentina-144",
-          "competition": "seriea",
-          "date": "2026-12-13",
-          "home": "Parma Calcio 1913",
-          "away": "ACF Fiorentina"
-        },
-        {
           "id": "seriea-2026-12-13-Juventus FC-AC Monza-147",
           "competition": "seriea",
           "date": "2026-12-13",
@@ -726,7 +611,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 135
+      "finals": 137
     },
     {
       "competition": "sl",
@@ -747,73 +632,44 @@
           "away": "AEK"
         },
         {
-          "id": "sl-2026-12-13-Atromitos-Olympiakos Piraeus",
+          "id": "sl-2026-12-14-Kifisia-OFI",
           "competition": "sl",
-          "date": "2026-12-13",
-          "home": "Atromitos",
-          "away": "Olympiakos Piraeus"
-        },
-        {
-          "id": "sl-2026-12-13-AEK-Volos",
-          "competition": "sl",
-          "date": "2026-12-13",
-          "home": "AEK",
-          "away": "Volos"
-        },
-        {
-          "id": "sl-2026-12-13-PAOK-Panathinaikos",
-          "competition": "sl",
-          "date": "2026-12-13",
-          "home": "PAOK",
-          "away": "Panathinaikos"
+          "date": "2026-12-14",
+          "home": "Kifisia",
+          "away": "OFI"
         }
       ],
       "sourceError": null,
-      "finals": 92
+      "finals": 95
     },
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "sl2-2627118",
+          "competition": "sl2",
+          "date": "2026-12-14",
+          "home": "ΑΝΑΓ. ΚΑΡΔΙΤΣΑΣ",
+          "away": "ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ"
+        }
+      ],
       "sourceError": null,
       "finals": 119
     },
     {
       "competition": "volley-m",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-m-8-42",
-          "competition": "volley-m",
-          "date": "2026-12-13",
-          "home": "Α.Ο.Φοίνικας Σύρου",
-          "away": "Α.Ο.Φλοίσβος Members Paron"
-        },
-        {
-          "id": "volley-m-8-45",
-          "competition": "volley-m",
-          "date": "2026-12-13",
-          "home": "Α.Ο.Καλαμάτα Affidea V.C",
-          "away": "Α.Σ.Άρης"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 46
+      "finals": 48
     },
     {
       "competition": "volley-w",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-88211",
-          "competition": "volley-w",
-          "date": "2026-12-13",
-          "home": "Π.Α.Ο.Κ. F&U",
-          "away": "Ολυμπιακός Σ.Φ.Π."
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 59
+      "finals": 60
     }
   ]
 }
