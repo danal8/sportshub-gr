@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-14T04:34:47.431Z",
+  "checkedAt": "2026-12-14T06:19:50.637Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -376,6 +376,13 @@
           "away": "Athletic Club"
         },
         {
+          "id": "laliga-2026-12-06-Sevilla FC-Málaga CF-141",
+          "competition": "laliga",
+          "date": "2026-12-06",
+          "home": "Sevilla FC",
+          "away": "Málaga CF"
+        },
+        {
           "id": "laliga-2026-12-06-Deportivo Alavés-RCD Espanyol de Barcelona-142",
           "competition": "laliga",
           "date": "2026-12-06",
@@ -419,7 +426,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 125
+      "finals": 124
     },
     {
       "competition": "ligue1",
@@ -582,6 +589,20 @@
           "away": "AS Roma"
         },
         {
+          "id": "seriea-2026-12-06-ACF Fiorentina-Cagliari Calcio-134",
+          "competition": "seriea",
+          "date": "2026-12-06",
+          "home": "ACF Fiorentina",
+          "away": "Cagliari Calcio"
+        },
+        {
+          "id": "seriea-2026-12-06-Venezia FC-US Sassuolo Calcio-137",
+          "competition": "seriea",
+          "date": "2026-12-06",
+          "home": "Venezia FC",
+          "away": "US Sassuolo Calcio"
+        },
+        {
           "id": "seriea-2026-12-06-AC Monza-Como 1907-138",
           "competition": "seriea",
           "date": "2026-12-06",
@@ -611,7 +632,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 137
+      "finals": 135
     },
     {
       "competition": "sl",
