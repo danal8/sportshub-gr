@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-16T04:36:46.730Z",
+  "checkedAt": "2026-12-16T09:41:07.657Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -587,17 +587,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910116",
-          "competition": "nba",
-          "date": "2026-12-16",
-          "home": "Portland Trail Blazers",
-          "away": "Denver Nuggets"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 382
+      "finals": 383
     },
     {
       "competition": "pl",
