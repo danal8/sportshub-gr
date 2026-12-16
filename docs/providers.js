@@ -2,7 +2,7 @@ import{reconcileVerifiedFixtures}from'./verified-fixtures.js';
 import{updatePayloadSections}from'./source-status.js?v=77';
 import{preserveConfirmedResults,mergeResultUpdates,sameResultMatch}from'./result-reconciliation.js?v=77';
 import{loadEuropeanLeague,preferCompleteFootballStandings,validSpanishLeague}from'./football-leagues.js?v=83';
-import{loadNBA,refreshNBAStandings}from'./nba.js?v=77';
+import{loadNBA,refreshNBAStandings}from'./nba.js?v=91';
 import{safeResults}from'./results.js?v=77';
 import{rememberBadges,loadBadgeCatalog}from'./badges.js?v=77';
 import{directIDs,directProvider}from'./direct.js?v=83';
