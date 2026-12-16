@@ -3,7 +3,7 @@ import{standingsCoverage}from'./standings-health.js?v=77';
 export const nbaStandingsURL='https://site.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027';
 export async function refreshNBAStandings(payload,{fetchJSON=json,now=Date.now()}={}){
  const previous=payload.sections?.standings,age=now-Date.parse(previous?.lastSuccessAt);
- if(Number.isFinite(age)&&age>=0&&age<300000&&!standingsCoverage(payload.matches||[],payload.standings||[]).stale)return payload;
+ if(previous?.status!=='stale'&&Number.isFinite(age)&&age>=0&&age<300000&&!standingsCoverage(payload.matches||[],payload.standings||[]).stale)return payload;
  const checkedAt=new Date(now).toISOString();
  try{
   const standings=nbaStandings(await fetchJSON(nbaStandingsURL)),coverage=standingsCoverage(payload.matches||[],standings);
@@ -26,7 +26,7 @@ export function nbaGames(raw){
   const g=e.competitions?.[0],home=g?.competitors?.find(c=>c.homeAway==='home'),away=g?.competitors?.find(c=>c.homeAway==='away');if(!home?.team?.displayName||!away?.team?.displayName)throw Error('Λείπουν ομάδες NBA');
   const d=new Date(e.date);if(!Number.isFinite(+d))throw Error('Λανθασμένη ημερομηνία NBA');
   const status=g.status?.type||e.status?.type,score=[home.score,away.score].map(n=>Number(n?.value??n));const valid=score.every(n=>Number.isInteger(n)&&n>=0)&&!!(status?.completed||status?.state==='in');
-  return{id:'nba-'+e.id,home:home.team.displayName,away:away.team.displayName,homeBadge:home.team.logo||home.team.logos?.[0]?.href,awayBadge:away.team.logo||away.team.logos?.[0]?.href,round:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),time:e.timeValid===false?null:new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d),channel:null,score:valid?score:null,scoreState:valid?(status.completed?'final':'live'):null};
+  return{id:'nba-'+e.id,home:home.team.displayName,away:away.team.displayName,homeBadge:home.team.logo||home.team.logos?.[0]?.href,awayBadge:away.team.logo||away.team.logos?.[0]?.href,round:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),date:new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Athens',year:'numeric',month:'2-digit',day:'2-digit'}).format(d),time:e.timeValid===false?null:new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d),channel:null,...(g.notes?.some(n=>/^NBA Cup Championship$/i.test(n.headline||''))?{countsTowardStandings:false}:{}),score:valid?score:null,scoreState:valid?(status.completed?'final':'live'):null};
  });
 }
 export async function loadNBA({matches=[],full=false}={}){

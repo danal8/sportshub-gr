@@ -24,3 +24,13 @@ test('Reject yesterday’s public page and fall back only to a date-specific req
  assert.equal(p.source, calls[1]);
  assert.ok(calls[1].endsWith('dt=' + date));
 });
+
+test('For 16 December, replace the next-day Boston listing with the independently dated Cleveland broadcast',async()=>{
+ const{reconcileVerifiedNovaDay}=await import('../scripts/nova-tv-source.mjs');
+ const late={competition:'nba',time:'02:00',home:'Μπόστον Σέλτικς',away:'Ουίζαρντς'};
+ const other={competition:'el',time:'21:15',home:'Παναθηναϊκός'};
+ const corrected=reconcileVerifiedNovaDay('2026-12-16',[late,other]);
+ assert.deepEqual(corrected.map(x=>[x.home,x.time]),[['Παναθηναϊκός','21:15'],['Κλίβελαντ Καβαλίερς','03:00']]);
+ assert.deepEqual(reconcileVerifiedNovaDay('2026-12-16',corrected),corrected);
+ assert.deepEqual(reconcileVerifiedNovaDay('2026-12-17',[late]),[late]);
+});

@@ -17,3 +17,13 @@ test('Recent complete NBA standings avoid repeated requests, but lagging rows re
  assert.equal(await refreshNBAStandings(fresh,{now:now+1000,fetchJSON:async()=>{throw Error('unexpected fetch');}}),fresh);
  let calls=0;await refreshNBAStandings({...payload,sections:fresh.sections},{now:now+1000,fetchJSON:async()=>{calls++;return raw;}});assert.equal(calls,1);
 });
+
+test('NBA Cup final is shown as a result but excluded from the regular standings completeness check',async()=>{
+ const{standingsCoverage}=await import('../dist/standings-health.js');
+ const teams=[{team:'Boston Celtics',played:1},{team:'San Antonio Spurs',played:1}];
+ const regular={id:'nba-ordinary',home:'Boston Celtics',away:'San Antonio Spurs',date:'2026-12-10',scoreState:'final',score:[100,90]};
+ const cup={...regular,id:'nba-401909456',date:'2026-12-12',score:[94,84]};
+ assert.equal(standingsCoverage([regular,cup],teams).stale,false);
+ assert.equal(standingsCoverage([regular,{...cup,id:'nba-new',countsTowardStandings:false}],teams).confirmedGames,1);
+ assert.equal(standingsCoverage([regular,{...cup,id:'nba-other'}],teams).stale,true);
+});
