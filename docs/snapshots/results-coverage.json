@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-16T09:41:07.657Z",
+  "checkedAt": "2026-12-16T19:40:21.148Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -41,17 +41,10 @@
           "date": "2026-12-16",
           "home": "Panathinaikos AKTOR Athens",
           "away": "Crvena Zvezda Meridianbet Belgrade"
-        },
-        {
-          "id": "E-167",
-          "competition": "el",
-          "date": "2026-12-16",
-          "home": "Besiktas Fuzul Istanbul",
-          "away": "Armani Olimpia Milan"
         }
       ],
       "sourceError": null,
-      "finals": 167
+      "finals": 168
     },
     {
       "competition": "elite",
@@ -112,31 +105,10 @@
           "date": "2026-12-16",
           "home": "Buducnost VOLI Podgorica",
           "away": "Tofas Bursa"
-        },
-        {
-          "id": "U-146",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "Cedevita Olimpija Ljubljana",
-          "away": "Riga Zelli"
-        },
-        {
-          "id": "U-151",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "U-BT Cluj-Napoca",
-          "away": "Siauliai Basketball"
-        },
-        {
-          "id": "U-150",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "Turk Telekom Ankara",
-          "away": "Umana Reyer Venice"
         }
       ],
       "sourceError": null,
-      "finals": 150
+      "finals": 153
     },
     {
       "competition": "europa",
@@ -699,7 +671,15 @@
     },
     {
       "competition": "sl",
-      "unmatchedResults": [],
+      "unmatchedResults": [
+        {
+          "id": "espn-401896749",
+          "competition": "sl",
+          "date": "2026-12-16",
+          "home": "Atromitos",
+          "away": "AEK Athens"
+        }
+      ],
       "awaitingResults": [
         {
           "id": "sl-2026-10-17-Atromitos-AEK",
