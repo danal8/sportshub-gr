@@ -50,7 +50,7 @@ const dates={
   ['13','Stade Rennais FC 1901','Stade Brestois 29','2026-12-05','2026-12-06','18:15',lfp],
   ['13','Olympique de Marseille','OGC Nice','2026-12-05','2026-12-06','21:45',lfp],
  ],
- sl:[['13','Olympiakos Piraeus','AEK','2026-12-05','2026-12-23','20:00',olympiacos]],
+ sl:[['7','Atromitos','AEK','2026-10-17','2026-12-16','19:00','https://www.novasports.gr/match-center/super-league-1/15219500/atromitos-aek-3/'],['13','Olympiakos Piraeus','AEK','2026-12-05','2026-12-23','20:00',olympiacos]],
 };
 const volley=[
  ['Ν.Ο.Π.Ε.Ρεθύμνου','Ο.Φ.Η.',[3,2],'https://www.ofivolleyball.gr/el/νεα-59/αυτοκτονία-του-οφη-στο-ρέθυμνο-προηγήθηκε-με-0-2-και-τελικά-έχασε-το-παιχνίδι-με-3-2-9074','ΟΦΗ'],
