@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-17T01:06:24.981Z",
+  "checkedAt": "2026-12-17T04:30:30.341Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -20,7 +20,134 @@
     {
       "competition": "conference",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "espn-401915731",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Ajax Amsterdam",
+          "away": "Getafe"
+        },
+        {
+          "id": "espn-401915627",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "AS Monaco",
+          "away": "Lincoln Red Imps"
+        },
+        {
+          "id": "espn-401915626",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Atalanta",
+          "away": "Mjällby AIF"
+        },
+        {
+          "id": "espn-401915623",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Borac Banja Luka",
+          "away": "Riga FC"
+        },
+        {
+          "id": "espn-401915614",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Braga",
+          "away": "Egnatia"
+        },
+        {
+          "id": "espn-401915615",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "CSKA Sofia",
+          "away": "FC Thun"
+        },
+        {
+          "id": "espn-401915625",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "FC Lugano",
+          "away": "Sint-Truidense"
+        },
+        {
+          "id": "espn-401915730",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "FC Midtjylland",
+          "away": "Hajduk Split"
+        },
+        {
+          "id": "espn-401915729",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "FC Nordsjælland",
+          "away": "KuPS Kuopio"
+        },
+        {
+          "id": "espn-401915624",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "FC Twente",
+          "away": "Kairat Almaty"
+        },
+        {
+          "id": "espn-401915619",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Inter D'Escaldes",
+          "away": "AGF"
+        },
+        {
+          "id": "espn-401915621",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Jablonec",
+          "away": "Iberia 1999"
+        },
+        {
+          "id": "espn-401915618",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "KAA Gent",
+          "away": "SK Brann"
+        },
+        {
+          "id": "espn-401915620",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Kauno Zalgiris",
+          "away": "SC Freiburg"
+        },
+        {
+          "id": "espn-401915617",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Pafos",
+          "away": "Heart of Midlothian"
+        },
+        {
+          "id": "espn-401915616",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Panathinaikos",
+          "away": "Brighton & Hove Albion"
+        },
+        {
+          "id": "espn-401915622",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Red Star Belgrade",
+          "away": "Trabzonspor"
+        },
+        {
+          "id": "espn-401915613",
+          "competition": "conference",
+          "date": "2026-12-17",
+          "home": "Universitatea Craiova",
+          "away": "F.C. København"
+        }
+      ],
       "sourceError": null,
       "finals": 87
     },
@@ -397,13 +524,6 @@
           "away": "Athletic Club"
         },
         {
-          "id": "laliga-2026-12-06-Sevilla FC-Málaga CF-141",
-          "competition": "laliga",
-          "date": "2026-12-06",
-          "home": "Sevilla FC",
-          "away": "Málaga CF"
-        },
-        {
           "id": "laliga-2026-12-06-Deportivo Alavés-RCD Espanyol de Barcelona-142",
           "competition": "laliga",
           "date": "2026-12-06",
@@ -440,7 +560,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 124
+      "finals": 125
     },
     {
       "competition": "ligue1",
@@ -475,27 +595,6 @@
           "away": "Stade Brestois 29"
         },
         {
-          "id": "ligue1-2026-12-05-ES Troyes AC-Olympique Lyonnais-108",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "ES Troyes AC",
-          "away": "Olympique Lyonnais"
-        },
-        {
-          "id": "ligue1-2026-12-05-Olympique de Marseille-OGC Nice-112",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "Olympique de Marseille",
-          "away": "OGC Nice"
-        },
-        {
-          "id": "ligue1-2026-12-05-Stade Rennais FC 1901-Stade Brestois 29-113",
-          "competition": "ligue1",
-          "date": "2026-12-05",
-          "home": "Stade Rennais FC 1901",
-          "away": "Stade Brestois 29"
-        },
-        {
           "id": "ligue1-2026-12-05-Toulouse FC-Paris Saint-Germain FC-114",
           "competition": "ligue1",
           "date": "2026-12-05",
@@ -504,7 +603,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 118
+      "finals": 121
     },
     {
       "competition": "nations",
@@ -518,90 +617,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910118",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Charlotte Hornets",
-          "away": "LA Clippers"
-        },
-        {
-          "id": "nba-401910117",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Boston Celtics",
-          "away": "Washington Wizards"
-        },
-        {
-          "id": "nba-401910121",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Orlando Magic",
-          "away": "Cleveland Cavaliers"
-        },
-        {
-          "id": "nba-401910120",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Indiana Pacers",
-          "away": "Golden State Warriors"
-        },
-        {
-          "id": "nba-401910119",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Detroit Pistons",
-          "away": "Phoenix Suns"
-        },
-        {
-          "id": "nba-401910122",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Brooklyn Nets",
-          "away": "Dallas Mavericks"
-        },
-        {
-          "id": "nba-401910123",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Toronto Raptors",
-          "away": "San Antonio Spurs"
-        },
-        {
-          "id": "nba-401910124",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Chicago Bulls",
-          "away": "Utah Jazz"
-        },
-        {
-          "id": "nba-401910126",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "New Orleans Pelicans",
-          "away": "New York Knicks"
-        },
-        {
-          "id": "nba-401910125",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Memphis Grizzlies",
-          "away": "Miami Heat"
-        },
-        {
-          "id": "nba-401910127",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Oklahoma City Thunder",
-          "away": "Sacramento Kings"
-        },
-        {
-          "id": "nba-401910128",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Houston Rockets",
-          "away": "Milwaukee Bucks"
-        },
-        {
           "id": "nba-401910129",
           "competition": "nba",
           "date": "2026-12-17",
@@ -610,7 +625,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 383
+      "finals": 395
     },
     {
       "competition": "pl",
@@ -687,20 +702,6 @@
           "away": "AS Roma"
         },
         {
-          "id": "seriea-2026-12-06-ACF Fiorentina-Cagliari Calcio-134",
-          "competition": "seriea",
-          "date": "2026-12-06",
-          "home": "ACF Fiorentina",
-          "away": "Cagliari Calcio"
-        },
-        {
-          "id": "seriea-2026-12-06-Venezia FC-US Sassuolo Calcio-137",
-          "competition": "seriea",
-          "date": "2026-12-06",
-          "home": "Venezia FC",
-          "away": "US Sassuolo Calcio"
-        },
-        {
           "id": "seriea-2026-12-06-AC Monza-Como 1907-138",
           "competition": "seriea",
           "date": "2026-12-06",
@@ -716,37 +717,14 @@
         }
       ],
       "sourceError": null,
-      "finals": 137
+      "finals": 139
     },
     {
       "competition": "sl",
-      "unmatchedResults": [
-        {
-          "id": "espn-401896749",
-          "competition": "sl",
-          "date": "2026-12-16",
-          "home": "Atromitos",
-          "away": "AEK Athens"
-        }
-      ],
-      "awaitingResults": [
-        {
-          "id": "sl-2026-10-17-Atromitos-AEK",
-          "competition": "sl",
-          "date": "2026-10-17",
-          "home": "Atromitos",
-          "away": "AEK"
-        },
-        {
-          "id": "sl-2026-12-05-Olympiakos Piraeus-AEK",
-          "competition": "sl",
-          "date": "2026-12-05",
-          "home": "Olympiakos Piraeus",
-          "away": "AEK"
-        }
-      ],
+      "unmatchedResults": [],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 96
+      "finals": 97
     },
     {
       "competition": "sl2",
