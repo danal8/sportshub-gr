@@ -1,3 +1,5 @@
+import{reconcileVerifiedFixtures}from'../dist/verified-fixtures.js';
+import{mergeConferenceFinalRound}from'./conference-fixtures.mjs';
 import{sectionStatus}from'../dist/source-status.js';
 import{standingsCoverage}from'../dist/standings-health.js';
 import{verifyESPNFixture}from'./fixture-evidence.mjs';
@@ -12,10 +14,10 @@ export async function refreshConfirmedResults({fetchJSON=async url=>{const r=awa
  const reports=[];
  await Promise.all(competitions.map(async c=>{
   let p;const file=new URL(c.id+'-2026-27.json',root);try{p=JSON.parse(await readFile(file));}catch{return;}
-  const matches=p.matches.map(m=>({...m,competition:c.id}));let entries=[],error=null;
+  let matches=reconcileVerifiedFixtures(c.id,p.matches.map(m=>({...m,competition:c.id})));let entries=[],error=null;
   if(liveLeagues[c.id])try{
    const [sport,league]=liveLeagues[c.id],dates=[...new Set([...Array.from({length:7},(_,i)=>shiftDay(today,-i)),...matches.filter(m=>m.date&&m.date<=today&&m.scoreState!=='final').map(m=>m.date)])].sort().reverse();
-   const errors=[];let cursor=0;await Promise.all(Array.from({length:3},async()=>{while(cursor<dates.length){const date=dates[cursor++];try{const raw=await fetchJSON('https://site.web.api.espn.com/apis/site/v2/sports/'+sport+'/'+league+'/scoreboard?region=us&lang=en&contentorigin=espn&limit=1000&dates='+date.replaceAll('-',''));entries.push(...parseLiveScoreboard(raw,c.id).filter(e=>e.date<=today));}catch(e){errors.push(date+': '+e.message);}}}));if(errors.length)error=errors.join('; ');
+   const errors=[];let cursor=0;await Promise.all(Array.from({length:3},async()=>{while(cursor<dates.length){const date=dates[cursor++];try{const raw=await fetchJSON('https://site.web.api.espn.com/apis/site/v2/sports/'+sport+'/'+league+'/scoreboard?region=us&lang=en&contentorigin=espn&limit=1000&dates='+date.replaceAll('-',''));if(c.id==='conference'&&date==='2026-12-17')matches=mergeConferenceFinalRound(matches,raw,p.standings||[]);entries.push(...parseLiveScoreboard(raw,c.id).filter(e=>e.date<=today));}catch(e){errors.push(date+': '+e.message);}}}));if(errors.length)error=errors.join('; ');
    entries=[...new Map(entries.map(e=>[e.id,e])).values()];
    for(const x of entries.filter(x=>x.scoreState==='final'&&!matches.some(m=>sameResultMatch(m,x)))){
     const possible=matches.filter(m=>m.competition===x.competition&&sameResultMatch({...m,date:x.date},x));
