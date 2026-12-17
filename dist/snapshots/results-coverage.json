@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-17T04:30:30.341Z",
+  "checkedAt": "2026-12-17T07:13:14.458Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -615,17 +615,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910129",
-          "competition": "nba",
-          "date": "2026-12-17",
-          "home": "Minnesota Timberwolves",
-          "away": "Los Angeles Lakers"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 395
+      "finals": 396
     },
     {
       "competition": "pl",
