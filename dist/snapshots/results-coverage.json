@@ -1,12 +1,20 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-17T19:14:01.911Z",
+  "checkedAt": "2026-12-17T22:52:18.523Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "bund-83273",
+          "competition": "bund",
+          "date": "2026-12-18",
+          "home": "FC Bayern München",
+          "away": "SV Werder Bremen"
+        }
+      ],
       "sourceError": null,
       "finals": 117
     },
@@ -156,36 +164,50 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "E-174",
+          "id": "E-178",
           "competition": "el",
-          "date": "2026-12-17",
-          "home": "Real Madrid",
-          "away": "Valencia Basket"
+          "date": "2026-12-18",
+          "home": "FC Barcelona",
+          "away": "Virtus Bologna"
         },
         {
-          "id": "E-173",
+          "id": "E-177",
           "competition": "el",
-          "date": "2026-12-17",
-          "home": "Fenerbahce Tarfin Istanbul",
-          "away": "Maccabi Rapyd Tel Aviv"
+          "date": "2026-12-18",
+          "home": "Kosner Baskonia Vitoria-Gasteiz",
+          "away": "Paris Basketball"
         },
         {
-          "id": "E-172",
+          "id": "E-175",
           "competition": "el",
-          "date": "2026-12-17",
-          "home": "LDLC ASVEL Villeurbanne",
-          "away": "Dubai Basketball"
+          "date": "2026-12-18",
+          "home": "Crvena Zvezda Meridianbet Belgrade",
+          "away": "Besiktas Fuzul Istanbul"
         },
         {
-          "id": "E-171",
+          "id": "E-179",
           "competition": "el",
-          "date": "2026-12-17",
-          "home": "Hapoel IBI Tel Aviv",
-          "away": "Zalgiris Kaunas"
+          "date": "2026-12-18",
+          "home": "FC Bayern Munich",
+          "away": "Panathinaikos AKTOR Athens"
+        },
+        {
+          "id": "E-180",
+          "competition": "el",
+          "date": "2026-12-18",
+          "home": "Olympiacos Piraeus",
+          "away": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "id": "E-176",
+          "competition": "el",
+          "date": "2026-12-18",
+          "home": "Anadolu Efes Istanbul",
+          "away": "Armani Olimpia Milan"
         }
       ],
       "sourceError": null,
-      "finals": 170
+      "finals": 174
     },
     {
       "competition": "elite",
@@ -607,7 +629,29 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "nba-401910130",
+          "competition": "nba",
+          "date": "2026-12-18",
+          "home": "Indiana Pacers",
+          "away": "Portland Trail Blazers"
+        },
+        {
+          "id": "nba-401910131",
+          "competition": "nba",
+          "date": "2026-12-18",
+          "home": "Philadelphia 76ers",
+          "away": "Dallas Mavericks"
+        },
+        {
+          "id": "nba-401910132",
+          "competition": "nba",
+          "date": "2026-12-18",
+          "home": "Denver Nuggets",
+          "away": "Atlanta Hawks"
+        }
+      ],
       "sourceError": null,
       "finals": 396
     },
@@ -720,7 +764,15 @@
     {
       "competition": "volley-m",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "volley-m-9-52",
+          "competition": "volley-m",
+          "date": "2026-12-18",
+          "home": "Πανιώνιος Betsson",
+          "away": "Π.Α.Ο.Κ."
+        }
+      ],
       "sourceError": null,
       "finals": 48
     },
