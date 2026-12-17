@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-16T19:40:21.148Z",
+  "checkedAt": "2026-12-17T01:06:24.981Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -29,105 +29,62 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "E-168",
+          "id": "E-174",
           "competition": "el",
-          "date": "2026-12-16",
-          "home": "Kosner Baskonia Vitoria-Gasteiz",
-          "away": "FC Barcelona"
+          "date": "2026-12-17",
+          "home": "Real Madrid",
+          "away": "Valencia Basket"
         },
         {
-          "id": "E-170",
+          "id": "E-173",
           "competition": "el",
-          "date": "2026-12-16",
-          "home": "Panathinaikos AKTOR Athens",
-          "away": "Crvena Zvezda Meridianbet Belgrade"
+          "date": "2026-12-17",
+          "home": "Fenerbahce Tarfin Istanbul",
+          "away": "Maccabi Rapyd Tel Aviv"
+        },
+        {
+          "id": "E-172",
+          "competition": "el",
+          "date": "2026-12-17",
+          "home": "LDLC ASVEL Villeurbanne",
+          "away": "Dubai Basketball"
+        },
+        {
+          "id": "E-171",
+          "competition": "el",
+          "date": "2026-12-17",
+          "home": "Hapoel IBI Tel Aviv",
+          "away": "Zalgiris Kaunas"
         }
       ],
       "sourceError": null,
-      "finals": 168
+      "finals": 170
     },
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "elite-11-ΑΕ ΨΥΧΙΚΟΥ-Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ",
+          "competition": "elite",
+          "date": "2026-12-17",
+          "home": "ΑΕ ΨΥΧΙΚΟΥ",
+          "away": "Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ"
+        }
+      ],
       "sourceError": null,
       "finals": 95
     },
     {
       "competition": "eurocup",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "U-149",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "Maxima Roma",
-          "away": "La Laguna Tenerife"
-        },
-        {
-          "id": "U-145",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "Hapoel Midtown Jerusalem",
-          "away": "Recoletas Salud San Pablo Burgos"
-        },
-        {
-          "id": "U-158",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "BOSNA BH Telecom Sarajevo",
-          "away": "ratiopharm ulm"
-        },
-        {
-          "id": "U-155",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "Cosea JL Bourg-en-Bresse",
-          "away": "Neptunas Klaipeda"
-        },
-        {
-          "id": "U-157",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "PAOK Thessaloniki",
-          "away": "Lietkabelis Panevezys"
-        },
-        {
-          "id": "U-156",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "NINERS Chemnitz",
-          "away": "Dolomiti Energia Trento"
-        },
-        {
-          "id": "U-154",
-          "competition": "eurocup",
-          "date": "2026-12-16",
-          "home": "Buducnost VOLI Podgorica",
-          "away": "Tofas Bursa"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 153
+      "finals": 160
     },
     {
       "competition": "europa",
-      "unmatchedResults": [
-        {
-          "id": "espn-401915494",
-          "competition": "europa",
-          "date": "2026-12-10",
-          "home": "AZ Alkmaar",
-          "away": "SK Sturm Graz"
-        },
-        {
-          "id": "espn-401915489",
-          "competition": "europa",
-          "date": "2026-12-10",
-          "home": "RB Salzburg",
-          "away": "Sparta Prague"
-        }
-      ],
+      "unmatchedResults": [],
       "awaitingResults": [],
       "sourceError": null,
       "finals": 108
@@ -559,7 +516,99 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "nba-401910118",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Charlotte Hornets",
+          "away": "LA Clippers"
+        },
+        {
+          "id": "nba-401910117",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Boston Celtics",
+          "away": "Washington Wizards"
+        },
+        {
+          "id": "nba-401910121",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Orlando Magic",
+          "away": "Cleveland Cavaliers"
+        },
+        {
+          "id": "nba-401910120",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Indiana Pacers",
+          "away": "Golden State Warriors"
+        },
+        {
+          "id": "nba-401910119",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Detroit Pistons",
+          "away": "Phoenix Suns"
+        },
+        {
+          "id": "nba-401910122",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Brooklyn Nets",
+          "away": "Dallas Mavericks"
+        },
+        {
+          "id": "nba-401910123",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Toronto Raptors",
+          "away": "San Antonio Spurs"
+        },
+        {
+          "id": "nba-401910124",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Chicago Bulls",
+          "away": "Utah Jazz"
+        },
+        {
+          "id": "nba-401910126",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "New Orleans Pelicans",
+          "away": "New York Knicks"
+        },
+        {
+          "id": "nba-401910125",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Memphis Grizzlies",
+          "away": "Miami Heat"
+        },
+        {
+          "id": "nba-401910127",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Oklahoma City Thunder",
+          "away": "Sacramento Kings"
+        },
+        {
+          "id": "nba-401910128",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Houston Rockets",
+          "away": "Milwaukee Bucks"
+        },
+        {
+          "id": "nba-401910129",
+          "competition": "nba",
+          "date": "2026-12-17",
+          "home": "Minnesota Timberwolves",
+          "away": "Los Angeles Lakers"
+        }
+      ],
       "sourceError": null,
       "finals": 383
     },
