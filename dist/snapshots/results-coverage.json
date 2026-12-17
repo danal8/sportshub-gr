@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-17T14:26:47.743Z",
+  "checkedAt": "2026-12-17T19:14:01.911Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -190,17 +190,9 @@
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "elite-11-ΑΕ ΨΥΧΙΚΟΥ-Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ",
-          "competition": "elite",
-          "date": "2026-12-17",
-          "home": "ΑΕ ΨΥΧΙΚΟΥ",
-          "away": "Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 95
+      "finals": 96
     },
     {
       "competition": "eurocup",
