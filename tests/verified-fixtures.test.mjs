@@ -95,3 +95,15 @@ test('verified Serie A matchday 15 supplies Sunday times and moves the two Monda
   assert.deepEqual(reconcileVerifiedFixtures('seriea',[fixed]),[fixed]);
  }
 });
+
+test('official Friday Serie A round 16 kickoffs replace provisional Sunday slots',()=>{
+ for(const [home,away,time] of [
+  ['Frosinone Calcio','SS Lazio','19:30'],
+  ['US Lecce','FC Internazionale Milano','21:45'],
+ ]){
+  const old={id:'saved',home,away,round:'16',date:'2026-12-20',time:null};
+  const fixed=reconcileVerifiedFixtures('seriea',[old])[0];
+  assert.deepEqual([fixed.id,fixed.date,fixed.time,fixed.provisional],['saved','2026-12-18',time,false]);
+  assert.deepEqual(reconcileVerifiedFixtures('seriea',[old,{...fixed,id:'upstream'}]).map(m=>m.id),['upstream']);
+ }
+});

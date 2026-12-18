@@ -7,6 +7,8 @@ const liga='https://www.laliga.com/laliga-easports/resultados/2026-27/jornada-16
 const dates={
  europa:[['6','NK Celje','Olympiakos Piräus','2026-12-10','2026-12-10','19:45','https://www.uefa.com/uefaeuropaleague/news/02aa-21f3c41db477-46d985fb7724-1000--change-of-kick-off-time-for-celje-vs-olympiacos/']],
  seriea:[
+  ['16','Frosinone Calcio','SS Lazio','2026-12-20','2026-12-18','19:30','https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-16a'],
+  ['16','US Lecce','FC Internazionale Milano','2026-12-20','2026-12-18','21:45','https://www.legaseriea.it/serie-a/news/le-designazioni-arbitrali-della-16a'],
   ...[
    ['SS Lazio','AS Roma','13','13:30'],
    ['FC Internazionale Milano','Torino FC','13','16:00'],

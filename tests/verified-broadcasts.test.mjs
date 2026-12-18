@@ -11,3 +11,11 @@ test('the official ERT2 broadcast only applies to the matching Elite fixture and
  assert.equal(withVerifiedBroadcast('gbl',fixture).channel,undefined);
  assert.equal(withVerifiedBroadcast('elite',{...fixture,channel:'Existing official channel'}).channel,'Existing official channel');
 });
+
+test('overnight Philadelphia NBA broadcast belongs only to Christmas-week Friday',async()=>{
+ const {reconcileVerifiedNovaDay}=await import('../scripts/nova-tv-source.mjs');
+ const [m]=reconcileVerifiedNovaDay('2026-12-18',[]);
+ assert.deepEqual([m.date,m.time,m.channel],['2026-12-18','02:00','Magenta Sport 4']);
+ assert.deepEqual(reconcileVerifiedNovaDay('2026-12-18',[m]),[m]);
+ assert.deepEqual(reconcileVerifiedNovaDay('2026-12-17',[]),[]);
+});

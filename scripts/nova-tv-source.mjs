@@ -10,7 +10,17 @@ const december16Cleveland={
  live:true,broadcastType:'Ζωντανή μετάδοση',
  source:'https://www.novasports.gr/match-center/nba/15281846/cleveland-cavaliers-san-antonio-spurs/',
 };
+const december18Philadelphia={
+ id:'nova-Magenta Sport 4-2026-12-18-02:00',date:'2026-12-18',time:'02:00',
+ home:'Φιλαδέλφεια 76ερς',away:'Μάβερικς',round:'',sportLabel:'Μπάσκετ',competition:'nba',
+ competitionLabel:'NBA 2026-27 - Κανονική Διάρκεια',channel:'Magenta Sport 4',
+ live:true,broadcastType:'Ζωντανή μετάδοση',
+ source:'https://www.novasports.gr/match-center/nba/15288806/philadelphia-76ers-dallas-mavericks/',
+};
 export function reconcileVerifiedNovaDay(date,matches){
+ if(date===december18Philadelphia.date)return matches.some(m=>m.date===date&&(m.id===december18Philadelphia.id||
+  (m.competition==='nba'&&m.time==='02:00'&&/Φιλαδέλφεια/.test(m.home)&&/Μάβερικς/.test(m.away))))
+  ?matches:[...matches,{...december18Philadelphia}];
  if(date!==december16Cleveland.date)return matches;
  const filtered=matches.filter(m=>!(m.competition==='nba'&&m.time==='02:00'&&m.home==='Μπόστον Σέλτικς'&&m.away==='Ουίζαρντς'));
  return filtered.some(m=>m.id===december16Cleveland.id||
