@@ -8,3 +8,20 @@ test('Versioned modules reuse the shell cache; schedules and live APIs always re
  response=null;handlers.fetch({request:{url:scope+'snapshots/daily-2026-27.json',method:'GET'},respondWith:p=>response=p});assert.equal(response,null,'Schedule is not served from shell cache');
  response=null;handlers.fetch({request:{url:'https://site.web.api.espn.com/scoreboard',method:'GET'},respondWith:p=>response=p});assert.equal(response,null,'External live API stays outside shell cache');
 });
+
+test('Every transitive module import, including TV and lazy details, is available offline',async()=>{
+ const sw=await readFile('dist/sw.js','utf8');
+ const assets=new Set([...sw.match(/const ASSETS=\[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]));
+ const seen=new Set();
+ async function visit(name){
+  if(seen.has(name))return;
+  seen.add(name);
+  const source=await readFile('dist/'+name.split('?')[0],'utf8');
+  for(const [,dependency] of source.matchAll(/(?:from\s*|import\s*\(\s*|src=)['"](\.\/[\w-]+\.js(?:\?v=\d+)?)['"]/g)){
+   assert.ok(assets.has(dependency),name+' needs '+dependency);
+   await visit(dependency);
+  }
+ }
+ await visit('index.html');
+ assert.ok(seen.size>30);
+});
