@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-18T01:53:38.155Z",
+  "checkedAt": "2026-12-18T04:29:03.509Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -502,31 +502,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910130",
-          "competition": "nba",
-          "date": "2026-12-18",
-          "home": "Indiana Pacers",
-          "away": "Portland Trail Blazers"
-        },
-        {
-          "id": "nba-401910131",
-          "competition": "nba",
-          "date": "2026-12-18",
-          "home": "Philadelphia 76ers",
-          "away": "Dallas Mavericks"
-        },
-        {
-          "id": "nba-401910132",
-          "competition": "nba",
-          "date": "2026-12-18",
-          "home": "Denver Nuggets",
-          "away": "Atlanta Hawks"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 396
+      "finals": 399
     },
     {
       "competition": "pl",
@@ -615,6 +593,20 @@
           "date": "2026-12-06",
           "home": "SSC Napoli",
           "away": "US Lecce"
+        },
+        {
+          "id": "seriea-2026-12-20-Frosinone Calcio-SS Lazio-153",
+          "competition": "seriea",
+          "date": "2026-12-18",
+          "home": "Frosinone Calcio",
+          "away": "SS Lazio"
+        },
+        {
+          "id": "seriea-2026-12-20-US Lecce-FC Internazionale Milano-157",
+          "competition": "seriea",
+          "date": "2026-12-18",
+          "home": "US Lecce",
+          "away": "FC Internazionale Milano"
         }
       ],
       "sourceError": null,
