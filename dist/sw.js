@@ -1,14 +1,14 @@
-const CACHE='sportshub-shell-v92';
+const CACHE='sportshub-shell-v93';
 const ASSETS=[
- './','./index.html','./styles.css?v=92','./app.js?v=92',
+ './','./index.html','./styles.css?v=92','./app.js?v=93',
  './manifest.webmanifest','./icon-192.png','./icon-512.png','./badges/catalog.json',
  './badges.js?v=77','./badges.js?v=86','./competition-order.js?v=77','./core.js',
- './core.js?v=77','./core.js?v=92','./daily-schedule.js?v=77','./data.js?v=77',
+ './core.js?v=77','./core.js?v=92','./core.js?v=93','./daily-schedule.js?v=77','./data.js?v=77',
  './data.js?v=78','./detail-data.js?v=77','./detail-panels.js?v=83','./direct.js?v=77',
  './direct.js?v=83','./event-timeline.js?v=77','./feeds.js?v=77','./fixture-favorites.js?v=77',
- './flashscore.js?v=92','./football-events.js?v=77','./football-leagues.js?v=77','./football-leagues.js?v=83',
+ './flashscore.js?v=93','./football-events.js?v=77','./football-leagues.js?v=77','./football-leagues.js?v=83',
  './gbl-scores.js?v=77','./gestures.js?v=77','./highlights.js?v=77','./icons.js?v=77',
- './live-scores.js?v=77','./live-scores.js?v=92','./match-standings.js?v=78','./match-standings.js?v=83',
+ './live-scores.js?v=77','./live-scores.js?v=93','./match-standings.js?v=78','./match-standings.js?v=83',
  './my-teams.js?v=77','./national-flags.js','./national-teams.js?v=82','./nba.js?v=91',
  './preference-storage.js?v=77','./providers.js?v=77','./providers.js?v=91','./result-reconciliation.js?v=77',
  './results.js?v=77','./schedule.js?v=77','./scoreboard.js?v=77','./source-status.js?v=77',

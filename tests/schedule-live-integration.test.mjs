@@ -82,3 +82,36 @@ test('A relay final prevails over a delayed direct live score and maps to the re
  const results=await Promise.all(['tv-1','season-1'].map(id=>loadFlashScores([{...game,id}],date,{fetchImpl})));
  assert.deepEqual(results.map(r=>r.entries.map(m=>[m.id,m.scoreState,m.score])),[[['tv-1','final',[3,1]]],[['season-1','final',[3,1]]]]);
 });
+
+import {parseFlashscore} from '../dist/flashscore.js';
+import {parseFlashscore as parseRelay} from '../supabase/functions/sportshub-live/flashscore.js';
+test('All five unmatched spellings from the 17–18 December relay resolve in the browser and on the server',()=>{
+ for(const [competition,sport,path,home,away,first,second] of [
+  ['el',3,'basketball/europe/euroleague','Crvena Zvezda Meridianbet Belgrade','Besiktas Fuzul Istanbul','Ερυθρός Αστέρας','Μπεσικτάς'],
+  ['el',3,'basketball/europe/euroleague','LDLC ASVEL Villeurbanne','Dubai Basketball','Βιλλερμπάν','Ντουμπάι'],
+  ['elite',3,'basketball/greece/elite-league','ΑΕ ΨΥΧΙΚΟΥ','Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ','Ψυχικό','Γλαύκος Έσπερος'],
+  ['volley-m',12,'volleyball/greece/volley-league','Πανιώνιος Betsson','Π.Α.Ο.Κ.','Πανιώνιος','ΠΑΟΚ'],
+  ['conference',1,'football/europe/conference-league','Universitatea Craiova','F.C. København','Ουνιβερσιτάτεα Κραϊόβα','Κοπεγχάγη']
+ ]){
+  const m={id:competition,competition,home,away,date};
+  const feed='SA÷'+sport+'¬~ZA÷league¬ZL÷/'+path+'/¬~AA÷abc¬AD÷'+Date.parse(event.startsAt)/1000+'¬AB÷2¬AC÷13¬AE÷'+first+'¬AF÷'+second+'¬AG÷1¬AH÷0¬';
+  for(const parse of [parseFlashscore,parseRelay]){
+   assert.equal(parse(feed,[m],{date,sport}).entries[0]?.id,m.id,home);
+   assert.equal(parse(feed,[{...m,home:away,away:home}],{date,sport}).entries.length,0);
+   assert.equal(parse(feed,[m,{...m,id:'duplicate'}],{date,sport}).entries.length,0);
+  }
+ }
+});
+test('Nova searches match Latin and mixed Greek TV labels',()=>{
+ const rows=[{channel:'ΝovasportsStart'},{channel:'Novasports Εxtra1'},{channel:'Magenta Sport 2'}];
+ for(const search of ['Nova','nova sports','Novasports'])assert.deepEqual(filterMatches(rows,{search}),rows.slice(0,2));
+ assert.deepEqual(filterMatches(rows,{search:'extra'}),[rows[1]]);
+});
+
+import {catalogRoster} from '../dist/detail-data.js';
+test('Panathinaikos has a local EuroLeague roster and portrait when the live club endpoint is unavailable',async()=>{
+ const p=JSON.parse(await readFile('docs/rosters/el.json','utf8'));
+ const team=catalogRoster(p,'Panathinaikos AKTOR Athens',{id:'el',sport:'basketball'});
+ assert.ok(team?.players?.length>=5);
+ assert.ok(team.players.some(p=>p.photo?.startsWith('https://')));
+});

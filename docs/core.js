@@ -11,6 +11,8 @@ export function athensDay(date=new Date()){const parts=Object.fromEntries(athens
 export function chooseRound(matches,today){const dated=matches.filter(m=>m.date&&m.round).sort((a,b)=>a.date.localeCompare(b.date));const next=dated.find(m=>m.date>=today);return next?.round||dated.at(-1)?.round||matches.at(-1)?.round||'';}
 const searchKey=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('el').replace(/ς/g,'σ').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const aliasKey=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('el').replace(/[^\p{L}\p{N}]/gu,'');
-export function filterMatches(matches,{round='',search='',favoritesOnly=false,favorites=[],date=''}={}){const q=searchKey(search);return matches.filter(m=>(!date||m.date===date)&&(!round||m.round===round)&&(!q||[m.channel,m.competitionLabel,m.sportLabel,m.home,m.away,...m.homeAliases||[],...m.awayAliases||[]].flatMap(n=>[n,...aliases[aliasKey(n)]||[]]).map(searchKey).join(' ').includes(q))&&(!favoritesOnly||favorites.includes(m.id)));}
+// Some programme titles mix Greek and Latin characters in the same channel name.
+const channelKey=s=>String(s||'').replace(/Νova/gi,'Nova').replace(/Εxtra/gi,'Extra').replace(/(nova|magenta)\s*(sports?)/gi,'$1$2');
+export function filterMatches(matches,{round='',search='',favoritesOnly=false,favorites=[],date=''}={}){const q=searchKey(channelKey(search));return matches.filter(m=>(!date||m.date===date)&&(!round||m.round===round)&&(!q||[channelKey(m.channel),m.competitionLabel,m.sportLabel,m.home,m.away,...m.homeAliases||[],...m.awayAliases||[]].flatMap(n=>[n,...aliases[aliasKey(n)]||[]]).map(searchKey).join(' ').includes(q))&&(!favoritesOnly||favorites.includes(m.id)));}
 export function shiftDay(date,delta){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+delta);return d.toISOString().slice(0,10);}
 
