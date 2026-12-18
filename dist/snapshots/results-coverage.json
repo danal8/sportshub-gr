@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-18T14:27:01.016Z",
+  "checkedAt": "2026-12-18T19:11:37.330Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -629,17 +629,9 @@
     {
       "competition": "volley-m",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-m-9-52",
-          "competition": "volley-m",
-          "date": "2026-12-18",
-          "home": "Πανιώνιος Betsson",
-          "away": "Π.Α.Ο.Κ."
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 48
+      "finals": 49
     },
     {
       "competition": "volley-w",
