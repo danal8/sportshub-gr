@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-18T19:11:37.330Z",
+  "checkedAt": "2026-12-18T20:04:28.237Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -70,17 +70,10 @@
           "date": "2026-12-18",
           "home": "Olympiacos Piraeus",
           "away": "Partizan Mozzart Bet Belgrade"
-        },
-        {
-          "id": "E-176",
-          "competition": "el",
-          "date": "2026-12-18",
-          "home": "Anadolu Efes Istanbul",
-          "away": "Armani Olimpia Milan"
         }
       ],
       "sourceError": null,
-      "finals": 174
+      "finals": 175
     },
     {
       "competition": "elite",
@@ -595,13 +588,6 @@
           "away": "US Lecce"
         },
         {
-          "id": "seriea-2026-12-20-Frosinone Calcio-SS Lazio-153",
-          "competition": "seriea",
-          "date": "2026-12-18",
-          "home": "Frosinone Calcio",
-          "away": "SS Lazio"
-        },
-        {
           "id": "seriea-2026-12-20-US Lecce-FC Internazionale Milano-157",
           "competition": "seriea",
           "date": "2026-12-18",
@@ -610,7 +596,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 139
+      "finals": 140
     },
     {
       "competition": "sl",
