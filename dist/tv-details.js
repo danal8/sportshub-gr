@@ -1,5 +1,5 @@
 import{mergeResultUpdates}from'./result-reconciliation.js?v=77';
-import{sourceClock}from'./live-scores.js?v=77';
+import{sourceClock}from'./live-scores.js?v=92';
 import{teamKey}from'./badges.js?v=77';
 import{aliases}from'./team-aliases.js?v=77';
 import{loadProvider}from'./providers.js?v=77';
@@ -12,7 +12,7 @@ export function parseTVDetails(raw,id,checkedAt=new Date().toISOString()){
  const expected=id==='nba'?2027:2026;if(raw.leagues?.[0]?.season?.year!==expected)throw Error('Λανθασμένη σεζόν σκορ');
  return(raw.events||[]).flatMap(e=>{const g=e.competitions?.[0],h=g?.competitors?.find(c=>c.homeAway==='home'),a=g?.competitors?.find(c=>c.homeAway==='away'),d=new Date(e.date);if(!h?.team?.displayName||!a?.team?.displayName||!Number.isFinite(+d))return[];
   const gameStatus=g.status||e.status,state=gameStatus?.type,score=[h.score,a.score].map(v=>v===null||v===undefined||v===''?NaN:Number(v?.value??v)),valid=score.every(v=>Number.isInteger(v)&&v>=0)&&(state?.completed||state?.state==='in');
-  const result={id:'espn-'+e.id,competition:id,home:h.team.displayName,away:a.team.displayName,homeAliases:[h.team.shortDisplayName,h.team.name].filter(Boolean),awayAliases:[a.team.shortDisplayName,a.team.name].filter(Boolean),...athens(d),startsAt:e.date,checkedAt,score:valid?score:null,scoreState:valid?(state.completed?'final':'live'):null,clock:valid?sourceClock(gameStatus,leagues[id][0]):null,provider:'ESPN',source:'https://www.espn.com/'};
+  const result={id:'espn-'+e.id,competition:id,home:h.team.displayName,away:a.team.displayName,homeAliases:[h.team.shortDisplayName,h.team.name].filter(Boolean),awayAliases:[a.team.shortDisplayName,a.team.name].filter(Boolean),...athens(d),startsAt:e.date,...(g.timeValid===false||e.timeValid===false||/TBD|POSTPON|CANCEL|SUSPEND|DELAY/i.test(state?.name||'')?{kickoffConfirmed:false}:{}),checkedAt,score:valid?score:null,scoreState:valid?(state.completed?'final':'live'):null,clock:valid?sourceClock(gameStatus,leagues[id][0]):null,provider:'ESPN',source:'https://www.espn.com/'};
   const o=g.odds?.find(o=>o.provider?.name==='DraftKings');
   if(o&&state?.state==='pre'){const home=decimalOdds(o.moneyline?.home?.close?.odds??o.homeTeamOdds?.moneyLine),away=decimalOdds(o.moneyline?.away?.close?.odds??o.awayTeamOdds?.moneyLine),draw=decimalOdds(o.moneyline?.draw?.close?.odds??o.drawOdds?.moneyLine),url=bookURL(o);if(home&&away&&url&&(id==='nba'||draw))result.odds={bookmaker:'DraftKings',via:'ESPN',market:id==='nba'?'Νικητής αγώνα':'1Χ2',home,away,...(id==='nba'?{}:{draw}),url,checkedAt,startsAt:e.date};}
   return[result];

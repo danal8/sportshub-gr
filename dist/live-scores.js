@@ -1,10 +1,10 @@
-import{loadFlashScores,preferScoreSources}from'./flashscore.js?v=77';
+import{loadFlashScores,preferScoreSources}from'./flashscore.js?v=92';
 import{VOLLEY_RESULTS,verifiedVolleyEntries,loadWomenResults}from'./volley-scores.js?v=77';
 import{GBL_LIVE,verifiedGblEntries}from'./gbl-scores.js?v=77';
 import{mergeResultUpdates,sameResultMatch}from'./result-reconciliation.js?v=77';
 import{teamKey}from'./badges.js?v=77';
 import{aliases}from'./team-aliases.js?v=77';
-import{athensDay,shiftDay}from'./core.js?v=77';
+import{athensDay,shiftDay}from'./core.js?v=92';
 import{openGames,euroGames}from'./direct.js?v=83';
 import{sl2Score}from'./results.js?v=77';
 export const LIVE_INTERVAL=30000,LIVE_TTL=90000;
@@ -53,7 +53,7 @@ export function isFreshLive(match,now=Date.now()){
 }
 export function mergeLiveMatches(matches,entries,{date,competitionIDs}={}){
  const out=applyLiveScores(matches,entries),allowed=new Set(competitionIDs||matches.map(m=>m.competition));
- for(const x of entries){if(!allowed.has(x.competition)||x.date!==date||!(isFreshLive(x)||x.scoreState==='final'&&score(x.score))||out.some(m=>sameResultMatch(m,x)))continue;out.push({...x,scoreCheckedAt:x.checkedAt,scoreClock:x.clock,scoreSource:x.source});}
+ for(const x of entries){if(!allowed.has(x.competition)||x.date!==date||!(isFreshLive(x)||x.scoreState==='final'&&score(x.score))||out.some(m=>sameResultMatch(m,x)))continue;out.push({...x,scoreCheckedAt:x.scoreCheckedAt||x.checkedAt,scoreClock:x.clock||x.scoreClock,scoreSource:x.source||x.scoreSource});}
  return out;
 }
 async function requestJSON(url){const r=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(7000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
@@ -63,32 +63,50 @@ async function requestFeed(key,run,force){
 }
 export async function loadLiveScores(matches,date,{force=false,competitionIDs,onUpdate}={}){
  const entries=[],errors=[],sources=[],succeeded=[];const ids=[...new Set(competitionIDs||matches.filter(m=>m.date===date).map(m=>m.competition))];
- const primary=await loadFlashScores(matches,date,{competitionIDs:ids,force,onUpdate});entries.push(...primary.entries);errors.push(...primary.errors);sources.push(...primary.sources);succeeded.push(...primary.succeeded);if(primary.entries.length)onUpdate?.({...primary,date,checkedAt:new Date().toISOString()});
+ // Keep each provider independent. Publish verified results as they arrive,
+ // including when a slower relay is still waiting for its timeout.
+ const progress=(rows,source)=>{
+  if(!onUpdate||!rows.some(x=>score(x.score)))return;
+  const results=preferScoreSources(matches,rows.filter(x=>score(x.score)));
+  onUpdate({date,entries:results,sources:[source],succeeded:[...new Set(results.map(x=>x.competition))],errors:[],checkedAt:new Date().toISOString()});
+ };
+ const primary=loadFlashScores(matches,date,{competitionIDs:ids,force,onUpdate}).then(report=>{
+  entries.push(...report.entries);errors.push(...report.errors);sources.push(...report.sources);succeeded.push(...report.succeeded);
+ });
+ const scoreboards=async()=>{
  await Promise.all(ids.filter(id=>liveLeagues[id]).map(async id=>{
  try{const value=await requestFeed(id+'-'+date,async()=>{
  const [sport,league]=liveLeagues[id],days=id==='nba'?[date,shiftDay(date,-1)]:[date],out=[];
- for(const day of days){const url='https://site.web.api.espn.com/apis/site/v2/sports/'+sport+'/'+league+'/scoreboard?region=us&lang=en&contentorigin=espn&limit=1000&dates='+day.replaceAll('-','')+'&t='+Date.now();const raw=await requestJSON(url);out.push(...parseLiveScoreboard(raw,id,new Date().toISOString()).filter(e=>e.date===date));}
- return[...new Map(out.map(e=>[e.id,e])).values()];},force);entries.push(...value);succeeded.push(id);sources.push('ESPN');
+ const boards=await Promise.allSettled(days.map(async day=>{const url='https://site.web.api.espn.com/apis/site/v2/sports/'+sport+'/'+league+'/scoreboard?region=us&lang=en&contentorigin=espn&limit=1000&dates='+day.replaceAll('-','')+'&t='+Date.now();const raw=await requestJSON(url);return parseLiveScoreboard(raw,id,new Date().toISOString()).filter(e=>e.date===date);}));
+ if(boards.every(b=>b.status==='rejected'))throw boards[0].reason;
+ for(const board of boards)if(board.status==='fulfilled')out.push(...board.value);else errors.push({id,error:board.reason.message});
+ return[...new Map(out.map(e=>[e.id,e])).values()];},force);entries.push(...value);succeeded.push(id);sources.push('ESPN');progress(value,'ESPN');
  }catch(e){errors.push({id,error:e.message});}
  }));
- if(ids.includes('sl2')&&(!matches.some(m=>m.competition==='sl2'&&m.date===date)||!matches.filter(m=>m.competition==='sl2'&&m.date===date).every(m=>entries.some(x=>sameResultMatch(m,x)))))try{
-  const value=await requestFeed('sl2-live-'+date,async()=>{const source='https://www.sl2.gr/api/sportsdata/v1/competitions/sl2-2627/matches',raw=await requestJSON(source+'?t='+Date.now()),checkedAt=new Date().toISOString();if(!Array.isArray(raw)||raw.some(g=>g.competition_slug!=='sl2-2627'))throw Error('Wrong SL2 competition');return raw.filter(g=>g.date===date).map(g=>({id:'sl2-'+g.id,competition:'sl2',date:g.date,time:g.time?.slice(0,5),home:g.home_team.name_el,away:g.away_team.name_el,homeBadge:g.home_team.logo?.small,awayBadge:g.away_team.logo?.small,...sl2Score(g),checkedAt,source,provider:'Super League 2',clock:g.status==='halftime'?'Ημίχρονο':null}));},force);entries.push(...value.filter(m=>score(m.score)));succeeded.push('sl2');sources.push('Super League 2');
+ const openLeagues={pl:'pl',bund:'bl1',cl:'ucl',europa:'uel2026'};
+ await Promise.all(ids.filter(id=>openLeagues[id]&&matches.some(m=>m.competition===id&&m.date===date&&!entries.some(x=>x.competition===id&&score(x.score)&&same(m.home,x.home,x.homeAliases)&&same(m.away,x.away,x.awayAliases)))).map(async id=>{
+  try{const value=await requestFeed('open-live-'+id+'-'+date,async()=>{const url='https://api.openligadb.de/getmatchdata/'+openLeagues[id]+'/2026',raw=await requestJSON(url),checkedAt=new Date().toISOString();return openGames(raw,id,2026).filter(m=>m.date===date&&['live','final'].includes(m.scoreState)).map(m=>({...m,competition:id,checkedAt,source:url,provider:'OpenLigaDB'}));},force);
+   for(const x of value)if(!entries.some(m=>m.competition===id&&score(m.score)&&same(m.home,x.home,x.homeAliases)&&same(m.away,x.away,x.awayAliases)))entries.push(x);if(value.length){sources.push('OpenLigaDB');progress(value,'OpenLigaDB');}
+  }catch(e){errors.push({id:'open-'+id,error:e.message});}
+ }));
+ };
+ const greekFootball=async()=>{
+ if(ids.includes('sl2'))try{
+  const value=await requestFeed('sl2-live-'+date,async()=>{const source='https://www.sl2.gr/api/sportsdata/v1/competitions/sl2-2627/matches',raw=await requestJSON(source+'?t='+Date.now()),checkedAt=new Date().toISOString();if(!Array.isArray(raw)||raw.some(g=>g.competition_slug!=='sl2-2627'))throw Error('Wrong SL2 competition');return raw.filter(g=>g.date===date).map(g=>({id:'sl2-'+g.id,competition:'sl2',date:g.date,time:g.time?.slice(0,5),home:g.home_team.name_el,away:g.away_team.name_el,homeBadge:g.home_team.logo?.small,awayBadge:g.away_team.logo?.small,...sl2Score(g),checkedAt,source,provider:'Super League 2',clock:g.status==='halftime'?'Ημίχρονο':null}));},force);entries.push(...value.filter(m=>score(m.score)));succeeded.push('sl2');sources.push('Super League 2');progress(value,'Super League 2');
  }catch(e){errors.push({id:'sl2',error:e.message});}
- if(ids.includes('gbl'))try{const payload=await requestJSON(GBL_LIVE+'?t='+Date.now());entries.push(...verifiedGblEntries(payload,matches).filter(m=>m.date===date));succeeded.push('gbl');sources.push('ΕΣΑΚΕ / Genius Sports');}catch(e){errors.push({id:'gbl',error:e.message});try{const payload=await requestJSON('./snapshots/gbl-live.json');entries.push(...verifiedGblEntries(payload,matches).filter(m=>m.date===date));}catch{}}
+ };
+ const greekBasketball=async()=>{
+ if(ids.includes('gbl'))try{const payload=await requestJSON(GBL_LIVE+'?t='+Date.now());const rows=verifiedGblEntries(payload,matches).filter(m=>m.date===date);entries.push(...rows);progress(rows,'ΕΣΑΚΕ / Genius Sports');succeeded.push('gbl');sources.push('ΕΣΑΚΕ / Genius Sports');}catch(e){errors.push({id:'gbl',error:e.message});try{const payload=await requestJSON('./snapshots/gbl-live.json');const rows=verifiedGblEntries(payload,matches).filter(m=>m.date===date);entries.push(...rows);progress(rows,'ΕΣΑΚΕ / Genius Sports');}catch{}}
+ };
+ const volleyballResults=async()=>{
  const volleyIDs=ids.filter(id=>['volley-m','volley-w'].includes(id));
  if(volleyIDs.length)await Promise.all([
   (async()=>{try{const payload=await requestJSON(VOLLEY_RESULTS+'?t='+Date.now());entries.push(...verifiedVolleyEntries(payload,matches).filter(m=>m.date===date));succeeded.push(...volleyIDs);sources.push('ESAP / EOPE');}catch(e){errors.push({id:'volley-results',error:e.message});try{const payload=await requestJSON('./snapshots/volley-results.json?t='+Date.now());entries.push(...verifiedVolleyEntries(payload,matches).filter(m=>m.date===date));}catch{}}})(),
   (async()=>{if(!volleyIDs.includes('volley-w'))return;const r=await loadWomenResults(matches,date,{fetchJSON:requestJSON});for(const x of r.entries){const i=entries.findIndex(m=>m.competition===x.competition&&m.id===x.id);if(i>=0)entries.splice(i,1);entries.push(x);}if(!r.errors.length){succeeded.push('volley-w');sources.push('EOPE');}else errors.push(...r.errors.map(error=>({id:'volley-w',error})));})()
  ]);
- // Coalesce independent result sources before reconciliation (which rejects ambiguous duplicates).
- const volleyball=new Map();for(const x of entries)if(['volley-m','volley-w'].includes(x.competition)){const k=x.competition+'|'+x.id,old=volleyball.get(k);if(!old||Date.parse(x.scoreCheckedAt||x.checkedAt)>Date.parse(old.scoreCheckedAt||old.checkedAt))volleyball.set(k,x);}
- for(let i=entries.length-1;i>=0;i--)if(['volley-m','volley-w'].includes(entries[i].competition))entries.splice(i,1);entries.push(...volleyball.values());
- const openLeagues={pl:'pl',bund:'bl1',cl:'ucl',europa:'uel2026'};
- await Promise.all(ids.filter(id=>openLeagues[id]&&matches.some(m=>m.competition===id&&m.date===date&&!entries.some(x=>x.competition===id&&same(m.home,x.home,x.homeAliases)&&same(m.away,x.away,x.awayAliases)))).map(async id=>{
-  try{const value=await requestFeed('open-live-'+id+'-'+date,async()=>{const url='https://api.openligadb.de/getmatchdata/'+openLeagues[id]+'/2026',raw=await requestJSON(url),checkedAt=new Date().toISOString();return openGames(raw,id,2026).filter(m=>m.date===date&&['live','final'].includes(m.scoreState)).map(m=>({...m,competition:id,checkedAt,source:url,provider:'OpenLigaDB'}));},force);
-   for(const x of value)if(!entries.some(m=>m.competition===id&&same(m.home,x.home,x.homeAliases)&&same(m.away,x.away,x.awayAliases)))entries.push(x);if(value.length)sources.push('OpenLigaDB');
-  }catch(e){errors.push({id:'open-'+id,error:e.message});}
- }));
+  progress(entries.filter(x=>volleyIDs.includes(x.competition)),'ESAP / EOPE');
+ };
+ const euroHeaders=async()=>{
  const euroMatches=matches.filter(m=>m.date===date&&['el','eurocup'].includes(m.competition));
  const euroRefs=[];
  await Promise.all([...new Set(euroMatches.map(m=>m.competition))].map(async id=>{
@@ -100,13 +118,17 @@ export async function loadLiveScores(matches,date,{force=false,competitionIDs,on
  const key=m.competition+'-'+m.id;try{const value=await requestFeed(key,async()=>{const season=(m.competition==='el'?'E':'U')+'2026',base='https://live.euroleague.net/api/',query='?gamecode='+m.id.split('-')[1]+'&seasoncode='+season,raw=await requestJSON(base+'Header'+query);let pbp;
  if(raw.Live===false&&m.scoreState!=='final'&&Number(String(raw.GameTime||'').split(':')[0])>=40)pbp=await requestJSON(base+'PlaybyPlay'+query);
  return parseEuroHeader(raw,m,new Date().toISOString(),pbp);},force);
- if(value)entries.push(value);succeeded.push(key);sources.push('Euroleague Basketball');
+ if(value){entries.push(value);progress([value],'Euroleague Basketball');}succeeded.push(key);sources.push('Euroleague Basketball');
  }catch(e){errors.push({id:key,error:e.message});}
  }));
+ };
+ const euroSchedules=async()=>{
  await Promise.all(ids.filter(id=>['el','eurocup'].includes(id)).map(async id=>{try{
   const code=id==='el'?'E':'U',value=await requestFeed('euro-games-live-'+id+'-'+date,async()=>{const source='https://api-live.euroleague.net/v2/competitions/'+code+'/seasons/'+code+'2026/games',raw=await requestJSON(source),checkedAt=new Date().toISOString();return euroGames(raw,code,'2026').filter(m=>m.date===date&&['live','final'].includes(m.scoreState)).map(m=>({...m,competition:id,checkedAt,source,provider:'Euroleague Basketball'}));},force);
-  for(const x of value)if(!entries.some(m=>m.competition===id&&same(m.home,x.home,x.homeAliases)&&same(m.away,x.away,x.awayAliases)))entries.push(x);succeeded.push('official-'+id);if(value.length)sources.push('Euroleague Basketball');
+  entries.push(...value);progress(value,'Euroleague Basketball');succeeded.push('official-'+id);if(value.length)sources.push('Euroleague Basketball');
  }catch(e){errors.push({id:'official-'+id,error:e.message});}}));
+ };
+ await Promise.all([primary,scoreboards(),greekFootball(),greekBasketball(),volleyballResults(),euroHeaders(),euroSchedules()]);
  return{date,entries:preferScoreSources(matches,entries),succeeded,errors,sources:[...new Set(sources)],checkedAt:new Date().toISOString()};
 }
 

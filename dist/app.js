@@ -1,20 +1,22 @@
+import{sameResultMatch}from'./result-reconciliation.js?v=77';
+import{preferScoreSources}from'./flashscore.js?v=92';
 import {volleyStandings} from './volley-standings.js';
 import{standingsTable}from'./standings-table.js?v=79';
 import{pointsAdjustment}from'./match-standings.js?v=83';
 import{sourceStatusText}from'./source-status.js?v=77';
 import{standingsCoverage}from'./standings-health.js?v=91';
 import{refreshNBAStandings}from'./nba.js?v=91';
-import{tvOnlyCompetitions}from'./tv-meta.js?v=77';
-import{loadTVGuide,normalizeTVListing}from'./tv-guide.js?v=90';
+import{tvOnlyCompetitions}from'./tv-meta.js?v=92';
+import{loadTVGuide,normalizeTVListing}from'./tv-guide.js?v=92';
 import{loadDailySchedule}from'./daily-schedule.js?v=77';
 import{savePreference}from'./preference-storage.js?v=77';
 import{FAVORITES_KEY,sanitizeFavorites,isFavorite,toggleFavorite,favoriteMatches}from'./fixture-favorites.js?v=77';
 import{loadHighlightsIndex,selectHighlights,highlightMatch,highlightsState}from'./highlights.js?v=77';
 import{displayTeamName}from'./team-display.js?v=77';
-import{loadLiveScores,applyLiveScores,mergeLiveMatches,isFreshLive,LIVE_INTERVAL}from'./live-scores.js?v=83';
+import{loadLiveScores,applyLiveScores,mergeLiveMatches,isFreshLive,LIVE_INTERVAL}from'./live-scores.js?v=92';
 import{makeSelection,sanitizeSelections,selectionForTeam,addSelection,weekRange,weeklyMatches,selectedCompetitions,teamIdentity}from'./my-teams.js?v=77';
 import{teamMarkup}from'./team-view.js?v=77';
-import{loadTVDetails,applyTVDetails}from'./tv-details.js?v=77';
+import{loadTVDetails,applyTVDetails}from'./tv-details.js?v=92';
 import{defaultCompetition,orderedCompetitions}from'./competition-order.js?v=77';
 import{badgeSources,loadBadgeCatalog,rememberBadges}from'./badges.js?v=86';
 import{resultLabel}from'./results.js?v=77';
@@ -25,7 +27,7 @@ import{scheduleEntries,daySchedule}from'./schedule.js?v=77';
 import{loadNova}from'./tv.js?v=89';
 import {loadProvider,isConnected,rememberConfirmedResults} from './providers.js?v=91';
 import {competitions,checkedAt,eliteSchedule,eliteTV,eliteMatches,broadcasts,currentTV,gblStandings} from './data.js?v=78';
-import {escapeHTML as e,normalizeFootball,calculateTable,athensDay,chooseRound,filterMatches,shiftDay} from './core.js?v=81';
+import {escapeHTML as e,normalizeFootball,calculateTable,athensDay,chooseRound,filterMatches,shiftDay} from './core.js?v=92';
 const $=id=>document.getElementById(id);
 const shortLabels={volleyball:'Βόλεϊ',football:'Ποδ.',basketball:'Μπασκ.',tv:'TV',matches:'Αγώνες',standings:'Βαθμοί'};
 const nav=[['football','⚽','Ποδόσφαιρο'],['basketball','◉','Μπάσκετ'],['volleyball','','Βόλεϊ'],['tv','▣','Τηλεόραση'],['matches','▦','Αγώνες'],['standings','≡','Βαθμολογίες']];
@@ -36,7 +38,8 @@ function save(key,value){try{localStorage.setItem(key,JSON.stringify(value));ret
 let followedTeams=sanitizeSelections(read('sh-followed-teams-v1',[]));
 let favoriteFixtures=sanitizeFavorites(read(FAVORITES_KEY,[]));
 let pendingTeam=null;
-let liveEntries=[],liveReport=null,liveGeneration=0,livePending=false,liveQueued=false;
+let liveEntries=[],liveReport=null,liveGeneration=0,livePending=null,liveQueued=false,pendingRequest=0;
+let lastMarkup='',lastFirst=null;
 const tvCache=new Map(),scheduleCache=new Map(),tvDetailsCache=new Map();
 const allMatches={id:'all-matches',name:'Όλες οι διοργανώσεις',sport:'all'};
 const allTV={id:'all-tv',name:'Όλες οι διοργανώσεις',sport:'all',url:'https://www.novasports.gr/tv-program/'};
@@ -80,7 +83,7 @@ async function loadDaily(request,force){
  async function reader(){while(cursor<list.length){const c=list[cursor++];try{let p;if(isConnected(c.id))p=await loadProvider(c.id,season,{force});else{const source=`https://raw.githubusercontent.com/openfootball/football.json/master/${season}/${c.file}.json`,r=await fetch(source,{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);p={matches:normalizeFootball(await r.json(),c.id),source,retrievedAt:new Date().toISOString()};}if(request!==state.request)return;if(p.fallback)state.dailyErrors.push(c.name);scheduleCache.set(season+'-'+c.id,{...p,entries:scheduleEntries(p,c)});}catch(error){if(request!==state.request)return;state.dailyErrors.push(c.name);}pending--;state.dailyPending=pending;show();}}
  await Promise.all([reader(),reader(),reader(),reader()]);
 }
-async function load(force=false){const request=++state.request,c=current(),season=state.season,tvDate=state.tvDate,tvKey=id=>season+'-'+id+(id==='nova'?'-'+tvDate:'');state.matches=[];state.meta=null;state.loading=true;renderHeader();$('view').innerHTML=empty('Φόρτωση δεδομένων','Ελέγχεται η επιλεγμένη πηγή.');$('refresh').disabled=true;let message='';
+async function load(force=false){const request=++state.request,c=current(),season=state.season,tvDate=state.tvDate,tvKey=id=>season+'-'+id+(id==='nova'?'-'+tvDate:'');state.matches=[];state.meta=null;liveReport=null;liveQueued=false;state.loading=true;renderHeader();$('view').innerHTML=empty('Φόρτωση δεδομένων','Ελέγχεται η επιλεγμένη πηγή.');$('refresh').disabled=true;let message='';
  try{
  if(state.tab==='matches'){await loadDaily(request,force);message=$('source-warning').textContent||$('status').textContent;}else if(isConnected(c.id)&&state.tab!=='tv'){
  const payload=await loadProvider(c.id,season,{force});if(request!==state.request)return;state.matches=payload.matches;state.meta=payload;message=payload.fallback?'Προβάλλονται αποθηκευμένα στοιχεία.':payload.partial?'Μερικό πρόγραμμα.':'';
@@ -93,9 +96,9 @@ async function load(force=false){const request=++state.request,c=current(),seaso
   if(state.tab==='tv'){
    let guide;try{guide=await loadTVGuide(tvDate,{competition:c.id,force});}catch{}
    if(request!==state.request)return;
-   if(guide){state.tvErrors=[];state.tvSources=guide.sources;state.matches=guide.matches;}
+   if(guide){state.tvErrors=guide.sources.filter(s=>s.fallback);state.tvSources=guide.sources;state.matches=guide.matches;}
    else{
-   state.tvErrors=[];const feeds=['elite','gbl','sl2','volley-w','volley-m','greek-cup','nova'].filter(id=>c.id==='all-tv'||id===c.id||id==='nova');
+   state.tvErrors=[];const feeds=['greece-football','greece-basket','elite','gbl','sl2','volley-w','volley-m','greek-cup','nova'].filter(id=>c.id==='all-tv'||id===c.id||id==='nova');
    const show=()=>{if(request!==state.request)return;state.tvSources=feeds.map(id=>tvCache.get(tvKey(id))).filter(Boolean);state.matches=applyTVDetails(state.tvSources.flatMap(p=>p.matches).filter(m=>m.live&&m.date&&m.time&&m.channel&&(c.id==='all-tv'||m.competition===c.id)),tvDetailsCache.get(tvDate)?.entries||[]);};
    show();notify('Ενημέρωση…');
    const tasks=feeds.map(async id=>{try{const p=await(id==='nova'?loadNova(tvDate):loadProvider(id,season,{force}));if(request!==state.request)return;
@@ -121,6 +124,9 @@ async function refreshTVExtras(request,date,competition,force){
 function oddsLine(m){const o=m.odds,age=Date.now()-Date.parse(o?.checkedAt);if(!Number.isFinite(age)||!Number.isFinite(Date.parse(o?.startsAt))||!o||o.bookmaker!=='DraftKings'||age< -60000||age>=600000||Date.now()>=Date.parse(o.startsAt)||![o.home,o.away,...(o.draw===undefined?[]:[o.draw])].every(n=>typeof n==='number'&&Number.isFinite(n)&&n>1))return '';return '<div class="odds-line"><span class="odds-prices">'+(o.market==='Νικητής αγώνα'?'Νικητής · ':'')+'1 <b>'+o.home.toFixed(2)+'</b>'+(o.draw===undefined?'':' · Χ <b>'+o.draw.toFixed(2)+'</b>')+' · 2 <b>'+o.away.toFixed(2)+'</b></span><span class="odds-source">'+link(o.url,'DraftKings')+' · μέσω ESPN · Έλεγχος '+e(new Intl.DateTimeFormat('el-GR',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit'}).format(new Date(o.checkedAt)))+'</span></div>';}
 function renderHeader(){const c=current();$('favorites-only').hidden=!['matches','tv'].includes(state.tab);$('favorites-only').setAttribute('aria-pressed',String(state.favoritesOnly));const headingFilters=state.tab==='matches'&&matchMedia('(min-width:701px)').matches;$('match-quick-filters').hidden=!headingFilters;(headingFilters?$('match-quick-filters'):['matches','tv'].includes(state.tab)?$('tv-day'):document.querySelector('.filters')).append($('live-only'));$('live-only').before($('favorites-only'));$('live-only').hidden=!['matches','football','basketball','volleyball'].includes(state.tab);$('live-only').setAttribute('aria-pressed',String(state.liveOnly));document.body.dataset.tab=state.tab;renderMyTeamsControls();$('season').closest('label').hidden=state.tab==='tv';renderNav();$('page-title').textContent=state.tab==='standings'?'Βαθμολογίες διοργανώσεων':state.tab==='tv'?'Τηλεοπτικό πρόγραμμα':state.tab==='football'?'Πρόγραμμα ποδοσφαίρου':state.tab==='basketball'?'Πρόγραμμα μπάσκετ':state.tab==='volleyball'?'Πρόγραμμα βόλεϊ':(state.myTeams?'Οι ομάδες μου · Εβδομάδα':'Όλοι οι αγώνες της ημέρας');$('section-title').textContent=c.name;$('sport-label').textContent=c.sport==='all'?(state.tab==='matches'?'ΟΛΑ ΤΑ ΑΘΛΗΜΑΤΑ':'ΑΘΛΗΤΙΚΗ ΤΗΛΕΟΡΑΣΗ'):c.sport==='football'?'ΠΟΔΟΣΦΑΙΡΟ':c.sport==='volleyball'?'ΒΟΛΕΪ':'ΜΠΑΣΚΕΤ';$('round-label').querySelector('.filter-label').textContent=state.id==='nba'?'Ημερομηνία αγώνων':'Αγωνιστική';$('round-label').hidden=['standings','tv','matches'].includes(state.tab);$('tv-day').hidden=!['tv','matches'].includes(state.tab);$('day-label').textContent=state.tab==='matches'?(state.myTeams?'Εβδομάδα ημερομηνίας':'Ημερήσιο πρόγραμμα'):'Ζωντανές μεταδόσεις';$('tv-archive').closest('label').hidden=true;$('tv-date').value=state.tvDate;$('week-range').hidden=!(state.tab==='matches'&&state.myTeams);if(!$('week-range').hidden){const w=weekRange(state.tvDate);$('week-range').textContent=shortDate(w.start)+' – '+shortDate(w.end);}$('prev-day').setAttribute('aria-label',state.tab==='matches'&&state.myTeams?'Προηγούμενη εβδομάδα':'Προηγούμενη ημέρα');$('next-day').setAttribute('aria-label',state.tab==='matches'&&state.myTeams?'Επόμενη εβδομάδα':'Επόμενη ημέρα');$('coverage').textContent=state.meta?.partial?(c.id==='greek-cup'?'Μερική κάλυψη · ΕΠΟ':'Μερική κάλυψη · TheSportsDB'):c.id==='sl'?'':' ';
  $('coverage').hidden=!state.meta?.partial&&!['matches','tv'].includes(state.tab);
+ const searchable=['tv','matches'].includes(state.tab);
+ $('search').placeholder=searchable?'Ομάδα, κανάλι ή διοργάνωση…':'Αναζήτηση…';
+ $('search').closest('label').querySelector('.filter-label').textContent=searchable?'Αναζήτηση':'Αναζήτηση ομάδας';
  if(state.tab==='matches')$('coverage').textContent=state.myTeams?'Δευτέρα – Κυριακή':'Όλα τα αθλήματα · Ανά ημέρα';else if(state.tab==='tv')$('coverage').textContent='Μόνο ζωντανές';}
 function render(){
  renderFreshness();renderedMatches=[];const c=current();if(state.tab!=='standings')state.matches=applyLiveScores(state.matches.map(m=>({...m,competition:m.competition||state.id})),liveEntries);renderHeader();
@@ -134,21 +140,27 @@ function render(){
  const favoriteMode=['matches','tv'].includes(state.tab)&&state.favoritesOnly;
  const candidates=favoriteMode?(state.tab==='tv'?state.matches.filter(m=>isFavorite(m,favoriteFixtures)):applyLiveScores(favoriteMatches(state.matches,favoriteFixtures).filter(m=>state.id==='all-matches'||m.competition===state.id),liveEntries)):state.matches;
  let matches=filterMatches(candidates,{round:['tv','matches'].includes(state.tab)?'':state.round,search:state.search,favoritesOnly:false,date:state.tab==='matches'&&!state.myTeams||state.tab==='tv'&&!state.archive?state.tvDate:''});
+ const active=matches.filter(m=>isFreshLive(m)).length;
+ $('live-only').textContent='● LIVE'+(active?' '+active:'');
  if(state.liveOnly&&state.tab!=='tv'&&state.tab!=='standings')matches=matches.filter(m=>isFreshLive(m));
  matches.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));
  if(state.tab==='matches')matches=state.myTeams?weeklyMatches(matches,followedTeams,state.tvDate,Object.fromEntries(competitions.map(c=>[c.id,c.sport]))):daySchedule(matches,state.tvDate);
  if(state.tab==='matches'&&state.myTeams&&!followedTeams.length){$('view').innerHTML=empty('Διάλεξε τις ομάδες σου','Πάτησε ☆ δίπλα σε μία ή περισσότερες ομάδες στις βαθμολογίες. Εδώ θα βλέπεις το εβδομαδιαίο πρόγραμμά τους.')+'<div class="my-teams-empty"><button type="button" data-open-standings>Επιλογή από τις βαθμολογίες</button></div>';return;}
  if(!matches.length&&favoriteMode){$('view').innerHTML=empty(state.liveOnly?'Δεν υπάρχουν αγαπημένοι αγώνες LIVE':'Δεν υπάρχουν αγαπημένοι αγώνες για αυτή την ημέρα','Πρόσθεσε αγώνες με το ☆ στο TV ή στους Αγώνες.');return;}
  if(!matches.length&&state.liveOnly&&!['tv','standings'].includes(state.tab)){$('view').innerHTML=empty('Δεν υπάρχουν επιβεβαιωμένοι LIVE αγώνες','Ο έλεγχος συνεχίζεται αυτόματα όσο η σελίδα είναι ανοιχτή.');return;}
- if(!matches.length){const hasData=state.matches.length>0;if(state.tab==='matches'){if(state.dailyPending&&!state.dailySources?.length){$('view').innerHTML=empty('Φόρτωση ημερήσιου προγράμματος','Συγκεντρώνονται τα διαθέσιμα προγράμματα.');return;}$('view').innerHTML=empty(state.myTeams?'Δεν βρέθηκαν αγώνες αυτή την εβδομάδα':'Δεν βρέθηκαν αγώνες για αυτή την ημέρα',state.myTeams?'Δοκίμασε άλλη εβδομάδα ή διοργάνωση. Εμφανίζονται μόνο διαθέσιμα προγράμματα με ορισμένη ημερομηνία.':'Επίλεξε άλλη ημερομηνία ή διοργάνωση. Αγώνες χωρίς ορισμένη ημερομηνία δεν εμφανίζονται στην ημερήσια λίστα.');return;}if(state.tab==='tv'){$('view').innerHTML=empty(state.loading?'Φόρτωση…':'Δεν βρέθηκαν ζωντανές μεταδόσεις',state.loading?'':dateLabel(state.tvDate));return;}$('view').innerHTML=empty(hasData?'Δεν βρέθηκαν αγώνες':'Δεν υπάρχουν διαθέσιμα στοιχεία',hasData?'Άλλαξε αγωνιστική ή αναζήτηση.':state.tab==='tv'?'Δεν υπάρχει επιβεβαιωμένη λίστα μεταδόσεων για αυτή τη διοργάνωση και σεζόν. Δες τα επίσημα προγράμματα καναλιών δεξιά.':c.note||'Η επιλεγμένη πηγή δεν επέστρεψε πρόγραμμα.',c.url);return;}
+ if(!matches.length){const hasData=state.matches.length>0;if(state.search.trim()){$('view').innerHTML=empty('Δεν βρέθηκαν αποτελέσματα','Δοκίμασε άλλη αναζήτηση ή άλλαξε φίλτρα.');return;}if(state.tab==='matches'){if(state.dailyPending&&!state.dailySources?.length){$('view').innerHTML=empty('Φόρτωση ημερήσιου προγράμματος','Συγκεντρώνονται τα διαθέσιμα προγράμματα.');return;}$('view').innerHTML=empty(state.myTeams?'Δεν βρέθηκαν αγώνες αυτή την εβδομάδα':'Δεν βρέθηκαν αγώνες για αυτή την ημέρα',state.myTeams?'Δοκίμασε άλλη εβδομάδα ή διοργάνωση. Εμφανίζονται μόνο διαθέσιμα προγράμματα με ορισμένη ημερομηνία.':'Επίλεξε άλλη ημερομηνία ή διοργάνωση. Αγώνες χωρίς ορισμένη ημερομηνία δεν εμφανίζονται στην ημερήσια λίστα.');return;}if(state.tab==='tv'){$('view').innerHTML=empty(state.loading?'Φόρτωση…':'Δεν βρέθηκαν ζωντανές μεταδόσεις',state.loading?'':dateLabel(state.tvDate));return;}$('view').innerHTML=empty(hasData?'Δεν βρέθηκαν αγώνες':'Δεν υπάρχουν διαθέσιμα στοιχεία',hasData?'Άλλαξε αγωνιστική ή αναζήτηση.':state.tab==='tv'?'Δεν υπάρχει επιβεβαιωμένη λίστα μεταδόσεων για αυτή τη διοργάνωση και σεζόν. Δες τα επίσημα προγράμματα καναλιών δεξιά.':c.note||'Η επιλεγμένη πηγή δεν επέστρεψε πρόγραμμα.',c.url);return;}
  let day='';let html=state.tab==='matches'?`<div class="daily-summary${state.myTeams?'':' single-day-summary'}"><strong>${matches.length} ${matches.length===1?'αγώνας':'αγώνες'}</strong>${state.myTeams?`<span>${new Set(matches.map(m=>m.competition)).size} διοργανώσεις · ${e(state.myTeams?shortDate(weekRange(state.tvDate).start)+' – '+shortDate(weekRange(state.tvDate).end):dateLabel(state.tvDate))}</span>`:`<strong class="daily-summary-date">${e(dateLabel(state.tvDate))}</strong>`}</div>`:state.meta?.partial?`<div class="notice">${e(state.meta.notice)} ${link(c.id==='greek-cup'?state.meta.source:'https://www.thesportsdb.com/',c.id==='greek-cup'?'Πηγή: ΕΠΟ':'Πηγή: TheSportsDB')}</div>`:'';
  renderedMatches=matches;for(const [matchIndex,m] of matches.entries()){
  if(day!==m.date){day=m.date;if(state.tab!=='matches'||state.myTeams)html+=`<div class="match-date">${e(day?dateLabel(day):'Ημερομηνία υπό ορισμό')}</div>`;}
- const id=m.competition||c.id,sport=m.sportLabel==='Μπάσκετ'?'basketball':m.sportLabel==='Βόλεϊ'?'volleyball':m.sportLabel==='Ποδόσφαιρο'?'football':c.sport,scored=Array.isArray(m.score),label=scored?resultLabel({...m,sportLabel:m.sportLabel||(c.sport==='volleyball'?'Βόλεϊ':'')}):'',live=isFreshLive(m);
+ const id=m.competition||c.id,sport=m.sportLabel==='Μπάσκετ'?'basketball':m.sportLabel==='Βόλεϊ'?'volleyball':m.sportLabel==='Ποδόσφαιρο'?'football':c.sport,scored=Array.isArray(m.score),label=scored?resultLabel({...m,scoreState:m.scoreState==='live'&&!isFreshLive(m)?'current':m.scoreState,sportLabel:m.sportLabel||(c.sport==='volleyball'?'Βόλεϊ':'')}):'',live=isFreshLive(m);
  if(state.tab==='tv'){html+=`<article class="match tv-favorite-match" data-open-match-index="${matchIndex}">${fixtureStar(m,matchIndex)}<button type="button" class="match-time match-open" data-open-match-index="${matchIndex}" aria-label="${e('Στοιχεία αγώνα '+m.home+' – '+m.away)}">${e(m.time||'—')}</button><div class="match-info"><div class="fixture-title">${team(m.home,m.homeBadge,m.competition||c.id,m.sportLabel==='Μπάσκετ'?'basketball':m.sportLabel==='Βόλεϊ'?'volleyball':m.sportLabel==='Ποδόσφαιρο'?'football':c.sport)} <span class="fixture-dash">–</span> ${team(m.away,m.awayBadge,m.competition||c.id,m.sportLabel==='Μπάσκετ'?'basketball':m.sportLabel==='Βόλεϊ'?'volleyball':m.sportLabel==='Ποδόσφαιρο'?'football':c.sport)}</div>${['tv','matches'].includes(state.tab)?`<div class="broadcast-meta">${e([m.sportLabel,m.competitionLabel].filter(Boolean).join(' · '))}</div>`:''}${state.tab==='tv'&&m.channel?`<div class="broadcast-channel"><strong>${e(m.channel)}</strong>${m.streamURL?' '+link(m.streamURL,'Δες'):''}</div>`:''}${state.tab==='tv'?oddsLine(m):''}</div></article>`;continue;}
- html+=`<article class="match compact-match ${live?'is-live':''}" data-open-match-index="${matchIndex}"><div class="match-card-heading">${fixtureStar({...m,competition:id},matchIndex)}<button type="button" class="match-time match-open" data-open-match-index="${matchIndex}" aria-label="${e('Λεπτομέρειες αγώνα '+m.home+' – '+m.away)}"><span>${e(m.time||'—')}</span>${scored?'<small class="match-status">'+e(label)+'</small>':''}</button></div><div class="match-info"><div class="fixture-title"><div class="fixture-team-row">${team(m.home,m.homeBadge,id,sport)}<strong class="team-score">${scored?e(m.score[0]):'–'}</strong></div><div class="fixture-team-row">${team(m.away,m.awayBadge,id,sport)}<strong class="team-score">${scored?e(m.score[1]):'–'}</strong></div></div>${['tv','matches'].includes(state.tab)?'<div class="broadcast-meta">'+e([m.sportLabel,m.competitionLabel].filter(Boolean).join(' · '))+'</div>':''}${scored?'<div class="match-score '+(live?'is-live':'')+'">'+cardHighlight({...m,competition:id})+'</div>':''}${state.tab==='tv'&&m.channel?'<div class="broadcast-channel"><strong>'+e(m.channel)+'</strong>'+(m.streamURL?' '+link(m.streamURL,'Δες'):'')+'</div>':''}${state.tab==='tv'?oddsLine(m):''}</div></article>`;
+ html+=`<article class="match compact-match ${live?'is-live':''}" data-open-match-index="${matchIndex}"><div class="match-card-heading">${fixtureStar({...m,competition:id},matchIndex)}<button type="button" class="match-time match-open" data-open-match-index="${matchIndex}" aria-label="${e('Λεπτομέρειες αγώνα '+m.home+' – '+m.away)}"><span>${e(m.time||'—')}</span>${scored?'<small class="match-status">'+e(label)+'</small>':''}</button></div><div class="match-info"><div class="fixture-title"><div class="fixture-team-row">${team(m.home,m.homeBadge,id,sport)}<strong class="team-score">${scored?e(m.score[0]):'–'}</strong></div><div class="fixture-team-row">${team(m.away,m.awayBadge,id,sport)}<strong class="team-score">${scored?e(m.score[1]):'–'}</strong></div></div>${['tv','matches'].includes(state.tab)?'<div class="broadcast-meta">'+e([m.sportLabel,m.competitionLabel].filter(Boolean).join(' · '))+'</div>':''}${scored?'<div class="match-score '+(live?'is-live':'')+'">'+cardHighlight({...m,competition:id})+'</div>':''}${state.tab==='matches'&&m.channel?'<div class="fixture-channel">'+e(m.channel)+'</div>':''}${state.tab==='tv'?oddsLine(m):''}</div></article>`;
  }
- $('view').innerHTML=html;void refreshCardHighlights();
+ const view=$('view');
+ if(lastMarkup!==html||view.firstElementChild!==lastFirst){
+  view.innerHTML=html;lastMarkup=html;lastFirst=view.firstElementChild;
+ }
+ void refreshCardHighlights();
 }
 function renderTable(c){
  const meta=state.meta,football=c.sport==='football';let rows=meta?.standings||[],computed=false;
@@ -188,9 +200,22 @@ $('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();aw
 window.addEventListener('appinstalled',()=>{installPrompt=null;save('sh-installed',true);$('install').hidden=true;});
 
 window.addEventListener('offline',()=>notify('Εκτός σύνδεσης · τα δεδομένα είναι αποθηκευμένα στιγμιότυπα. Οι εξωτερικές πηγές χρειάζονται internet.'));window.addEventListener('online',()=>load());
-$('today').textContent=new Intl.DateTimeFormat('el-GR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Athens'}).format(new Date());
+let calendarDay=athensDay();
+function rollDay(){
+ const today=athensDay();
+ if(today===calendarDay)return false;
+ const previous=calendarDay;calendarDay=today;
+ displayToday();
+ if(state.tvDate!==previous||['matches','tv'].includes(state.tab)&&state.matches.some(m=>m.date===previous&&isFreshLive(m)))return false;
+ state.tvDate=today;
+ if(['matches','tv'].includes(state.tab)){void load(true);return true;}
+ return false;
+}
+function displayToday(){$('today').textContent=new Intl.DateTimeFormat('el-GR',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Athens'}).format(new Date());}
+displayToday();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>notify('Δεν ενεργοποιήθηκε η offline λειτουργία. Άνοιξε την εφαρμογή μέσω HTTPS ή localhost.'));
 function selectDay(date){
+ if(date!==athensDay())state.liveOnly=false;
  state.tvDate=date;
  state.archive=false;
  $('tv-archive').checked=false;
@@ -206,21 +231,55 @@ document.addEventListener('keydown',event=>{if(document.querySelector('dialog[op
 // Poll live scoreboards separately: never reload the full season or reset the selected round.
 async function refreshLive(force=false){
  if(document.hidden||state.loading||state.tab==='standings')return;
- if(livePending){if(force)liveQueued=true;return;}
+ const context=state.tab+'|'+state.id+'|'+state.tvDate+'|'+state.myTeams;
+ if(livePending===context){if(force||state.request!==pendingRequest)liveQueued=true;return;}
  const today=athensDay(),selected=['matches','tv'].includes(state.tab)?state.tvDate:today;
  const date=state.tab==='matches'&&state.myTeams?(weekRange(selected).start===weekRange(today).start?today:null):selected;
- if(!date)return;let matches=state.matches.map(m=>({...m,competition:m.competition||state.id}));
+ if(!date||date>today)return;let matches=state.matches.map(m=>({...m,competition:m.competition||state.id}));
  if(state.tab==='matches'&&state.myTeams)matches=weeklyMatches(matches,followedTeams,date,Object.fromEntries(competitions.map(c=>[c.id,c.sport])));
- const request=state.request,generation=++liveGeneration,context=state.tab+'|'+state.id+'|'+state.tvDate;livePending=true;
- try{const competitionIDs=state.tab==='matches'?(state.id==='all-matches'?competitions.map(c=>c.id):[state.id]):state.tab==='tv'?[...new Set(matches.map(m=>m.competition))]:[state.id];const applyReport=report=>{if(generation!==liveGeneration||request!==state.request||context!==state.tab+'|'+state.id+'|'+state.tvDate)return;
-  const ids=new Set(report.succeeded.filter(id=>!/^e(?:l|urocup)-/.test(id)));
-  const keys=new Set(report.entries.map(x=>x.competition+'|'+x.id));
-  liveEntries=liveEntries.filter(x=>x.scoreState==='final'||!(x.date===date&&(ids.has(x.competition)||keys.has(x.competition+'|'+x.id))));
-  rememberConfirmedResults(report.entries);for(const x of report.entries){if(x.scoreState!=='final'&&liveEntries.some(old=>old.id===x.id&&old.competition===x.competition&&old.scoreState==='final'))continue;liveEntries=liveEntries.filter(old=>!(old.id===x.id&&old.competition===x.competition&&old.date===x.date));liveEntries.push(x);}
+ const request=state.request,generation=++liveGeneration;livePending=context;pendingRequest=request;
+ try{const competitionIDs=state.tab==='matches'?(state.id==='all-matches'?competitions.map(c=>c.id):[state.id]):state.tab==='tv'?[...new Set(matches.map(m=>m.competition))]:[state.id];const applyReport=report=>{if(generation!==liveGeneration||request!==state.request||context!==state.tab+'|'+state.id+'|'+state.tvDate+'|'+state.myTeams)return;
+  // TV, ESPN and the league can use different IDs for one fixture. Keep
+  // a single verified result across views without merging double headers.
+  const confirmed=[];
+  for(const x of report.entries){
+   if(!Array.isArray(x.score)||x.date!==date)continue;
+   const hits=liveEntries.filter(old=>sameResultMatch(old,x));
+   if(hits.length>1)continue;
+   if(hits.length){
+    const best=preferScoreSources([x],[x,hits[0]])[0];
+    if(best!==x)continue;
+    liveEntries[liveEntries.indexOf(hits[0])]=x;
+   }else liveEntries.push(x);
+   if(x.scoreState==='final')confirmed.push(x);
+  }
+  if(confirmed.length)rememberConfirmedResults(confirmed);
   liveReport=report;state.matches=(state.tab==='tv'?applyLiveScores(state.matches,liveEntries):mergeLiveMatches(state.matches,liveEntries,{date,competitionIDs})).map(m=>{const c=competitions.find(c=>c.id===m.competition);return c?{...m,competitionLabel:c.name,sportLabel:c.sport==='football'?'Ποδόσφαιρο':c.sport==='basketball'?'Μπάσκετ':'Βόλεϊ'}:m;});if(detailPromise)void detailPromise.then(p=>p.updateMatches?.(state.matches));render();
-};const report=await loadLiveScores(matches,date,{force,competitionIDs,onUpdate:applyReport});applyReport(report); }catch{}finally{livePending=false;const queued=liveQueued;liveQueued=false;if(queued||request!==state.request||context!==state.tab+'|'+state.id+'|'+state.tvDate)void refreshLive(queued||request!==state.request);}
+ };
+ // Batch partial responses into one redraw per frame. A tab change owns
+ // a new request immediately, even if a previous provider is still pending.
+ let frame=0,partial=[];
+ const onUpdate=report=>{
+  if(request!==state.request||!report.entries.some(x=>x.score))return;
+  partial.push(...report.entries);
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;applyReport({...report,entries:partial});partial=[];});
+ };
+ const report=await loadLiveScores(matches,date,{force,competitionIDs,onUpdate});
+ if(frame)cancelAnimationFrame(frame);
+ applyReport(report);
+ }catch{}finally{
+  if(generation===liveGeneration){
+   livePending=null;
+   if(liveQueued){liveQueued=false;void refreshLive(true);}
+  }
+ }
 }
-setInterval(()=>{if(document.hidden||state.loading)return;const today=athensDay();if(['tv','matches'].includes(state.tab)&&!(state.tab==='matches'&&state.myTeams)&&state.tvDate!==today)return;void refreshLive(true);},LIVE_INTERVAL);
+setInterval(()=>{if(document.hidden||state.loading||rollDay())return;
+ const today=athensDay();
+ if(['tv','matches'].includes(state.tab)&&!(state.tab==='matches'&&state.myTeams)&&state.tvDate!==today){
+  if(state.tvDate!==shiftDay(today,-1)||Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',hourCycle:'h23'}).format(new Date()))>=4||!state.matches.some(m=>m.scoreState==='live'||m.time>='21:00'&&m.scoreState!=='final'))return;
+ }
+ void refreshLive(true);},LIVE_INTERVAL);
 
 function shortDate(day){return new Intl.DateTimeFormat('el-GR',{day:'numeric',month:'short',timeZone:'Europe/Athens'}).format(new Date(day+'T12:00:00Z'));}
 function renderMyTeamsControls(){
@@ -284,9 +343,9 @@ setInterval(()=>{void refreshOtherResults();void refreshOdds();},30000);
 choices();renderNav();load();
 
 // Expire a LIVE label even when the next network request fails.
-setInterval(()=>{if(!document.hidden&&state.matches.some(m=>m.scoreState==='live'||m.odds))render();},30000);
+setInterval(()=>{if(!document.hidden&&!state.loading&&state.matches.some(m=>m.scoreState==='live'||m.odds))render();},30000);
 
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!state.loading){render();void refreshLive(true);}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!state.loading&&!rollDay()){render();void refreshLive(true);}});
 
 matchMedia('(min-width:701px)').addEventListener('change',()=>renderHeader());
 

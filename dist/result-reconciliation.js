@@ -55,6 +55,14 @@ export function preserveConfirmedResults(next,previous,id){
  if(!previous||next.season&&previous.season&&next.season!==previous.season)return next;
  const old=(previous.matches||[]).map(m=>({...m,competition:id,checkedAt:m.scoreCheckedAt||previous.retrievedAt}));
  const matches=reconcileFixtureDates((next.matches||[]).map(m=>({...m,competition:id})),old);
+ // A refresh of a round-only calendar must not wipe a verified kickoff.
+ const kickoffs=new Map(old.filter(m=>m.id&&m.kickoffEvent&&m.time&&m.scheduleSource).map(m=>[m.id,m]));
+ for(const m of matches){
+  const known=kickoffs.get(m.id);
+  if(!known||m.time||m.score||m.scoreState==='final'||!roundRobin.has(id)||!sameResultMatch({...m,date:known.date},known))continue;
+  if(Math.abs(Date.parse(m.date)-Date.parse(known.date))>3*86400000)continue;
+  Object.assign(m,{date:known.date,time:known.time,provisional:false,kickoffEvent:known.kickoffEvent,scheduleSource:known.scheduleSource});
+ }
  const prior=fixtureBuckets(old),fixtures=fixtureBuckets(matches),ids=new Set(matches.map(m=>m.id));
  const merged=matches.map(m=>{
   const hits=bucket(prior,m).filter(x=>sameResultMatch(m,x));if(hits.length!==1||bucket(fixtures,m).filter(x=>sameResultMatch(x,hits[0])).length!==1)return m;

@@ -1,3 +1,4 @@
+import{applyKickoffs,publishedKickoffs}from'./fixture-times.mjs';
 import{reconcileVerifiedFixtures}from'../dist/verified-fixtures.js';
 import{mergeConferenceFinalRound}from'./conference-fixtures.mjs';
 import{sectionStatus}from'../dist/source-status.js';
@@ -11,10 +12,10 @@ import{resultCoverage,sameResultMatch,reconcileFixtureDates}from'../dist/result-
 import{athensDay,shiftDay}from'../dist/core.js';
 const root=new URL('../dist/snapshots/',import.meta.url);
 export async function refreshConfirmedResults({fetchJSON=async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json();},today=athensDay()}={}){
- const reports=[];
+ const reports=[],kickoffs=await publishedKickoffs(root,today);
  await Promise.all(competitions.map(async c=>{
   let p;const file=new URL(c.id+'-2026-27.json',root);try{p=JSON.parse(await readFile(file));}catch{return;}
-  let matches=reconcileVerifiedFixtures(c.id,p.matches.map(m=>({...m,competition:c.id})));let entries=[],error=null;
+  let matches=applyKickoffs(c.id,reconcileVerifiedFixtures(c.id,p.matches.map(m=>({...m,competition:c.id}))),kickoffs);let entries=[],error=null;
   if(liveLeagues[c.id])try{
    const [sport,league]=liveLeagues[c.id],dates=[...new Set([...Array.from({length:7},(_,i)=>shiftDay(today,-i)),...matches.filter(m=>m.date&&m.date<=today&&m.scoreState!=='final').map(m=>m.date)])].sort().reverse();
    const errors=[];let cursor=0;await Promise.all(Array.from({length:3},async()=>{while(cursor<dates.length){const date=dates[cursor++];try{const raw=await fetchJSON('https://site.web.api.espn.com/apis/site/v2/sports/'+sport+'/'+league+'/scoreboard?region=us&lang=en&contentorigin=espn&limit=1000&dates='+date.replaceAll('-',''));if(c.id==='conference'&&date==='2026-12-17')matches=mergeConferenceFinalRound(matches,raw,p.standings||[]);entries.push(...parseLiveScoreboard(raw,c.id).filter(e=>e.date<=today));}catch(e){errors.push(date+': '+e.message);}}}));if(errors.length)error=errors.join('; ');

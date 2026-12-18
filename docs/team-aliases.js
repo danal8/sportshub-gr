@@ -1,5 +1,10 @@
 // Explicit spelling aliases only; no fuzzy matching between different clubs.
 const rows=[
+ ['Philadelphia 76ers','Φιλαδέλφεια 76ερς'],['Dallas Mavericks','Μάβερικς'],
+ ['FC Augsburg','Άουγκσμπουργκ'],['SC Paderborn 07','Πάντερμπορν'],
+ ['SV 07 Elversberg','Έλβερσμπεργκ'],['Hamburger SV','Αμβούργο'],
+ ['FC Schalke 04','Σάλκε'],['Borussia Mönchengladbach','Γκλάντμπαχ'],
+ ['ratiopharm ulm','Ουλμ'],['Zalgiris Kaunas','Ζάλγκιρις Κάουνας'],['Valencia Basket','Βαλένθια'],
 ['SV 07 Elversberg','SV Elversberg','Elversberg'],['FC Schalke 04','Schalke 04','Schalke'],
 ['FC Ararat-Armenia','Ararat-Armenia','Αραράτ'],['Union Saint-Gilloise','Union St.-Gilloise','Ουνιόν Σ. Ζ.'],['Jagiellonia Bialystok','Γιαγκιελόνια'],["Inter D’Escaldes","Inter D'Escaldes",'Ίντερ Κλαμπ Εσκάλντες'],['Egnatia','Εγνάτια'],
 
