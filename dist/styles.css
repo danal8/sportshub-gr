@@ -307,7 +307,7 @@ tr[class*=zone-] td:first-child{box-shadow:inset 3px 0 var(--stripe);color:var(-
 .match-detail .event-icon{display:grid;place-items:center;flex:none;width:26px;height:26px}
 .match-detail .event-icon .goal-ball{width:22px;height:22px;color:#64eac0}
 .match-detail .event-icon.event-goal{border-radius:50%;background:#16453f;width:30px;height:30px}
-.match-detail .event-row.scoring-row{border:1px solid #25514e;background:#112c32;border-radius:10px;margin:4px auto;padding-block:10px}
+.match-detail .event-row.scoring-row{border:0;box-shadow:inset 0 0 0 1px #25514e;background:#112c32;border-radius:10px;margin:4px auto;padding-block:10px}
 .match-detail .scoring-row .event-person{font-weight:700;font-size:15px;color:#f0fff9}
 .match-detail .scoring-row time,.goal-step{color:#78efca;background:#19423f}
 .goal-step{flex:none;padding:4px 6px;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid #32695e;border-radius:6px}
