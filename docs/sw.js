@@ -1,4 +1,4 @@
-const CACHE='sportshub-shell-v94';
+const CACHE='sportshub-shell-v95';
 const ASSETS=[
  './','./index.html','./styles.css?v=92','./app.js?v=93',
  './manifest.webmanifest','./icon-192.png','./icon-512.png','./badges/catalog.json',

@@ -17,6 +17,39 @@ const extra=[
 const aliasMap={};for(const [k,values]of Object.entries(aliases))aliasMap[key(k)]=[...(aliasMap[key(k)]||[]),...values];
 const names=n=>{const out=[n],seen=new Set();for(let i=0;i<out.length;i++){const k=key(out[i]);if(seen.has(k))continue;seen.add(k);out.push(...(aliasMap[k]||[]).filter(a=>!seen.has(key(a))));for(const row of extra)if(row.some(a=>key(a)===k))out.push(...row.filter(a=>!seen.has(key(a))));}return seen;};
 const same=(a,b)=>{const left=names(a);return[...names(b)].some(n=>left.has(n));};
+// Feed abbreviations are valid only within the given league. Never strip
+// sponsor names or women's suffixes globally across sports.
+const greekClubs={
+ gbl:[
+  ['ΜΥΚΟΝΟΣ Betsson BC','Μύκονος','ΑΟ Μυκόνου'],['ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ','Καρδίτσα','ΑΣ Καρδίτσας'],
+  ['ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION','Κολοσσός','Κολοσσός Ρόδου'],['VIKOS ΦALCONS','Βίκος','Βίκος Ιωαννίνων','Βίκος Φάλκονς','Vikos Falcons'],
+  ['ΠΕΡΙΣΤΕΡΙ Betsson','Περιστέρι'],['ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR','Παναθηναϊκός'],['ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET','Δόξα Λευκάδας'],
+  ['ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA','Προμηθέας','Προμηθέας Πατρών'],['ΗΡΑΚΛΗΣ','Ηρακλής Θεσσαλονίκης']
+ ],
+ 'volley-w':[
+  ['Π.Α.Ο.Κ. F&U','ΠΑΟΚ'],['Α.Ο. Μαρκοπούλου Revoil','Μαρκόπουλο'],['Α.Ο. Θήρας','Θήρα','ΑΟ Θήρας','Σαντορίνη'],
+  ['Ο.Φ.Α. Απολλώνιος','Απολλώνιος'],['Παναθηναϊκός Α.Ο.','Παναθηναϊκός'],['Πανιώνιος Betsson','Πανιώνιος'],
+  ['Α.Σ.Π. Θέτις','Θέτις','Θέτις Βούλας','Θέτιδα Βούλας'],['Α.Σ. Ελπίς','Ελπίς','Ελπίδα Αμπελοκήπων','Ελπίς Αμπελοκήπων','Ελπίδα'],
+  ['Ολυμπιακός Σ.Φ.Π.','Ολυμπιακός'],['A.E.K.','ΑΕΚ'],['Α.Σ. Άρης','Άρης'],['Ζ.Α.Ο.Ν.','ΖΑΟΝ Κηφισιάς']
+ ],
+ 'volley-m':[
+  ['Α.Ο.Π. Κηφισιάς','Κηφισιά'],['Α.Ο.Καλαμάτα Affidea V.C','Καλαμάτα','Καλαμάτα 80','Καλαμάτα VC'],
+  ['Ν.Ο.Π.Ε.Ρεθύμνου','Ρέθυμνο','Ρεθύμνου','ΝΟΠΕ Ρεθύμνου'],['Παναθηναϊκός Α.Ο.','Παναθηναϊκός'],
+  ['Α.Ο.Φοίνικας Σύρου','Φοίνικας Σύρου','Φοίνικας'],['Α.Ο.Φλοίσβος Members Paron','Φλοίσβος','Φλοίσβος Παλαιού Φαλήρου'],
+  ['Α.Ο.Ν.Σ. Μίλων','Μίλων','Μίλωνας'],['Ολυμπιακός Σ.Φ.Π. ΟΝΕΧ','Ολυμπιακός']
+ ]
+};
+const clubNames=new Map();
+for(const [id,rows] of Object.entries(greekClubs)){
+ const index=new Map();
+ for(const row of rows)for(const name of row)index.set(key(name),key(row[0]));
+ clubNames.set(id,index);
+}
+function feedTeam(id,fixture,feed){
+ const name=id==='volley-w'?String(feed||'').replace(/\s+(?:Γ\.?|\(Γ\)|W)$/iu,''):feed;
+ const index=clubNames.get(id),club=index?.get(key(fixture));
+ return !!name&&(!!club&&club===index.get(key(name))||same(fixture,name));
+}
 const score=s=>Array.isArray(s)&&s.length===2&&s.every(n=>Number.isInteger(n)&&n>=0&&n<400);
 export function flashURL(config,sport,date,today=athensDay()){
  if(!/^https:\/\/(?:\d{1,2}|global)\.flashscore\.ninja$/.test(config?.origin)||!/^\d{1,2}$/.test(config.project)||!/^\w{4,30}$/.test(config.sign)||![1,3,12].includes(sport))throw Error('Invalid public score configuration');
@@ -34,7 +67,7 @@ export function parseFlashscore(text,matches,{sport,date,checkedAt=new Date().to
   const points=[fields.AG,fields.AH].map(v=>/^\d+$/.test(v||'')?Number(v):NaN),final=fields.AB==='3'&&['3','10','11'].includes(fields.AC);if(!score(points)||fields.AB==='3'&&!final||sport===12&&final&&(Math.max(...points)!==3||Math.min(...points)>2)||sport===3&&final&&points[0]===points[1])continue;
   const refs=matches.filter(m=>m.competition===competition&&m.date===date),hits=refs.filter(m=>{
    if(m.eventIDs?.flashscore)return m.eventIDs.flashscore===fields.AA&&(!m.homeIDs?.flashscore||m.homeIDs.flashscore===fields.PX)&&(!m.awayIDs?.flashscore||m.awayIDs.flashscore===fields.PY);
-   return same(m.home,fields.AE)&&same(m.away,fields.AF);
+   return feedTeam(competition,m.home,fields.AE)&&feedTeam(competition,m.away,fields.AF);
   });
   if(hits.length!==1){unmatched.push({competition,date,home:fields.AE,away:fields.AF,event:fields.AA});continue;}
   const m=hits[0];let clock=null;
