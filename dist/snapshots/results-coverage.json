@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T16:54:39.399Z",
+  "checkedAt": "2026-12-19T17:07:40.544Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -497,27 +497,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86679",
-          "competition": "pl",
-          "date": "2026-12-19",
-          "home": "AFC Bournemouth",
-          "away": "Coventry City"
-        },
-        {
-          "id": "pl-86684",
-          "competition": "pl",
-          "date": "2026-12-19",
-          "home": "Leeds United",
-          "away": "Fulham FC"
-        },
-        {
-          "id": "pl-86686",
-          "competition": "pl",
-          "date": "2026-12-19",
-          "home": "Manchester City",
-          "away": "Hull City"
-        },
-        {
           "id": "pl-86685",
           "competition": "pl",
           "date": "2026-12-19",
@@ -526,7 +505,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 151
+      "finals": 154
     },
     {
       "competition": "seriea",
@@ -632,13 +611,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "sl-2026-12-19-Volos-Levadiakos",
-          "competition": "sl",
-          "date": "2026-12-19",
-          "home": "Volos",
-          "away": "Levadiakos"
-        },
-        {
           "id": "sl-2026-12-19-Asteras Tripolis-PAOK",
           "competition": "sl",
           "date": "2026-12-19",
@@ -654,7 +626,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 97
+      "finals": 98
     },
     {
       "competition": "sl2",
