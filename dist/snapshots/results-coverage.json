@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T13:08:10.227Z",
+  "checkedAt": "2026-12-19T14:53:16.923Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -143,13 +143,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "gbl-6233FBAF",
-          "competition": "gbl",
-          "date": "2026-12-19",
-          "home": "ΑΡΗΣ",
-          "away": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA"
-        },
-        {
           "id": "gbl-90B23209",
           "competition": "gbl",
           "date": "2026-12-19",
@@ -179,7 +172,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 70
+      "finals": 71
     },
     {
       "competition": "greece-basket",
@@ -560,13 +553,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86681",
-          "competition": "pl",
-          "date": "2026-12-19",
-          "home": "Brentford F.C.",
-          "away": "Newcastle United FC"
-        },
-        {
           "id": "pl-86679",
           "competition": "pl",
           "date": "2026-12-19",
@@ -596,7 +582,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 150
+      "finals": 151
     },
     {
       "competition": "seriea",
@@ -738,13 +724,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "sl2-2627126",
-          "competition": "sl2",
-          "date": "2026-12-19",
-          "home": "ΟΛΥΜΠΙΑΚΟΣ Β'",
-          "away": "ΠΑΟΚ Β'"
-        },
-        {
           "id": "sl2-2627123",
           "competition": "sl2",
           "date": "2026-12-19",
@@ -767,7 +746,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 120
+      "finals": 121
     },
     {
       "competition": "volley-m",
@@ -822,24 +801,10 @@
           "date": "2026-12-19",
           "home": "Α.Σ. Ελπίς",
           "away": "Παναθηναϊκός Α.Ο."
-        },
-        {
-          "id": "volley-88221",
-          "competition": "volley-w",
-          "date": "2026-12-19",
-          "home": "Ολυμπιακός Σ.Φ.Π.",
-          "away": "Α.Ο. Μαρκοπούλου Revoil"
-        },
-        {
-          "id": "volley-88218",
-          "competition": "volley-w",
-          "date": "2026-12-19",
-          "home": "Α.Σ. Άρης",
-          "away": "Π.Α.Ο.Κ. F&U"
         }
       ],
       "sourceError": null,
-      "finals": 60
+      "finals": 62
     }
   ]
 }
