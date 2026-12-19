@@ -1,4 +1,4 @@
-const CACHE='sportshub-shell-v99';
+const CACHE='sportshub-shell-v100';
 const ASSETS=[
  './',
  './index.html',
@@ -7,7 +7,7 @@ const ASSETS=[
  './icon-192.png',
  './icon-512.png',
  './badges/catalog.json',
- './app.js?v=99',
+ './app.js?v=100',
  './postseason.js?v=96',
  './result-reconciliation.js?v=96',
  './team-aliases.js?v=77',
