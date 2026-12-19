@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T17:10:29.465Z",
+  "checkedAt": "2026-12-19T17:37:15.962Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -113,17 +113,9 @@
     {
       "competition": "gbl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "gbl-EE5EC285",
-          "competition": "gbl",
-          "date": "2026-12-19",
-          "home": "ΜΑΡΟΥΣΙ",
-          "away": "ΠΑΟΚ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 74
+      "finals": 75
     },
     {
       "competition": "greece-basket",
@@ -681,17 +673,10 @@
           "date": "2026-12-19",
           "home": "A.E.K.",
           "away": "Ζ.Α.Ο.Ν."
-        },
-        {
-          "id": "volley-88217",
-          "competition": "volley-w",
-          "date": "2026-12-19",
-          "home": "Α.Σ. Ελπίς",
-          "away": "Παναθηναϊκός Α.Ο."
         }
       ],
       "sourceError": null,
-      "finals": 62
+      "finals": 63
     }
   ]
 }
