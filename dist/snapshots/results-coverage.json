@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T01:46:13.948Z",
+  "checkedAt": "2026-12-19T04:37:09.387Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -551,94 +551,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910133",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Charlotte Hornets",
-          "away": "Oklahoma City Thunder"
-        },
-        {
-          "id": "nba-401910135",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Washington Wizards",
-          "away": "New York Knicks"
-        },
-        {
-          "id": "nba-401910139",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Toronto Raptors",
-          "away": "Golden State Warriors"
-        },
-        {
-          "id": "nba-401910137",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Brooklyn Nets",
-          "away": "Orlando Magic"
-        },
-        {
-          "id": "nba-401910138",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Detroit Pistons",
-          "away": "Cleveland Cavaliers"
-        },
-        {
-          "id": "nba-401910136",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Boston Celtics",
-          "away": "Utah Jazz"
-        },
-        {
-          "id": "nba-401910141",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Milwaukee Bucks",
-          "away": "Phoenix Suns"
-        },
-        {
-          "id": "nba-401910144",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "San Antonio Spurs",
-          "away": "Chicago Bulls"
-        },
-        {
-          "id": "nba-401910134",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Miami Heat",
-          "away": "LA Clippers"
-        },
-        {
-          "id": "nba-401910143",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "New Orleans Pelicans",
-          "away": "Sacramento Kings"
-        },
-        {
-          "id": "nba-401910140",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Memphis Grizzlies",
-          "away": "Houston Rockets"
-        },
-        {
-          "id": "nba-401910142",
-          "competition": "nba",
-          "date": "2026-12-19",
-          "home": "Minnesota Timberwolves",
-          "away": "Los Angeles Lakers"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 399
+      "finals": 411
     },
     {
       "competition": "pl",
