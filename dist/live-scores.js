@@ -1,11 +1,12 @@
-import{loadFlashScores,preferScoreSources}from'./flashscore.js?v=93';
+import{tagMatch,stageOf}from'./postseason.js?v=96';
+import{loadFlashScores,preferScoreSources}from'./flashscore.js?v=96';
 import{VOLLEY_RESULTS,verifiedVolleyEntries,loadWomenResults}from'./volley-scores.js?v=77';
 import{GBL_LIVE,verifiedGblEntries}from'./gbl-scores.js?v=77';
-import{mergeResultUpdates,sameResultMatch}from'./result-reconciliation.js?v=77';
+import{mergeResultUpdates,sameResultMatch}from'./result-reconciliation.js?v=96';
 import{teamKey}from'./badges.js?v=77';
 import{aliases}from'./team-aliases.js?v=77';
 import{athensDay,shiftDay}from'./core.js?v=92';
-import{openGames,euroGames}from'./direct.js?v=83';
+import{openGames,euroGames}from'./direct.js?v=96';
 import{sl2Score}from'./results.js?v=77';
 export const LIVE_INTERVAL=30000,LIVE_TTL=90000;
 export const liveLeagues={nations:['soccer','uefa.nations'],friendly:['soccer','fifa.friendly'],sl:['soccer','gre.1'],pl:['soccer','eng.1'],bund:['soccer','ger.1'],laliga:['soccer','esp.1'],seriea:['soccer','ita.1'],ligue1:['soccer','fra.1'],cl:['soccer','uefa.champions'],europa:['soccer','uefa.europa'],conference:['soccer','uefa.europa.conf'],nba:['basketball','nba']};
@@ -23,6 +24,15 @@ export function sourceClock(status,sport){
  if(!/^\d{1,2}:\d{2}(?:\.\d)?$|^\d{1,2}(?:\.\d)?$/.test(clock))return null;
  return(Number.isInteger(period)&&period>0?(period<=4?period+'η περ.':(period-4)+'η παρ.')+' · ':'')+clock;
 }
+export function knockoutResult(h,a,type){
+ const values=[h,a].map(c=>c.shootoutScore?.value??c.shootoutScore??c.score?.shootoutScore);
+ const penalties=values.every(v=>/^\d+$/.test(String(v)))?values.map(Number):null;
+ const detail=[type.name,type.detail,type.shortDetail].join(' ');
+ const extraTime=/EXTRA.?TIME|AET|OVERTIME/i.test(detail);
+ const shootout=!!penalties||/PENALT|SHOOTOUT|\bPEN\b/i.test(detail);
+ const advanceSide=type.completed&&shootout&&((h.winner===true)!==(a.winner===true))?(h.winner?'home':'away'):null;
+ return {...(extraTime?{extraTime:true}:{}),...(penalties?{penalties}:{}),...(advanceSide?{advanceSide}:{})};
+}
 export function parseLiveScoreboard(raw,id,checkedAt=new Date().toISOString()){
  if(!liveLeagues[id]||!Array.isArray(raw?.events))throw Error('Invalid live scoreboard');
  const year=id==='nba'?2027:2026;if(!(id==='friendly'?[2026,2027].includes(raw.leagues?.[0]?.season?.year):raw.leagues?.[0]?.season?.year===year))throw Error('Wrong live season');
@@ -30,7 +40,7 @@ export function parseLiveScoreboard(raw,id,checkedAt=new Date().toISOString()){
  const g=e.competitions?.[0],h=g?.competitors?.find(x=>x.homeAway==='home'),a=g?.competitors?.find(x=>x.homeAway==='away'),status=g?.status||e.status,d=new Date(e.date);
  if(!h?.team?.displayName||!a?.team?.displayName||!Number.isFinite(+d))return[];
  const s=[h.score,a.score].map(v=>v===null||v===undefined||v===''?NaN:Number(v?.value??v)),type=status?.type||{},valid=score(s)&&(type.completed===true||type.state==='in');
- return[{id:'espn-'+e.id,competition:id,date:athensDay(d),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d),home:h.team.displayName,away:a.team.displayName,homeIDs:h.team.id?{espn:String(h.team.id)}:{},awayIDs:a.team.id?{espn:String(a.team.id)}:{},eventIDs:{espn:String(e.id)},homeAliases:[h.team.shortDisplayName,h.team.name].filter(Boolean),awayAliases:[a.team.shortDisplayName,a.team.name].filter(Boolean),score:valid?s:null,scoreState:valid?(type.completed?'final':'live'):null,clock:valid?sourceClock(status,liveLeagues[id][0]):null,checkedAt,source:liveLeagues[id][0]==='soccer'?'https://www.espn.com/soccer/match/_/gameId/'+e.id:'https://www.espn.com/nba/game/_/gameId/'+e.id,provider:'ESPN'}];
+ return[tagMatch({...(stageOf({date:athensDay(d)},id)?knockoutResult(h,a,type):{}),id:'espn-'+e.id,competition:id,date:athensDay(d),time:new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Athens',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(d),home:h.team.displayName,away:a.team.displayName,homeIDs:h.team.id?{espn:String(h.team.id)}:{},awayIDs:a.team.id?{espn:String(a.team.id)}:{},eventIDs:{espn:String(e.id)},homeAliases:[h.team.shortDisplayName,h.team.name].filter(Boolean),awayAliases:[a.team.shortDisplayName,a.team.name].filter(Boolean),score:valid?s:null,scoreState:valid?(type.completed?'final':'live'):null,clock:valid?sourceClock(status,liveLeagues[id][0]):null,checkedAt,source:liveLeagues[id][0]==='soccer'?'https://www.espn.com/soccer/match/_/gameId/'+e.id:'https://www.espn.com/nba/game/_/gameId/'+e.id,provider:'ESPN'},id)];
  });
 }
 export function parseEuroHeader(raw,m,checkedAt=new Date().toISOString(),pbp){

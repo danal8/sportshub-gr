@@ -234,3 +234,34 @@ body .compact-match .match-info .broadcast-meta{font-size:12px;color:#b1c2d9}
 body .compact-match.is-live .match-status{font-weight:700}
 body .compact-match.is-live{box-shadow:inset 3px 0 #48bd91}
 @media(max-width:700px){body[data-tab=matches] .day-bar #live-only{padding-inline:3px;font-size:11px;letter-spacing:-.25px}}
+
+/* European postseason */
+.phase-switch,.phase-key{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+.phase-switch{width:fit-content;padding:4px;background:#0d1728;border:1px solid var(--border);border-radius:11px}
+.phase-switch button{font-weight:650;font-size:13px;background:transparent;color:var(--muted);min-height:38px}
+.phase-switch button[aria-pressed=true]{color:white;background:#26549c}
+.phase-key{gap:9px 16px;font-size:12px;color:#c0cde1}
+.zone-direct{--stripe:#4ad5ad}.zone-play{--stripe:#ffc66e}.zone-out{--stripe:#6c7f99}
+.phase-key span:before{content:'';display:inline-block;background:var(--stripe);width:8px;height:8px;border-radius:50%;margin-right:5px}
+tr[class*=zone-] td:first-child{box-shadow:inset 3px 0 var(--stripe);color:var(--stripe)}
+.ko-board{margin:12px 0 24px;min-width:0;font-size:13px;line-height:1.45}
+.ko-board p{margin:6px 0 12px;color:var(--muted)}
+.ko-round{border-left:2px solid #334968;padding:0 0 18px 16px;margin-left:5px;min-width:0}
+.ko-round:last-child{padding-bottom:0}
+.ko-round h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;margin:0 0 10px}
+.ko-round h3:before{content:'';width:10px;height:10px;border-radius:50%;background:#79a8ff;box-shadow:0 0 0 4px var(--panel);margin-left:-22px;margin-right:4px}
+.ko-round h3 small{font-weight:500;color:#9ebcf2}
+.ko-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:10px}
+.ko-card,.ko-preview{border:1px solid #2a3c58;border-radius:10px;background:#101b2c;padding:12px;min-width:0;overflow-wrap:anywhere}
+.ko-preview{color:#bac9df}.ko-preview p{margin:0 0 6px}
+.ko-route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:7px 0}
+.ko-route+.ko-route{border-top:1px solid var(--border)}
+.ko-route small,.ko-card>small{color:var(--muted)}.ko-route span:last-child{text-align:right}
+.ko-card>small{display:block;text-align:right}.ko-side{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;gap:8px;margin-bottom:6px}
+.ko-side strong{font-variant-numeric:tabular-nums;font-size:17px}
+.ko-winner,.ko-live b{color:#58e5b7}
+.ko-game{display:flex;flex-wrap:wrap;width:100%;gap:3px 10px;justify-content:space-between;align-items:center;font-size:12px;background:transparent;border-radius:0;text-align:left;border-top:1px solid var(--border);padding:9px 0}
+.ko-game span:first-child{color:#9bb2d1;flex-basis:100%}.ko-game span+span{flex:1;min-width:90px}
+.ko-game b{color:white}.ko-status,.phase-note{font-size:12px;font-weight:600;color:#9cc1ff;margin-top:5px;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+.ko-game:hover{background:#1b2b45}
+@media(max-width:480px){.phase-switch button{padding:7px 9px;font-size:12px}.ko-round{padding-left:12px}.ko-round h3:before{margin-left:-18px}.ko-preview,.ko-card{padding:10px}.ko-board{font-size:12px}}

@@ -32,6 +32,9 @@ export function reconcileFixtureDates(matches,entries){
 }
 // Only fixtures in the same competition and day can match. Avoid scanning entire
 // seasons for every result, while retaining the existing ambiguity/identity checks.
+function decision(m){
+ return {...(m.penalties?{penalties:m.penalties}:{}),...(m.extraTime?{extraTime:true}:{}),...(m.advanceSide?{advanceSide:m.advanceSide}:{})};
+}
 function fixtureBuckets(matches){const out=new Map();for(const m of matches){const k=m.competition+'|'+m.date;if(!out.has(k))out.set(k,[]);out.get(k).push(m);}return out;}
 const bucket=(index,m)=>index.get(m.competition+'|'+m.date)||[];
 export function mergeResultUpdates(matches,entries,now=Date.now()){
@@ -40,7 +43,7 @@ export function mergeResultUpdates(matches,entries,now=Date.now()){
   const hits=bucket(results,m).filter(x=>sameResultMatch(m,x));if(hits.length!==1)return m;const x=hits[0];
   // Ambiguous double headers must not receive the same result twice.
   if(bucket(fixtures,x).filter(r=>sameResultMatch(r,x)).length!==1)return m;
-  const identity={homeIDs:{...m.homeIDs,...x.homeIDs},awayIDs:{...m.awayIDs,...x.awayIDs},eventIDs:{...m.eventIDs,...x.eventIDs}};
+  const identity={...(x.scoreState==='final'&&m.scoreState==='final'?decision(x):{}),homeIDs:{...m.homeIDs,...x.homeIDs},awayIDs:{...m.awayIDs,...x.awayIDs},eventIDs:{...m.eventIDs,...x.eventIDs}};
   if(!validScore(x.score)||!['live','current','final'].includes(x.scoreState))return {...m,...identity};
   if(m.scoreState==='final'&&validScore(m.score)&&(x.scoreState!=='final'||m.scoreProvider==='Flashscore'&&x.provider!=='Flashscore'&&x.scoreProvider!=='Flashscore'))return {...m,...identity};
   const checked=x.scoreCheckedAt||x.checkedAt,existing=Date.parse(m.scoreCheckedAt),incoming=Date.parse(checked);
@@ -48,7 +51,7 @@ export function mergeResultUpdates(matches,entries,now=Date.now()){
   const authoritative=x.provider==='Flashscore'&&m.scoreProvider!=='Flashscore'&&now-incoming>=-60000&&now-incoming<90000;
   if(validScore(m.score)&&Number.isFinite(existing)&&existing<=now+60000&&existing>incoming&&!(x.scoreState==='final'&&m.scoreState!=='final')&&!authoritative)return {...m,...identity};
   const fresh=now-incoming>=-60000&&now-incoming<90000;
-  return {...m,...identity,time:m.time||x.time,score:x.score,scoreState:x.scoreState==='live'&&!fresh?'current':x.scoreState,scoreClock:x.scoreState==='live'&&fresh?(x.clock||x.scoreClock):null,scoreCheckedAt:checked,scoreSource:x.source||x.scoreSource,scoreProvider:x.provider||x.scoreProvider,fixtureEvidence:x.fixtureEvidence||m.fixtureEvidence};
+  return {...m,...identity,...decision(x),time:m.time||x.time,score:x.score,scoreState:x.scoreState==='live'&&!fresh?'current':x.scoreState,scoreClock:x.scoreState==='live'&&fresh?(x.clock||x.scoreClock):null,scoreCheckedAt:checked,scoreSource:x.source||x.scoreSource,scoreProvider:x.provider||x.scoreProvider,fixtureEvidence:x.fixtureEvidence||m.fixtureEvidence};
  });
 }
 export function preserveConfirmedResults(next,previous,id){
@@ -66,7 +69,7 @@ export function preserveConfirmedResults(next,previous,id){
  const prior=fixtureBuckets(old),fixtures=fixtureBuckets(matches),ids=new Set(matches.map(m=>m.id));
  const merged=matches.map(m=>{
   const hits=bucket(prior,m).filter(x=>sameResultMatch(m,x));if(hits.length!==1||bucket(fixtures,m).filter(x=>sameResultMatch(x,hits[0])).length!==1)return m;
-  const previousMatch=hits[0],identity={homeIDs:{...previousMatch.homeIDs,...m.homeIDs},awayIDs:{...previousMatch.awayIDs,...m.awayIDs},eventIDs:{...previousMatch.eventIDs,...m.eventIDs}};
+  const previousMatch=hits[0],identity={...(previousMatch.scoreState==='final'?decision(previousMatch):{}),...decision(m),homeIDs:{...previousMatch.homeIDs,...m.homeIDs},awayIDs:{...previousMatch.awayIDs,...m.awayIDs},eventIDs:{...previousMatch.eventIDs,...m.eventIDs}};
   if(m.scoreState==='final'&&validScore(m.score)||previousMatch.scoreState!=='final'||!validScore(previousMatch.score))return {...m,...identity};
   return {...m,...identity,score:previousMatch.score,scoreState:'final',scoreClock:null,scoreCheckedAt:previousMatch.checkedAt,scoreSource:previousMatch.scoreSource||previous.source,scoreProvider:previousMatch.scoreProvider};
  });

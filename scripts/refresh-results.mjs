@@ -1,3 +1,4 @@
+import{seasonPayload,complete}from'../dist/postseason.js';
 import{preferCompleteFootballStandings}from'../dist/football-leagues.js';
 import{refreshOfficialTable}from'./official-standings.mjs';
 import{updatePayloadSections}from'../dist/source-status.js';
@@ -21,7 +22,7 @@ for(const id of ['sl2','elite','gbl','conference']){try{
   for(const round of rounds)for(const m of parseGBLRound(await text(`https://www.esake.gr/el/action/EsakeResults?idchampionship=184645B9&idteam=&idseason=00000001&series=${String(round).padStart(2,'0')}`),Number(round)))games.set(m.id,m);
   next={...old,matches:[...games.values()]};
  }
- if(id==='conference'){next=await preferCompleteFootballStandings(next,id,{force:true});if(next.standings?.length===36)next.notice='Μερικό πρόγραμμα και πλήρης βαθμολογία φάσης πρωταθλήματος 36 ομάδων από ESPN.';}
+ if(id==='conference'){next=seasonPayload(next,id,old);if(!complete(id,old.standings))next=await preferCompleteFootballStandings(next,id,{force:true});if(next.standings?.length===36)next.notice='Μερικό πρόγραμμα και πλήρης βαθμολογία φάσης πρωταθλήματος 36 ομάδων από ESPN.';}
  const now=new Date().toISOString();if(['elite','gbl'].includes(id))next=await refreshOfficialTable({...next,season:'2026-27'},old,id,{fetchText:text,now});const merged=updatePayloadSections(preserveConfirmedResults({...next,season:'2026-27',retrievedAt:now},old,id),old,{now});await writeFile(file,JSON.stringify(merged));updated++;console.log(id,next.matches.filter(m=>m.score).length,'results');
  }catch(e){console.warn(id,e.message);}}
 if(!updated)throw Error('No result source was available');

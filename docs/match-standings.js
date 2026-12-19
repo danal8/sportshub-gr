@@ -1,8 +1,9 @@
+import{regular}from'./postseason.js?v=96';
 import{athensDay,calculateTable}from'./core.js?v=77';
-import{preferCompleteFootballStandings,validSpanishLeague}from'./football-leagues.js?v=83';
+import{preferCompleteFootballStandings,validSpanishLeague}from'./football-leagues.js?v=96';
 import{sameTeam,snapshotMatches,detailJSON}from'./detail-data.js?v=77';
-import{sameResultMatch,mergeResultUpdates}from'./result-reconciliation.js?v=77';
-import{isFreshLive}from'./live-scores.js?v=77';
+import{sameResultMatch,mergeResultUpdates}from'./result-reconciliation.js?v=96';
+import{isFreshLive}from'./live-scores.js?v=96';
 
 const valid=s=>Array.isArray(s)&&s.length===2&&s.every(n=>Number.isInteger(n)&&n>=0);
 export function pointsAdjustment(row,c){
@@ -27,8 +28,8 @@ export async function loadMatchStandings(c,{seed=[],force=false}={}){
 // Only project when the baseline's played counts match the confirmed final games.
 export function projectMatchStandings(c,record,updates=[],now=Date.now()){
  const rows=record.payload.standings.map(r=>({...r,baseRank:r.rank}));
- const relevant=updates.filter(m=>m.competition===c.id);
- const matches=mergeResultUpdates(record.matches,relevant);
+ const relevant=updates.filter(m=>m.competition===c.id&&regular(m,c.id));
+ const matches=mergeResultUpdates(record.matches.filter(m=>regular(m,c.id)),relevant);
  for(const m of relevant){if(!matches.some(x=>sameResultMatch(x,m)))matches.push(m);}
  const active=matches.filter(m=>isFreshLive(m,now)&&valid(m.score));
  if(!active.length)return{rows,live:false,reason:''};

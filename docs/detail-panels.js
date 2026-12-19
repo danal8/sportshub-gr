@@ -1,12 +1,12 @@
-import{standingsTable}from'./standings-table.js?v=79';
-import{loadMatchStandings,projectMatchStandings,pointsAdjustment}from'./match-standings.js?v=83';
+import{standingsTable}from'./standings-table.js?v=96';
+import{loadMatchStandings,projectMatchStandings,pointsAdjustment}from'./match-standings.js?v=96';
 import{sameTeam}from'./detail-data.js?v=77';
 import{tvOnlyCompetitions}from'./tv-meta.js?v=77';
-import{sameResultMatch,synchronizeDetailScore,mergeResultUpdates}from'./result-reconciliation.js?v=77';
+import{sameResultMatch,synchronizeDetailScore,mergeResultUpdates}from'./result-reconciliation.js?v=96';
 import{eventTimeline}from'./event-timeline.js?v=77';
 import{loadMatchHighlights}from'./highlights.js?v=77';
 import{escapeHTML as e,athensDay}from'./core.js?v=77';
-import{competitions}from'./data.js?v=78';
+import{competitions}from'./data.js?v=96';
 import{displayTeamName}from'./team-display.js?v=77';
 import{teamMarkup}from'./team-view.js?v=77';
 import{badgeSources}from'./badges.js?v=77';
