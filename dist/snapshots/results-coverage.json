@@ -1,22 +1,14 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T18:27:20.591Z",
+  "checkedAt": "2026-12-19T20:31:09.813Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "bund-83274",
-          "competition": "bund",
-          "date": "2026-12-19",
-          "home": "RB Leipzig",
-          "away": "Borussia Dortmund"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 122
+      "finals": 123
     },
     {
       "competition": "cl",
@@ -403,13 +395,6 @@
           "away": "Levante UD"
         },
         {
-          "id": "laliga-2026-12-20-Valencia CF-RCD Espanyol de Barcelona-163",
-          "competition": "laliga",
-          "date": "2026-12-19",
-          "home": "Valencia CF",
-          "away": "RCD Espanyol de Barcelona"
-        },
-        {
           "id": "laliga-2026-12-20-CA Osasuna-Villarreal CF-164",
           "competition": "laliga",
           "date": "2026-12-19",
@@ -425,7 +410,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 126
+      "finals": 127
     },
     {
       "competition": "ligue1",
@@ -487,17 +472,9 @@
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "pl-86685",
-          "competition": "pl",
-          "date": "2026-12-19",
-          "home": "FC Liverpool",
-          "away": "Tottenham Hotspur FC"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 154
+      "finals": 155
     },
     {
       "competition": "seriea",
@@ -601,24 +578,9 @@
     {
       "competition": "sl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl-2026-12-19-Asteras Tripolis-PAOK",
-          "competition": "sl",
-          "date": "2026-12-19",
-          "home": "Asteras Tripolis",
-          "away": "PAOK"
-        },
-        {
-          "id": "sl-2026-12-19-Kifisia-Atromitos",
-          "competition": "sl",
-          "date": "2026-12-19",
-          "home": "Kifisia",
-          "away": "Atromitos"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 98
+      "finals": 100
     },
     {
       "competition": "sl2",
@@ -639,13 +601,6 @@
           "away": "Α.Ο.Φοίνικας Σύρου"
         },
         {
-          "id": "volley-m-9-50",
-          "competition": "volley-m",
-          "date": "2026-12-19",
-          "home": "Ολυμπιακός Σ.Φ.Π. ΟΝΕΧ",
-          "away": "Α.Ο.Π. Κηφισιάς"
-        },
-        {
           "id": "volley-m-9-51",
           "competition": "volley-m",
           "date": "2026-12-19",
@@ -654,29 +609,14 @@
         }
       ],
       "sourceError": null,
-      "finals": 49
+      "finals": 50
     },
     {
       "competition": "volley-w",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-88223",
-          "competition": "volley-w",
-          "date": "2026-12-19",
-          "home": "Α.Σ.Π. Θέτις",
-          "away": "Ο.Φ.Α. Απολλώνιος"
-        },
-        {
-          "id": "volley-88216",
-          "competition": "volley-w",
-          "date": "2026-12-19",
-          "home": "A.E.K.",
-          "away": "Ζ.Α.Ο.Ν."
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 63
+      "finals": 65
     }
   ]
 }
