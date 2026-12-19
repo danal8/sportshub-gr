@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-18T22:50:08.282Z",
+  "checkedAt": "2026-12-19T01:46:13.948Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -784,17 +784,10 @@
           "date": "2026-12-19",
           "home": "AS Roma",
           "away": "Juventus FC"
-        },
-        {
-          "id": "seriea-2026-12-20-US Lecce-FC Internazionale Milano-157",
-          "competition": "seriea",
-          "date": "2026-12-18",
-          "home": "US Lecce",
-          "away": "FC Internazionale Milano"
         }
       ],
       "sourceError": null,
-      "finals": 140
+      "finals": 141
     },
     {
       "competition": "sl",
