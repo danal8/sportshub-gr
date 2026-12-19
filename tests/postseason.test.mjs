@@ -94,3 +94,15 @@ test('Future ESPN fixtures are validated, merged once, and retain shootout data'
  assert.deepEqual(final[0].penalties,[4,3]);assert.equal(tiesFor(final,'cl')[0].winner,0);
  assert.equal(seasonPayload({matches:[]},'cl',pre).matches.length,1);
 });
+
+test('Play-In winners and loser progress before the next games have a confirmed time',()=>{
+ const rows=Array.from({length:20},(_,i)=>({rank:i+1,played:38,team:'Club '+(i+1)}));
+ const upper=match('04-20','Club 7','Club 8',[67,75],'el');
+ const lower={...match('04-20','Club 9','Club 10',[78,71],'el'),id:'lower'};
+ const last=match('04-23','Club 7','Club 9',[98,72],'el');
+ const html=bracket('el',[upper,lower],rows,'','2027-04-21',()=>1);
+ assert.match(html,/Club 7<\/span><small>↔<\/small><span>Club 9/);
+ const decided=bracket('el',[upper,lower,last],rows,'','2027-04-24',()=>1);
+ assert.match(decided,/Club 1<\/span><small>↔<\/small><span>Club 7/);
+ assert.match(decided,/Club 2<\/span><small>↔<\/small><span>Club 8/);
+});

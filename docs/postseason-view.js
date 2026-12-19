@@ -15,15 +15,25 @@ export function controls(id,show,rows){
  return '<div class="phase-switch">'+buttons.map((s,i)=>'<button type="button" aria-pressed="'+(!!i===show)+'" data-phase="'+i+'">'+s+'</button>').join('')+'</div>'+
  (show?'':'<div class="phase-key">'+(complete(id,rows)?'<b>Τελική κατάταξη</b>':'')+'<span class="zone-direct">'+(el?'1–6 Playoffs':'1–8 Στους 16')+'</span><span class="zone-play">'+(el?'7–10 Play-In':'9–24 Playoffs')+'</span><span class="zone-out">'+(el?'11–20':'25–36')+' Εκτός</span></div>');
 }
-function preview(id,stage,rows,today){
+function preview(id,stage,rows,today,ties){
  const el=id==='el',ready=complete(id,rows);
  const seed=n=>ready&&rows.find(r=>r.rank===n)?.team?name(rows.find(r=>r.rank===n).team):n+'η θέση';
  const pair=(a,b)=>'<div class="ko-route"><span>'+a+'</span><small>↔</small><span>'+b+'</span></div>';
  if(el){
   if(stage==='pi')return pair(seed(7),seed(8))+pair(seed(9),seed(10));
-  if(stage==='decider')return pair('Ηττημένος 7–8','Νικητής 9–10');
-  if(stage==='po')return pair(seed(1),'Νικητής για την 8η θέση')+pair(seed(2),'Νικητής 7–8')+pair(seed(3),seed(6))+pair(seed(4),seed(5));
-  return stage==='sf'?'Οι τέσσερις νικητές των σειρών':'Οι δύο νικητές των ημιτελικών';
+  const source=(a,b)=>ties.find(t=>t.stage==='pi'&&ready&&[a,b].every(n=>t.teams.includes(rows.find(r=>r.rank===n)?.team)));
+  const upper=source(7,8),lower=source(9,10),last=ties.find(t=>t.stage==='decider');
+  const advance=(t,fallback,loser=false)=>t&&t.winner!==null?name(t.teams[loser?1-t.winner:t.winner]):fallback;
+  if(stage==='decider')return pair(advance(upper,'Ηττημένος 7–8',true),advance(lower,'Νικητής 9–10'));
+  if(stage==='po')return pair(seed(1),advance(last,'Νικητής για την 8η θέση'))+pair(seed(2),advance(upper,'Νικητής 7–8'))+pair(seed(3),seed(6))+pair(seed(4),seed(5));
+  if(stage==='sf'){
+   const qualifiers=ties.filter(t=>t.stage==='po'&&t.winner!==null).map(t=>advance(t));
+   return qualifiers.length?'Στο Final Four · '+qualifiers.join(' · '):'Οι τέσσερις νικητές των σειρών';
+  }
+ }
+ if(stage==='final'){
+  const semis=ties.filter(t=>t.stage==='sf'&&t.winner!==null);
+  return semis.length===2?pair(...semis.map(t=>name(t.teams[t.winner]))):'Οι δύο νικητές των ημιτελικών';
  }
  if(stage==='po'){
   const draw=formats[id].draw;
@@ -66,7 +76,7 @@ export function bracket(id,matches,rows,query,today,open){
    return card(t,id,rows,open,next?.teams.find(s=>s!==winner));
   }).join('');
   return '<section class="ko-round"><h3>'+roundLabel(stage,id)+' <small>'+dates+'</small></h3>'+
-   (cards?'<div class="ko-grid">'+cards+'</div>'+(!query&&all.length<counts[i]?'<p>Επιβεβαιωμένα ζευγάρια '+all.length+' από '+counts[i]+'</p>':''):'<div class="ko-preview">'+preview(id,stage,rows,today)+'</div>')+'</section>';
+   (cards?'<div class="ko-grid">'+cards+'</div>'+(!query&&all.length<counts[i]?'<p>Επιβεβαιωμένα ζευγάρια '+all.length+' από '+counts[i]+'</p>':''):'<div class="ko-preview">'+preview(id,stage,rows,today,ties)+'</div>')+'</section>';
  }).join('');
  return '<div class="ko-board"><p>'+(el?'Οι σειρές κρίνονται στις 3 νίκες. Στο Final Four οι αγώνες είναι μονοί.':'Διπλοί αγώνες μέχρι τον μονό τελικό. Οι ημερομηνίες αφορούν το 2027.')+'</p>'+(sections||'<p>Δεν βρέθηκε επιβεβαιωμένος αγώνας για αυτή την αναζήτηση.</p>')+'</div>';
 }
