@@ -1,40 +1,12 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T14:53:16.923Z",
+  "checkedAt": "2026-12-19T16:51:25.052Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
       "awaitingResults": [
-        {
-          "id": "bund-83275",
-          "competition": "bund",
-          "date": "2026-12-19",
-          "home": "Bayer 04 Leverkusen",
-          "away": "Eintracht Frankfurt"
-        },
-        {
-          "id": "bund-83277",
-          "competition": "bund",
-          "date": "2026-12-19",
-          "home": "FC Augsburg",
-          "away": "SC Paderborn 07"
-        },
-        {
-          "id": "bund-83278",
-          "competition": "bund",
-          "date": "2026-12-19",
-          "home": "1. FSV Mainz 05",
-          "away": "1. FC Köln"
-        },
-        {
-          "id": "bund-83281",
-          "competition": "bund",
-          "date": "2026-12-19",
-          "home": "SV 07 Elversberg",
-          "away": "Hamburger SV"
-        },
         {
           "id": "bund-83274",
           "competition": "bund",
@@ -44,7 +16,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 118
+      "finals": 122
     },
     {
       "competition": "cl",
@@ -58,7 +30,7 @@
       "unmatchedResults": [],
       "awaitingResults": [],
       "sourceError": null,
-      "finals": 105
+      "finals": 123
     },
     {
       "competition": "el",
@@ -143,36 +115,15 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "gbl-90B23209",
-          "competition": "gbl",
-          "date": "2026-12-19",
-          "home": "ΜΥΚΟΝΟΣ Betsson BC",
-          "away": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ"
-        },
-        {
           "id": "gbl-EE5EC285",
           "competition": "gbl",
           "date": "2026-12-19",
           "home": "ΜΑΡΟΥΣΙ",
           "away": "ΠΑΟΚ"
-        },
-        {
-          "id": "gbl-0AF871B4",
-          "competition": "gbl",
-          "date": "2026-12-19",
-          "home": "ΗΡΑΚΛΗΣ",
-          "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION"
-        },
-        {
-          "id": "gbl-616254A3",
-          "competition": "gbl",
-          "date": "2026-12-19",
-          "home": "VIKOS ΦALCONS",
-          "away": "ΠΕΡΙΣΤΕΡΙ Betsson"
         }
       ],
       "sourceError": null,
-      "finals": 71
+      "finals": 74
     },
     {
       "competition": "greece-basket",
@@ -722,31 +673,9 @@
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl2-2627123",
-          "competition": "sl2",
-          "date": "2026-12-19",
-          "home": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
-          "away": "ΕΛΛΑΣ ΣΥΡΟΥ"
-        },
-        {
-          "id": "sl2-2627124",
-          "competition": "sl2",
-          "date": "2026-12-19",
-          "home": "ΝΙΚΗ ΒΟΛΟΥ",
-          "away": "ATHENS KALLITHEA"
-        },
-        {
-          "id": "sl2-2627125",
-          "competition": "sl2",
-          "date": "2026-12-19",
-          "home": "ΑΝΑΓ. ΚΑΡΔΙΤΣΑΣ",
-          "away": "ΑΕΛ NOVIBET"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 121
+      "finals": 124
     },
     {
       "competition": "volley-m",
