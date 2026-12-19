@@ -1,4 +1,4 @@
-import{footballEvents}from'./football-events.js?v=77';
+import{footballEvents}from'./football-events.js?v=98';
 import{competitions}from'./data.js?v=77';
 import{aliases}from'./team-aliases.js?v=77';
 import{teamKey}from'./badges.js?v=77';
@@ -45,8 +45,16 @@ export async function loadTeamOverview(team,c,{seed=[],force=false}={}){
 }
 function scoreURL(id,day){const [sport,league]=liveLeagues[id];return web+sport+'/'+league+'/scoreboard?'+query+'&dates='+day.replaceAll('-','');}
 async function scoreboard(id,day,options){const p=await detailJSON(scoreURL(id,day),{ttl:30000,...options});if(p.leagues?.[0]?.season?.year!==(id==='nba'?2027:2026)||!Array.isArray(p.events))throw Error('Άλλη σεζόν πηγής');return p.events;}
+// The same club can have different display names in the fixture, scoreboard and summary.
+function matchesSide(m,side,team){
+ if(!team)return false;
+ const expected=m[side+'IDs']?.espn;
+ if(expected!=null&&team.id!=null)return String(expected)===String(team.id);
+ const local=names(m[side],m[side+'Aliases']||[]);
+ return [...names(team.displayName,[team.shortDisplayName,team.name])].some(k=>k&&local.has(k));
+}
 export function resolveEvent(rawEvents,m){
- const hits=rawEvents.filter(e=>{const g=e.competitions?.[0],h=g?.competitors?.find(x=>x.homeAway==='home'),a=g?.competitors?.find(x=>x.homeAway==='away');return h&&a&&Number.isFinite(Date.parse(e.date))&&athensDay(new Date(e.date))===m.date&&sameTeam(m.home,h.team?.displayName,[h.team?.shortDisplayName])&&sameTeam(m.away,a.team?.displayName,[a.team?.shortDisplayName]);});
+ const hits=rawEvents.filter(e=>{const g=e.competitions?.[0],h=g?.competitors?.find(x=>x.homeAway==='home'),a=g?.competitors?.find(x=>x.homeAway==='away');return h&&a&&Number.isFinite(Date.parse(e.date))&&athensDay(new Date(e.date))===m.date&&matchesSide(m,'home',h.team)&&matchesSide(m,'away',a.team);});
  if(hits.length!==1||!/^\d+$/.test(String(hits[0].id)))throw Error('Δεν επιβεβαιώθηκε μοναδικά ο αγώνας στην πηγή');return String(hits[0].id);
 }
 async function eventID(m,{force=false}={}){
@@ -144,7 +152,7 @@ export async function loadTeamRoster(team,c,overview,{force=false}={}){
  const resolved=await resolveTeam(team,c,overview,{force}),[sport,league]=liveLeagues[resolved.competition],actual=competitions.find(x=>x.id===resolved.competition);
  const p=await detailJSON(web+sport+'/'+league+'/teams/'+resolved.team.id+'/roster?'+query+'&season='+(c.id==='nba'?2027:2026),{ttl:3600000,force});let roster=parseRoster(p,team,resolved.team.id,actual);if(c.sport==='football')try{roster=applyRosterPhotos(roster,await detailJSON('./snapshots/player-photos-2026-27.json',{ttl:300000,force}),resolved.team.id);}catch{}return roster;
 }
-const labels={teamTurnovers:'Ομαδικά λάθη',totalTurnovers:'Συνολικά λάθη',technicalFouls:'Τεχνικές ποινές',totalTechnicalFouls:'Συνολικές τεχνικές ποινές',flagrantFouls:'Αντιαθλητικά φάουλ',pointsOffTurnovers:'Πόντοι από λάθη',pointsConcededOffTurnovers:'Πόντοι αντιπάλου από λάθη',fastBreakPoints:'Πόντοι αιφνιδιασμού',pointsInPaint:'Πόντοι στη ρακέτα',largestLead:'Μέγιστη διαφορά',leadChanges:'Αλλαγές προβαδίσματος',percentLed:'Χρόνος με προβάδισμα %',foulsCommitted:'Φάουλ',yellowCards:'Κίτρινες κάρτες',redCards:'Κόκκινες κάρτες',offsides:'Οφσάιντ',wonCorners:'Κόρνερ',possessionPct:'Κατοχή %',shotsOnTarget:'Εντός εστίας',totalShots:'Τελικές',saves:'Αποκρούσεις',goalAssists:'Ασίστ',totalGoals:'Γκολ',appearances:'Συμμετοχές',points:'Πόντοι',rebounds:'Ριμπάουντ',totalRebounds:'Ριμπάουντ',assists:'Ασίστ',turnovers:'Λάθη',steals:'Κλεψίματα',blocks:'Τάπες',fieldGoalPct:'Εντός πεδιάς %',threePointFieldGoalPct:'Τρίποντα %',freeThrowPct:'Βολές %',offensiveRebounds:'Επιθετικά ριμπ.',defensiveRebounds:'Αμυντικά ριμπ.',fouls:'Φάουλ','fieldGoalsMade-fieldGoalsAttempted':'Εντός πεδιάς','threePointFieldGoalsMade-threePointFieldGoalsAttempted':'Τρίποντα','freeThrowsMade-freeThrowsAttempted':'Βολές'};
+const labels={shotPct:'Ευστοχία %',shotsOnTargetPct:'Εντός εστίας %',onTargetPct:'Εντός εστίας %',penaltyGoals:'Γκολ με πέναλτι',penaltyKickGoals:'Γκολ με πέναλτι',penaltyKickAttempts:'Εκτελέσεις πέναλτι',teamTurnovers:'Ομαδικά λάθη',totalTurnovers:'Συνολικά λάθη',technicalFouls:'Τεχνικές ποινές',totalTechnicalFouls:'Συνολικές τεχνικές ποινές',flagrantFouls:'Αντιαθλητικά φάουλ',pointsOffTurnovers:'Πόντοι από λάθη',pointsConcededOffTurnovers:'Πόντοι αντιπάλου από λάθη',fastBreakPoints:'Πόντοι αιφνιδιασμού',pointsInPaint:'Πόντοι στη ρακέτα',largestLead:'Μέγιστη διαφορά',leadChanges:'Αλλαγές προβαδίσματος',percentLed:'Χρόνος με προβάδισμα %',foulsCommitted:'Φάουλ',yellowCards:'Κίτρινες κάρτες',redCards:'Κόκκινες κάρτες',offsides:'Οφσάιντ',wonCorners:'Κόρνερ',possessionPct:'Κατοχή %',shotsOnTarget:'Εντός εστίας',totalShots:'Τελικές',saves:'Αποκρούσεις',goalAssists:'Ασίστ',totalGoals:'Γκολ',appearances:'Συμμετοχές',points:'Πόντοι',rebounds:'Ριμπάουντ',totalRebounds:'Ριμπάουντ',assists:'Ασίστ',turnovers:'Λάθη',steals:'Κλεψίματα',blocks:'Τάπες',fieldGoalPct:'Εντός πεδιάς %',threePointFieldGoalPct:'Τρίποντα %',freeThrowPct:'Βολές %',offensiveRebounds:'Επιθετικά ριμπ.',defensiveRebounds:'Αμυντικά ριμπ.',fouls:'Φάουλ','fieldGoalsMade-fieldGoalsAttempted':'Εντός πεδιάς','threePointFieldGoalsMade-threePointFieldGoalsAttempted':'Τρίποντα','freeThrowsMade-freeThrowsAttempted':'Βολές'};
 const ratioStats=new Set(['shotPct','passPct','crossPct','longballPct','tacklePct','onTargetPct','passCompletionPct']);
 export function statisticValue(stat){
  const text=val(stat.displayValue);if(text===null||!ratioStats.has(stat.name)||text.includes('%'))return text;
@@ -153,10 +161,10 @@ export function statisticValue(stat){
 const val=v=>v===null||v===undefined||v===''?null:String(v);
 export function parseMatchSummary(raw,m){
  const header=raw.header,g=header?.competitions?.[0],home=g?.competitors?.find(t=>t.homeAway==='home'),away=g?.competitors?.find(t=>t.homeAway==='away'),[sport,league]=liveLeagues[m.competition]||[];
- if(!sport||!home||!away||header.season?.year!==(m.competition==='nba'?2027:2026)||header.league?.slug!==league||!Number.isFinite(Date.parse(g.date))||athensDay(new Date(g.date))!==m.date||!sameTeam(m.home,home.team.displayName,[home.team.shortDisplayName])||!sameTeam(m.away,away.team.displayName,[away.team.shortDisplayName]))throw Error('Τα στατιστικά δεν αντιστοιχούν στον αγώνα');
+ if(!sport||!home||!away||header.season?.year!==(m.competition==='nba'?2027:2026)||header.league?.slug!==league||!Number.isFinite(Date.parse(g.date))||athensDay(new Date(g.date))!==m.date||!matchesSide(m,'home',home.team)||!matchesSide(m,'away',away.team))throw Error('Τα στατιστικά δεν αντιστοιχούν στον αγώνα');
  const byID=id=>String(id)===String(home.team.id)?'home':String(id)===String(away.team.id)?'away':null;
- const status=g.status||{},s=[home.score,away.score].map(v=>v===null||v===undefined||v===''?NaN:Number(v)),valid=validScore(s)&&(status.type?.completed||status.type?.state==='in');
- const stats=new Map();for(const t of raw.boxscore?.teams||[]){const side=byID(t.team?.id);if(!side)continue;for(const r of t.statistics||[]){if(!r.name||val(r.displayValue)===null)continue;const item=stats.get(r.name)||{name:r.name,label:labels[r.name]||r.label||r.name,home:null,away:null};item[side]=statisticValue(r);stats.set(r.name,item);}}
+ const status=g.status||{},s=[home.score,away.score].map(v=>v===null||v===undefined||v===''?NaN:Number(v?.value??v)),valid=validScore(s)&&(status.type?.completed||status.type?.state==='in');
+ const stats=new Map();for(const t of raw.boxscore?.teams||[]){const side=byID(t.team?.id);if(!side)continue;for(const r of t.statistics||[]){if(!r.name||val(r.displayValue)===null)continue;const item=stats.get(r.name)||{name:r.name,label:labels[r.name]||({'On Target %':'Εντός εστίας %','Penalty Goals':'Γκολ με πέναλτι','Penalty Attempts':'Εκτελέσεις πέναλτι'})[r.label]||r.label||r.name,home:null,away:null};item[side]=statisticValue(r);stats.set(r.name,item);}}
  const players=[];for(const t of raw.boxscore?.players||[]){const side=byID(t.team?.id);if(!side)continue;for(const block of t.statistics||[])if(Array.isArray(block.labels))players.push({side,team:t.team.displayName,labels:block.labels,rows:(block.athletes||[]).filter(a=>a.athlete?.displayName).map(a=>({name:a.athlete.displayName,jersey:a.athlete.jersey||'',starter:!!a.starter,dnp:!!a.didNotPlay,values:block.labels.map((_,i)=>val(a.stats?.[i]))}))});}
  const lineups=[];for(const t of raw.rosters||[]){const side=byID(t.team?.id);if(!side)continue;lineups.push({side,team:t.team.displayName,formation:t.formation||'',rows:(t.roster||[]).filter(a=>a.athlete?.displayName).map(a=>({name:a.athlete.displayName,jersey:a.jersey||'',position:a.position?.displayName||'',starter:!!a.starter,subbedIn:!!a.subbedIn,subbedOut:!!a.subbedOut,stats:(a.stats||[]).filter(s=>['totalGoals','goalAssists','shotsOnTarget','totalShots','saves'].includes(s.name)).map(s=>({label:labels[s.name]||s.displayName,value:val(s.displayValue)}))}))});}
  const events=sport==='soccer'?footballEvents(raw):(raw.keyEvents?.length?raw.keyEvents:raw.plays?.length?raw.plays:g.details||[]).map(p=>({clock:p.clock?.displayValue||'',period:p.period?.number||null,text:p.text||p.shortText||''})).filter(p=>p.text).reverse();
@@ -187,7 +195,22 @@ export async function loadMatchDetails(m,{force=false}={}){
  if(!m.date)throw Error('Δεν έχει οριστεί ημερομηνία για τον αγώνα');
  if(['el','eurocup'].includes(m.competition)&&isUpcomingMatch(m))return{match:m,score:null,scoreState:null,scheduled:true,clock:null,stats:[],players:[],lineups:[],events:[],periods:[],venue:'',provider:'Euroleague Basketball',source:competitions.find(c=>c.id===m.competition).url,checkedAt:new Date().toISOString()};
  if(m.competition==='gbl')return{match:m,score:m.score||null,scoreState:m.scoreState,clock:m.scoreClock||null,stats:[],players:[],lineups:[],events:[],periods:[],provider:'ΕΣΑΚΕ / Genius Sports',source:m.scoreSource||'https://www.esake.gr/',checkedAt:m.scoreCheckedAt};
- if(liveLeagues[m.competition]){const id=await eventID(m,{force}),[sport,league]=liveLeagues[m.competition],p=await detailJSON(web+sport+'/'+league+'/summary?'+query+'&event='+id,{ttl:30000,force});if(String(p.header?.id)!==id)throw Error('Τα στατιστικά δεν αντιστοιχούν στον αγώνα');return parseMatchSummary(p,m);}
+ if(liveLeagues[m.competition]){
+  const [sport,league]=liveLeagues[m.competition];
+  const summary=async id=>{
+   const p=await detailJSON(web+sport+'/'+league+'/summary?'+query+'&event='+id,{ttl:30000,force});
+   if(String(p.header?.id)!==id)throw Error('Τα στατιστικά δεν αντιστοιχούν στον αγώνα');
+   return parseMatchSummary(p,m);
+  };
+  const known=String(m.eventIDs?.espn||(/^espn-\d+$/.test(m.id)?m.id.slice(5):''));
+  if(!/^\d+$/.test(known))return summary(await eventID(m,{force}));
+  try{return await summary(known);}catch(error){
+   // A rescheduled match may acquire a new ID. Require unique date and side matches.
+   const resolved=await eventID(m,{force}).catch(()=>null);
+   if(!resolved||resolved===known)throw error;
+   return summary(resolved);
+  }
+ }
  if(['el','eurocup'].includes(m.competition)){
  let ref=m;if(!/^[EU]-\d+$/.test(m.id)){const c=competitions.find(c=>c.id===m.competition),p=await detailJSON('./snapshots/'+c.id+'-2026-27.json');const hits=snapshotMatches(p,c).filter(x=>x.date===m.date&&sameTeam(m.home,x.home)&&sameTeam(m.away,x.away));if(hits.length!==1)throw Error('Δεν επιβεβαιώθηκε ο αγώνας');ref={...m,id:hits[0].id};}
  const code=m.competition==='el'?'E':'U',suffix='?gamecode='+ref.id.split('-')[1]+'&seasoncode='+code+'2026',base='https://live.euroleague.net/api/';
