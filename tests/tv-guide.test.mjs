@@ -15,3 +15,15 @@ test('Compact TV guide preserves all configured sources, dates and channels with
   assert.ok(Buffer.byteLength(JSON.stringify(day))<budget,`Oversized TV day ${date}`);
  }
 });
+test('Official Elite League TV announcement fills only the matching published fixture', async()=>{
+ const p=await buildTVGuide();
+ const matches=selectTVGuide(p,'2026-12-23','elite').matches;
+ const id='elite-13-ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ-ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ';
+ const rows=matches.filter(m=>m.id==='tv-'+id);
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].channel,'ΕΡΤ2 ΣΠΟΡ');
+ assert.equal(rows[0].time,'17:00');
+ assert.equal(rows[0].source,'https://www.eliteleague.gr/elite-league-oi-allages-sto-programma-kai-oi-tileoptikes-metadoseis-apo-ti-13i-eos-ti-18i-agonistiki/');
+ const shifted={id,date:'2026-12-23',time:'18:00',channel:null};
+ assert.deepEqual(withVerifiedBroadcast('elite',shifted),shifted);
+});

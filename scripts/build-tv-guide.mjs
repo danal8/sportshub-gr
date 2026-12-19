@@ -5,6 +5,10 @@ import{setBadgeCatalog,badgeSources}from'../dist/badges.js';
 import{applyTVDetails}from'../dist/tv-details.js';
 const root=fileURLToPath(new URL('../dist/',import.meta.url)),folder=path.join(root,'snapshots'),ids=['greece-football','greece-basket','elite','gbl','sl2','volley-w','volley-m','greek-cup'];
 const eliteBroadcasts = new Map([
+ ['elite-13-ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ-ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ', {
+  date:'2026-12-23', time:'17:00', channel:'ΕΡΤ2 ΣΠΟΡ',
+  broadcastSource:'https://www.eliteleague.gr/elite-league-oi-allages-sto-programma-kai-oi-tileoptikes-metadoseis-apo-ti-13i-eos-ti-18i-agonistiki/',
+ }],
  ['elite-12-ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ-KRONOS BC PLASIS', {
   date:'2026-12-14', time:'19:00', channel:'ΕΡΤ2 ΣΠΟΡ',
   broadcastSource:'https://program.ert.gr/tvsports.asp',
