@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T16:51:25.052Z",
+  "checkedAt": "2026-12-19T16:54:39.399Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -430,17 +430,10 @@
           "date": "2026-12-19",
           "home": "FC Barcelona",
           "away": "Real Sociedad de Fútbol"
-        },
-        {
-          "id": "laliga-2026-12-20-Sevilla FC-Real Racing Club de Santander-169",
-          "competition": "laliga",
-          "date": "2026-12-19",
-          "home": "Sevilla FC",
-          "away": "Real Racing Club de Santander"
         }
       ],
       "sourceError": null,
-      "finals": 125
+      "finals": 126
     },
     {
       "competition": "ligue1",
@@ -624,13 +617,6 @@
           "away": "Como 1907"
         },
         {
-          "id": "seriea-2026-12-20-US Sassuolo Calcio-Parma Calcio 1913-151",
-          "competition": "seriea",
-          "date": "2026-12-19",
-          "home": "US Sassuolo Calcio",
-          "away": "Parma Calcio 1913"
-        },
-        {
           "id": "seriea-2026-12-20-AS Roma-Juventus FC-152",
           "competition": "seriea",
           "date": "2026-12-19",
@@ -639,7 +625,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 141
+      "finals": 142
     },
     {
       "competition": "sl",
