@@ -39,8 +39,15 @@ export function footballEvents(raw){
   const teamID=String(p.team?.id||''),competitor=competitors.find(c=>teamID&&String(c.team?.id)===teamID),team=p.team?.displayName||p.team?.name||competitor?.team?.displayName||'';
   const named=competitors.filter(c=>team&&[c.team?.displayName,c.team?.name,c.team?.shortDisplayName].includes(team)),side=competitor?.homeAway||(named.length===1?named[0].homeAway:null);
   const principal=names.filter(n=>!/assist/i.test(n.role)).map(n=>n.name.trim().toLocaleLowerCase()).sort().join('|');
-  const identity=clock&&principal?[kind,order,side||teamID||team,principal].join('|'):null,id=p.id?kind+'|'+p.id:null,key=identity&&identities.get(identity)||id||[kind,clock,players||text].join('|');
-  const previous=events.get(key);if(identity)identities.set(identity,key);if(previous){
+  // ESPN also repeats a key event in commentary with identical names but no roles.
+  // Match both the scorer and the complete participant set, never just the minute.
+  const all=names.map(n=>n.name.trim().toLocaleLowerCase()).sort().join('|');
+  const keys=clock&&principal?[...new Set([principal,all])].map(group=>[kind,order,side||teamID||team,group].join('|')):[];
+  if(p.id)keys.push(kind+'|id|'+p.id);
+  const key=keys.map(k=>identities.get(k)).find(Boolean)||keys[0]||[kind,clock,side||teamID,players||text].join('|');
+  const previous=events.get(key);
+  for(const identity of keys)identities.set(identity,key);
+  if(previous){
    const info=a=>a.length+a.filter(x=>/assist|replacement|replaced/i.test(x.role)).length*2;
    if(info(previous.participants)>info(names)||info(previous.participants)===info(names)&&previous.text.length>=text.length+players.length)continue;
   }

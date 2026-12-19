@@ -1,7 +1,7 @@
 import{regular}from'./postseason.js?v=96';
 import{athensDay,calculateTable}from'./core.js?v=77';
 import{preferCompleteFootballStandings,validSpanishLeague}from'./football-leagues.js?v=96';
-import{sameTeam,snapshotMatches,detailJSON}from'./detail-data.js?v=98';
+import{sameTeam,snapshotMatches,detailJSON}from'./detail-data.js?v=99';
 import{sameResultMatch,mergeResultUpdates}from'./result-reconciliation.js?v=96';
 import{isFreshLive}from'./live-scores.js?v=96';
 

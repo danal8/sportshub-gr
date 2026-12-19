@@ -1,4 +1,4 @@
-import{footballEvents}from'./football-events.js?v=98';
+import{footballEvents}from'./football-events.js?v=99';
 import{competitions}from'./data.js?v=77';
 import{aliases}from'./team-aliases.js?v=77';
 import{teamKey}from'./badges.js?v=77';

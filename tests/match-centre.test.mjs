@@ -45,7 +45,7 @@ test('Two-name ESPN plays are legible, deduplicated and only show reconciled run
  const player=displayName=>({athlete:{displayName}});
  const goal={id:'a',team:{id:'94'},type:{text:'Goal'},clock:{displayValue:"42'"},participants:[player('Scorer'),player('Helper')]};
  const sub={id:'b',team:{id:'88'},type:{text:'Substitution'},clock:{displayValue:"60'"},participants:[player('New'),player('Old')],text:'New replaces Old'};
- const events=footballEvents({header,keyEvents:[goal,sub],plays:[{...goal,id:'c',participants:[player('Scorer')]}]});
+ const events=footballEvents({header,keyEvents:[goal,sub],plays:[{...goal,id:'c',participants:[player('Scorer')]}],commentary:[{play:{...goal,id:'second-provider-no-roles',text:'Goal at 42'}}]});
  assert.equal(events.length,2);
  const html=eventTimeline(events,[1,0]);
  assert.match(html,/Ασίστ · Helper/);assert.match(html,/↓ Old/);assert.match(html,/goal-step">1–0/);

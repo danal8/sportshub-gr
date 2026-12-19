@@ -1,13 +1,13 @@
-const CACHE='sportshub-shell-v98';
+const CACHE='sportshub-shell-v99';
 const ASSETS=[
  './',
  './index.html',
- './styles.css?v=98',
+ './styles.css?v=99',
  './manifest.webmanifest',
  './icon-192.png',
  './icon-512.png',
  './badges/catalog.json',
- './app.js?v=98',
+ './app.js?v=99',
  './postseason.js?v=96',
  './result-reconciliation.js?v=96',
  './team-aliases.js?v=77',
@@ -33,10 +33,10 @@ const ASSETS=[
  './core.js?v=92',
  './direct.js?v=96',
  './volley-standings.js',
- './standings-table.js?v=98',
- './match-standings.js?v=98',
- './detail-data.js?v=98',
- './football-events.js?v=98',
+ './standings-table.js?v=99',
+ './match-standings.js?v=99',
+ './detail-data.js?v=99',
+ './football-events.js?v=99',
  './data.js?v=77',
  './nba.js?v=91',
  './standings-health.js?v=91',
@@ -64,8 +64,8 @@ const ASSETS=[
  './tv-meta.js?v=77',
  './providers.js?v=96',
  './data.js?v=96',
- './detail-panels.js?v=98',
- './event-timeline.js?v=98',
+ './detail-panels.js?v=99',
+ './event-timeline.js?v=99',
 ];
 const ASSET_URLS=new Set(ASSETS);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));

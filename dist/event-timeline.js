@@ -11,7 +11,7 @@ export function eventTimeline(events=[],score=null,teams={}){
  if(!rows.length)return '<p class="detail-empty">Δεν έχουν δημοσιευτεί γκολ, κάρτες ή αλλαγές.</p>';
  const goals=rows.filter(p=>p.kind==='goal');
  const totals=['home','away'].map(side=>goals.filter(p=>p.side===side).length);
- const canCount=Array.isArray(score)&&score.length===2&&goals.every(p=>p.order&&p.side&&p.label!=='Αυτογκόλ')&&totals.every((n,i)=>n===score[i]);
+ const canCount=Array.isArray(score)&&score.length===2&&goals.every(p=>p.order&&p.side)&&totals.every((n,i)=>n===score[i]);
  let period=null;const running=[0,0];
  return '<ol class="event-timeline" aria-label="Γκολ, κάρτες και αλλαγές">'+rows.map(p=>{
   const divider=p.period&&p.period!==period?'<li class="event-period">'+e(p.period===1?'1ο ημίχρονο':p.period===2?'2ο ημίχρονο':p.period===3?'Παράταση':p.period===4?'Παράταση · 2ο μέρος':'Πέναλτι')+'</li>':'';
@@ -25,7 +25,7 @@ export function eventTimeline(events=[],score=null,teams={}){
   const label=goal&&p.label!=='Γκολ'?'<small>'+e(p.label)+'</small>':'';
   const side=['home','away'].includes(p.side)?p.side:'unknown';
   const club=teams[side]||p.team||'';
-  const content='<span class="event-person">'+(club?'<span class="event-club">'+e(club)+'</span>':'')+'<span class="event-main">'+(incoming?'<b class="event-in" aria-label="Μπήκε">↑ </b>':'')+e(main)+'</span>'+label+(secondary?'<small class="'+(outgoing?'event-out':'event-assist')+'">'+e(secondary)+'</small>':'')+'</span>'+result+'<span class="event-icon event-'+p.kind+'" role="img" aria-label="'+e(p.label)+'" title="'+e(p.label)+'">'+icons[p.kind]+'</span>';
+  const content='<span class="event-person">'+(club?'<span class="event-club">'+e(club)+'</span>':'')+'<span class="event-main">'+(incoming?'<span class="event-in" aria-label="Μπήκε">'+e(main)+'</span>':e(main))+'</span>'+label+(secondary?'<small class="'+(outgoing?'event-out':'event-assist')+'">'+e(secondary)+'</small>':'')+'</span>'+result+'<span class="event-icon event-'+p.kind+'" role="img" aria-label="'+e(p.label)+'" title="'+e(p.label)+'">'+icons[p.kind]+'</span>';
   return divider+'<li class="event-row event-side-'+side+(goal?' scoring-row':'')+'"><div class="event-home">'+(side==='home'?content:'')+'</div><time>'+e(p.clock||'—')+'</time><div class="event-away">'+(side!=='home'?content:'')+'</div></li>';
  }).join('')+'</ol>';
 }

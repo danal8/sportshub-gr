@@ -1,16 +1,16 @@
-import{standingsTable}from'./standings-table.js?v=98';
-import{loadMatchStandings,projectMatchStandings,pointsAdjustment}from'./match-standings.js?v=98';
-import{sameTeam}from'./detail-data.js?v=98';
+import{standingsTable}from'./standings-table.js?v=99';
+import{loadMatchStandings,projectMatchStandings,pointsAdjustment}from'./match-standings.js?v=99';
+import{sameTeam}from'./detail-data.js?v=99';
 import{tvOnlyCompetitions}from'./tv-meta.js?v=77';
 import{sameResultMatch,synchronizeDetailScore,mergeResultUpdates}from'./result-reconciliation.js?v=96';
-import{eventTimeline}from'./event-timeline.js?v=98';
+import{eventTimeline}from'./event-timeline.js?v=99';
 import{loadMatchHighlights}from'./highlights.js?v=77';
 import{escapeHTML as e,athensDay}from'./core.js?v=77';
 import{competitions}from'./data.js?v=96';
 import{displayTeamName}from'./team-display.js?v=77';
 import{teamMarkup}from'./team-view.js?v=77';
-import{badgeSources}from'./badges.js?v=77';
-import{loadTeamOverview,loadTeamRoster,loadMatchDetails}from'./detail-data.js?v=98';
+import{badgeSources}from'./badges.js?v=86';
+import{loadTeamOverview,loadTeamRoster,loadMatchDetails}from'./detail-data.js?v=99';
 import{matchNote}from'./postseason.js?v=96';
 const symbols={
  overview:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 15v-3m5 3V8m5 7v-5"/>',
@@ -30,7 +30,7 @@ function sourceLink(url,label='Πηγή'){try{const u=new URL(url);if(u.protocol
 const blank=text=>'<p class="detail-empty">'+e(text)+'</p>';
 const value=v=>v===null||v===undefined||v===''?'—':e(v);
 const name=n=>displayTeamName(n);
-const visual=(n,c,badge)=>teamMarkup(name(n),badgeSources(n,badge,c.id,c.sport));
+const visual=(n,c,badge)=>teamMarkup(name(n),/^\.\/badges\/[a-f0-9]{24}\.(?:png|svg|jpe?g|webp|gif)$/i.test(badge)?{src:badge}:badgeSources(n,badge,c.id,c.sport));
 function playerAvatar(player){
  const photos=[...new Set([player.photo,...player.photos||[]].filter(Boolean))];
  const initials=String(player.name).replace(/,/g,' ').trim().split(/\s+/).filter(Boolean).slice(0,2).map(s=>[...s][0]).join('').toLocaleUpperCase('el');
@@ -152,8 +152,8 @@ export function createDetailPanels({getSeed=()=>[],getMatches=()=>[]}={}){
  const meta='<div class="match-facts"><span>'+icon('date')+e(day(m.date))+(scored&&m.time?' · '+e(m.time):'')+'</span>'+(d?.venue?'<span>'+icon('venue')+e(d.venue)+'</span>':'')+'</div>';
  const note=matchNote({...m,competition:c.id,score:source.score,scoreState:source.scoreState,scoreCheckedAt:source.scoreCheckedAt||source.checkedAt},getMatches());
  const hero='<div class="match-hero"><div class="detail-match-teams">'+side('home')+score+side('away')+'</div>'+meta+(note?'<div class="phase-note">'+e(note)+'</div>':'')+'</div>';
- if(!d)return hero+highlightLink(card)+blank(card.loading?'Φόρτωση αναλυτικών στατιστικών…':card.error||'Δεν υπάρχουν διαθέσιμα στοιχεία.')+(!card.loading?'<button type="button" class="outline" data-detail-retry>Δοκίμασε ξανά</button>':'');
- const head=hero+(card.error?'<p class="detail-empty" role="status">'+e(card.error)+' Τα προηγούμενα στοιχεία παραμένουν ορατά.</p>':'')+highlightLink(card);
+ if(!d)return hero+(card.highlight?highlightLink(card):'')+blank(card.loading?'Φόρτωση αναλυτικών στατιστικών…':card.error||'Δεν υπάρχουν διαθέσιμα στοιχεία.')+(!card.loading?'<button type="button" class="outline" data-detail-retry>Δοκίμασε ξανά</button>':'');
+ const head=hero+(card.error?'<p class="detail-empty" role="status">'+e(card.error)+' Τα προηγούμενα στοιχεία παραμένουν ορατά.</p>':'')+(card.highlight?highlightLink(card):'');
  const timeline=()=>eventTimeline(d.events,source.score,{home:name(m.home),away:name(m.away)});
  if(card.tab==='players')return head+playerTables(d);
  if(card.tab==='events'&&c.sport==='football')return head+timeline();
@@ -162,7 +162,7 @@ export function createDetailPanels({getSeed=()=>[],getMatches=()=>[]}={}){
  if(d.unsupported)return head+blank('Δεν παρέχονται αναλυτικά στατιστικά για αυτή τη διοργάνωση.');
  return head+(c.sport==='football'?timeline():'')+periods+(d.stats.length?'<section><h3>Ομαδικά στατιστικά</h3><table class="detail-compare"><thead><tr><th>'+e(name(m.home))+'</th><th>Στατιστικό</th><th>'+e(name(m.away))+'</th></tr></thead><tbody>'+d.stats.map(compareStat).join('')+'</tbody></table></section>':blank(d.scoreState?'Δεν έχουν δημοσιευτεί επιπλέον ομαδικά στατιστικά.':d.scheduled?'Ο αγώνας δεν έχει αρχίσει. Τα στατιστικά θα εμφανιστούν όταν δημοσιευτούν από την πηγή.':'Τα στατιστικά και οι συνθέσεις θα εμφανιστούν όταν δημοσιευτούν από την πηγή.'));
  }
- function render(){if(!current||!dialog.open)return;const y=body.scrollTop;games=[];headers();body.innerHTML=current.type==='team'?teamBody(current):matchBody(current);body.scrollTop=y;footer();}
+ function render(){if(!current||!dialog.open)return;const y=body.scrollTop;games=[];headers();body.innerHTML=current.type==='team'?teamBody(current):matchBody(current)+(!current.highlight&&current.tab==='overview'?highlightLink(current):'');body.scrollTop=y;footer();}
  async function roster(card,force=false){
  if(card.rosterLoading||!card.overview)return;card.rosterLoading=true;card.rosterError='';render();const gen=generation;
  try{card.roster=await loadTeamRoster(card.team,card.competition,card.overview,{force});}catch(err){card.rosterError=err.message.startsWith('Δεν ')?err.message:'Η πηγή ρόστερ δεν είναι διαθέσιμη αυτή τη στιγμή.';}finally{card.rosterLoading=false;if(current===card&&generation===gen)render();}

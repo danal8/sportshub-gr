@@ -270,6 +270,7 @@ tr[class*=zone-] td:first-child{box-shadow:inset 3px 0 var(--stripe);color:var(-
 .detail-header button svg,.detail-tabs button svg,.match-facts svg{display:block;width:18px;height:18px;flex:none;margin:auto}
 .detail-dialog .detail-header button{min-width:36px;min-height:36px}
 .detail-dialog.match-detail{background:#0e1726}
+.detail-dialog .detail-header{flex:none;height:auto}
 .match-detail .detail-header{padding-block:10px;border-color:#26344a}
 .match-detail .detail-header h2{font-size:17px;font-weight:700;letter-spacing:-.2px}
 .match-detail .detail-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px 14px;background:#111c2c}
@@ -310,7 +311,7 @@ tr[class*=zone-] td:first-child{box-shadow:inset 3px 0 var(--stripe);color:var(-
 .match-detail .scoring-row .event-person{font-weight:700;font-size:15px;color:#f0fff9}
 .match-detail .scoring-row time,.goal-step{color:#78efca;background:#19423f}
 .goal-step{flex:none;padding:4px 6px;font-size:13px;font-variant-numeric:tabular-nums;border:1px solid #32695e;border-radius:6px}
-.event-in{color:#62e8b3}.match-detail .event-out:first-letter{color:#ff909a;font-weight:700}
+.event-in{color:#b6f3dd}.match-detail .event-out:first-letter{font-size:0}.match-detail .event-icon.event-substitution svg{width:26px;height:26px}
 .event-club{display:none}
 .match-detail .detail-compare{table-layout:fixed;margin:0 auto;max-width:820px}
 .match-detail .detail-compare td,.match-detail .detail-compare th{font-size:14px;padding-block:11px;text-align:center;overflow-wrap:anywhere}
