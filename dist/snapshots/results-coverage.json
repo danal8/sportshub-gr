@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T07:02:59.216Z",
+  "checkedAt": "2026-12-19T13:08:10.227Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -745,18 +745,18 @@
           "away": "ΠΑΟΚ Β'"
         },
         {
-          "id": "sl2-2627124",
-          "competition": "sl2",
-          "date": "2026-12-19",
-          "home": "ΝΙΚΗ ΒΟΛΟΥ",
-          "away": "ATHENS KALLITHEA"
-        },
-        {
           "id": "sl2-2627123",
           "competition": "sl2",
           "date": "2026-12-19",
           "home": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
           "away": "ΕΛΛΑΣ ΣΥΡΟΥ"
+        },
+        {
+          "id": "sl2-2627124",
+          "competition": "sl2",
+          "date": "2026-12-19",
+          "home": "ΝΙΚΗ ΒΟΛΟΥ",
+          "away": "ATHENS KALLITHEA"
         },
         {
           "id": "sl2-2627125",
