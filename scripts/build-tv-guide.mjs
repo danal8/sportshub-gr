@@ -20,16 +20,50 @@ export function withVerifiedBroadcast(id, match){
  if(!verified || match.date!==verified.date || match.time!==verified.time)return match;
  return {...match,...verified};
 }
+// Date-specific live listings from the broadcaster's published MagentaTV schedule.
+const magentaNotice='https://www.topontiki.gr/2026/12/18/magentatv-advertorial-plousio-podosferiko-theama-me-ta-ntermpi-olimpiakos-aek-roma-giouventous-ke-milan-komo/';
+const magentaDays={
+ '2026-12-18':[
+  ['19:30','5','seriea','Φροζινόνε','Λάτσιο'],
+  ['21:45','2','seriea','Λέτσε','Ίντερ'],
+ ],
+ '2026-12-19':[
+  ['15:00','3 League','laliga','Σεβίλη','Ράσινγκ Σανταντέρ'],
+  ['17:00','2 League','sl','Βόλος','Λεβαδειακός'],
+  ['17:15','4 League','laliga','Βαλένθια','Εσπανιόλ'],
+  ['19:30','3 League','laliga','Οσασούνα','Βιγιαρεάλ'],
+  ['20:00','1 League','sl','Κηφισιά','Ατρόμητος'],
+  ['22:00','3 League','laliga','Μπαρτσελόνα','Ρεάλ Σοσιεδάδ'],
+ ],
+ '2026-12-23':[
+  ['20:00','1 League','sl','Ολυμπιακός','ΑΕΚ'],
+ ],
+};
+const tvKey=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+export function addVerifiedMagenta(date,matches){
+ for(const [time,number,competition,home,away] of magentaDays[date]||[]){
+  const channel='Magenta Sport '+number,id='magenta-verified-'+date+'-'+time+'-'+number.replace(' ','-');
+  if(matches.some(m=>m.id===id||(m.date===date&&m.time===time&&(
+   tvKey(m.channel)===tvKey(channel)||
+   (m.competition===competition&&tvKey(m.home).includes(tvKey(home))&&tvKey(m.away).includes(tvKey(away)))
+  ))))continue;
+  const competitionLabel=competitions.find(c=>c.id===competition)?.name;
+  matches.push({id,date,time,channel,competition,competitionLabel,home,away,sportLabel:'Ποδόσφαιρο',live:true,broadcastType:'Ζωντανή μετάδοση',source:magentaNotice});
+ }
+ return matches;
+}
 export async function buildTVGuide(){
  const records=await Promise.all(ids.map(async id=>{const p=JSON.parse(await readFile(path.join(folder,id+'-2026-27.json'),'utf8'));if(p.season!=='2026-27'||!Array.isArray(p.matches))throw Error('Invalid TV source '+id);return{id,p,c:competitions.find(c=>c.id===id)};}));
  try{setBadgeCatalog(JSON.parse(await readFile(path.join(root,'badges/catalog.json'),'utf8')));}catch{}
  const dates=new Set((await readdir(folder)).filter(n=>/^tv-\d{4}-\d{2}-\d{2}\.json$/.test(n)).map(n=>n.slice(3,13)));
  for(const m of records.filter(r=>r.id==='greek-cup'||r.id==='elite'||r.id.startsWith('greece-')).flatMap(r=>r.p.matches.map(m=>withVerifiedBroadcast(r.id,m))))if(m.date&&m.time&&m.channel)dates.add(m.date);
+ for(const date of Object.keys(magentaDays))dates.add(date);
  const days={};for(const date of [...dates].sort()){
   let nova;try{nova=JSON.parse(await readFile(path.join(folder,'tv-'+date+'.json'),'utf8'));}catch{}
   const validNova=nova?.date===date&&Array.isArray(nova.matches);
   const sources=validNova?[{id:'nova',source:nova.source,retrievedAt:nova.retrievedAt,sections:nova.sections}]:[],matches=(validNova?nova.matches:[]).map(m=>m.competitionLabel?{...m,...broadcastDetails(m.competitionLabel)}:m).filter(m=>m.date===date&&m.live&&m.time&&m.channel);
   for(const{id,p,c}of records){sources.push({id,source:p.source,retrievedAt:p.retrievedAt,copyright:p.copyright,terms:p.terms,sections:p.sections?{matches:p.sections.matches}:undefined});for(const m of p.matches.map(m=>withVerifiedBroadcast(id,m)).filter(m=>m.date===date&&m.time&&m.channel))matches.push({...m,id:'tv-'+m.id,competition:id,competitionLabel:c.name,sportLabel:c.sport==='football'?'Ποδόσφαιρο':c.sport==='volleyball'?'Βόλεϊ':'Μπάσκετ',live:true,source:m.broadcastSource||m.source||p.source});}
+  addVerifiedMagenta(date,matches);
   let details=[];try{const p=JSON.parse(await readFile(path.join(folder,'tv-details-'+date+'.json'),'utf8'));if(p.date===date)details=p.entries||[];}catch{}
   const checked=Math.max(...sources.map(s=>Date.parse(s.retrievedAt)).filter(Number.isFinite));
   const enriched=applyTVDetails(matches,details,checked).map(m=>{const result={...m},c=competitions.find(c=>c.id===m.competition);for(const side of ['home','away']){const b=badgeSources(m[side],m[side+'Badge'],m.competition,c?.sport);if(b.src)result[side+'Badge']=b.src;else delete result[side+'Badge'];}for(const k of Object.keys(result))if(result[k]==null||/^score/.test(k)||k==='clock')delete result[k];return result;});

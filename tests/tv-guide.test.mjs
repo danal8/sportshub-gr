@@ -27,3 +27,15 @@ test('Official Elite League TV announcement fills only the matching published fi
  const shifted={id,date:'2026-12-23',time:'18:00',channel:null};
  assert.deepEqual(withVerifiedBroadcast('elite',shifted),shifted);
 });
+test('Magenta broadcaster notice restores missing league broadcasts once, on their stated date',async()=>{
+ const p=await buildTVGuide(),day=selectTVGuide(p,'2026-12-19');
+ const rows=day.matches.filter(m=>m.id.startsWith('magenta-verified-'));
+ assert.equal(rows.length,6);
+ assert.ok(rows.some(m=>m.home==='Βόλος'&&m.time==='17:00'&&m.channel==='Magenta Sport 2 League'));
+ const {addVerifiedMagenta}=await import('../scripts/build-tv-guide.mjs');
+ const existing={date:'2026-12-19',time:'17:00',channel:'Magenta Sport 2 League',home:'Βόλος Elabet',away:'Λεβαδειακός',competition:'sl'};
+ const merged=addVerifiedMagenta(existing.date,[existing]);
+ assert.equal(merged.length,6);
+ assert.equal(merged.filter(m=>m.time==='17:00'&&m.channel===existing.channel).length,1);
+ assert.deepEqual(addVerifiedMagenta('2027-12-19',[]),[]);
+});
