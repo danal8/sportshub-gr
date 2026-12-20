@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-20T04:38:11.491Z",
+  "checkedAt": "2026-12-20T08:17:49.522Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -525,13 +525,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910148",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Denver Nuggets",
-          "away": "Los Angeles Lakers"
-        },
-        {
           "id": "nba-401910149",
           "competition": "nba",
           "date": "2026-12-20",
@@ -554,7 +547,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 414
+      "finals": 415
     },
     {
       "competition": "pl",
