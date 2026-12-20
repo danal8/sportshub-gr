@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-19T23:26:48.054Z",
+  "checkedAt": "2026-12-20T02:13:40.980Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -446,13 +446,6 @@
           "away": "Elche CF"
         },
         {
-          "id": "laliga-2026-12-20-FC Barcelona-Real Sociedad de Fútbol-165",
-          "competition": "laliga",
-          "date": "2026-12-19",
-          "home": "FC Barcelona",
-          "away": "Real Sociedad de Fútbol"
-        },
-        {
           "id": "laliga-2026-12-20-RC Celta de Vigo-Club Atlético de Madrid-166",
           "competition": "laliga",
           "date": "2026-12-20",
@@ -475,7 +468,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 128
+      "finals": 129
     },
     {
       "competition": "ligue1",
@@ -532,13 +525,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910145",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Charlotte Hornets",
-          "away": "Portland Trail Blazers"
-        },
-        {
           "id": "nba-401910146",
           "competition": "nba",
           "date": "2026-12-20",
@@ -582,7 +568,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 411
+      "finals": 412
     },
     {
       "competition": "pl",
@@ -702,13 +688,6 @@
           "away": "US Lecce"
         },
         {
-          "id": "seriea-2026-12-20-AS Roma-Juventus FC-152",
-          "competition": "seriea",
-          "date": "2026-12-19",
-          "home": "AS Roma",
-          "away": "Juventus FC"
-        },
-        {
           "id": "seriea-2026-12-20-Atalanta BC-SSC Napoli-154",
           "competition": "seriea",
           "date": "2026-12-20",
@@ -745,7 +724,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 143
+      "finals": 144
     },
     {
       "competition": "sl",
