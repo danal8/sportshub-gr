@@ -107,3 +107,15 @@ test('official Friday Serie A round 16 kickoffs replace provisional Sunday slots
   assert.deepEqual(reconcileVerifiedFixtures('seriea',[old,{...fixed,id:'upstream'}]).map(m=>m.id),['upstream']);
  }
 });
+
+test('December 19 verified men’s volleyball finals restore the table',()=>{
+ const rows=snapshot('volley-m');
+ const ids=['volley-m-9-48','volley-m-9-51'];
+ const stale=rows.map(m=>ids.includes(m.id)?{...m,score:null,scoreState:null}:m);
+ const fixed=reconcileVerifiedFixtures('volley-m',stale);
+ assert.deepEqual(ids.map(id=>fixed.find(m=>m.id===id).score),[[3,0],[2,3]]);
+ assert.equal(fixed.filter(m=>m.date==='2026-12-19'&&m.scoreState==='final').length,3);
+ const table=volleyStandings(fixed.filter(m=>m.date<='2026-12-19'));
+ assert.equal(table[0].team,'Παναθηναϊκός Α.Ο.');
+ assert.equal(table[0].points,24);
+});

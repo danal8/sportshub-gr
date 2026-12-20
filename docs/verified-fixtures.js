@@ -59,6 +59,10 @@ const volley=[
  ['Α.Ο.Φλοίσβος Members Paron','Π.Α.Ο.Κ.',[3,1],'https://acpaok.gr/δεν-κατάφερε-να-φύγει-με-τη-νίκη-από-το/','Α.Σ. ΠΑΟΚ'],
  ['Παναθηναϊκός Α.Ο.','Πανιώνιος Betsson',[3,2],'https://www.pao1908.com/nea/nikise-ton-panionio-kai-synexizei-aittitos/','Παναθηναϊκός Α.Ο.'],
 ];
+const december19Volley=[
+ ['Παναθηναϊκός Α.Ο.','Α.Ο.Φοίνικας Σύρου',[3,0],'https://www.pao1908.com/nea/nikise-ton-foinika-kai-paramenei-stin-koryfi/','Παναθηναϊκός Α.Ο.'],
+ ['Ν.Ο.Π.Ε.Ρεθύμνου','Α.Ο.Καλαμάτα Affidea V.C',[2,3],'https://www.tharrosnews.gr/2026/12/niki-sto-tai-breik-sto-rethimno-gia-tin-kalamata-80/','Θάρρος'],
+];
 const espn=id=>'https://www.espn.com/soccer/match/_/gameId/'+id;
 const el='https://api-live.euroleague.net/v2/competitions/E/seasons/E2026/games';
 const december11={
@@ -86,8 +90,9 @@ export function reconcileVerifiedFixtures(id,matches){
    if(matches.some(other=>other!==m&&pair(other,round,home,away)&&other.date===date))return [];
    return [{...m,date,time,scheduleSource,provisional:false}];
   }
-  if(id==='volley-m'&&m.date==='2026-12-05'&&m.scoreState!=='final'){
-   const found=volley.find(([home,away])=>pair(m,'7',home,away));
+  if(id==='volley-m'&&m.scoreState!=='final'){
+   const rules=m.date==='2026-12-05'?volley:m.date==='2026-12-19'?december19Volley:[];
+   const found=rules.find(([home,away])=>pair(m,m.date==='2026-12-05'?'7':'9',home,away));
    if(found){const [,,score,scoreSource,scoreProvider]=found;return [{...m,score:[...score],scoreSource,scoreProvider,scoreState:'final',scoreClock:null}];}
   }
   return [m];

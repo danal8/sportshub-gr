@@ -15,7 +15,10 @@ const eliteBroadcasts = new Map([
  }],
 ]);
 export function withVerifiedBroadcast(id, match){
- if(id!=='elite'||match.channel)return match;
+ if(match.channel)return match;
+ if(id==='volley-w'&&match.id==='volley-88222'&&match.date==='2026-12-20'&&match.time==='17:00')
+  return {...match,channel:'ΕΡΤ2 ΣΠΟΡ',broadcastSource:'https://www.ert.gr/tv/volley-league-gynaikon-2026-2027/'};
+ if(id!=='elite')return match;
  const verified=eliteBroadcasts.get(match.id);
  if(!verified || match.date!==verified.date || match.time!==verified.time)return match;
  return {...match,...verified};
@@ -35,6 +38,15 @@ const magentaDays={
   ['20:00','1 League','sl','Κηφισιά','Ατρόμητος'],
   ['22:00','3 League','laliga','Μπαρτσελόνα','Ρεάλ Σοσιεδάδ'],
  ],
+ '2026-12-20':[
+  ['01:00','4','nba','Σάρλοτ Χόρνετς','Πόρτλαντ Τρέιλ Μπλέιζερς'],
+  ['15:00','3 League','laliga','Ράγιο Βαγιεκάνο','Μάλαγα'],
+  ['17:00','1 League','sl','Ολυμπιακός','Παναιτωλικός'],
+  ['17:15','4 League','laliga','Θέλτα','Ατλέτικο Μαδρίτης'],
+  ['18:30','2 League','sl','ΟΦΗ','Καλαμάτα'],
+  ['19:30','3 League','laliga','Αλαβές','Έλτσε'],
+  ['19:30','4 League','laliga','Χετάφε','Λεβάντε'],
+ ],
  '2026-12-23':[
   ['20:00','1 League','sl','Ολυμπιακός','ΑΕΚ'],
  ],
@@ -48,7 +60,7 @@ export function addVerifiedMagenta(date,matches){
    (m.competition===competition&&tvKey(m.home).includes(tvKey(home))&&tvKey(m.away).includes(tvKey(away)))
   ))))continue;
   const competitionLabel=competitions.find(c=>c.id===competition)?.name;
-  matches.push({id,date,time,channel,competition,competitionLabel,home,away,sportLabel:'Ποδόσφαιρο',live:true,broadcastType:'Ζωντανή μετάδοση',source:magentaNotice});
+  matches.push({id,date,time,channel,competition,competitionLabel,home,away,sportLabel:competition==='nba'?'Μπάσκετ':'Ποδόσφαιρο',live:true,broadcastType:'Ζωντανή μετάδοση',source:magentaNotice});
  }
  return matches;
 }
@@ -64,6 +76,9 @@ export async function buildTVGuide(){
   const sources=validNova?[{id:'nova',source:nova.source,retrievedAt:nova.retrievedAt,sections:nova.sections}]:[],matches=(validNova?nova.matches:[]).map(m=>m.competitionLabel?{...m,...broadcastDetails(m.competitionLabel)}:m).filter(m=>m.date===date&&m.live&&m.time&&m.channel);
   for(const{id,p,c}of records){sources.push({id,source:p.source,retrievedAt:p.retrievedAt,copyright:p.copyright,terms:p.terms,sections:p.sections?{matches:p.sections.matches}:undefined});for(const m of p.matches.map(m=>withVerifiedBroadcast(id,m)).filter(m=>m.date===date&&m.time&&m.channel))matches.push({...m,id:'tv-'+m.id,competition:id,competitionLabel:c.name,sportLabel:c.sport==='football'?'Ποδόσφαιρο':c.sport==='volleyball'?'Βόλεϊ':'Μπάσκετ',live:true,source:m.broadcastSource||m.source||p.source});}
   addVerifiedMagenta(date,matches);
+  if(date==='2026-12-20'&&!matches.some(m=>m.competition==='sl'&&m.time==='17:30'&&tvKey(m.home).includes('παναθηναικοσ')&&tvKey(m.away).includes('ηρακλησ')))
+   matches.push({id:'verified-skai-sl-2026-12-20-1730',date,time:'17:30',home:'Παναθηναϊκός',away:'Ηρακλής',channel:'ΣΚΑΪ / SPORT FM TV 1',competition:'sl',competitionLabel:'Super League',sportLabel:'Ποδόσφαιρο',live:true,broadcastType:'Ζωντανή μετάδοση',source:'https://www.skai.gr/tv/episode/athlitika/stoiximan-super-league/2026-12-20-17'});
+
   let details=[];try{const p=JSON.parse(await readFile(path.join(folder,'tv-details-'+date+'.json'),'utf8'));if(p.date===date)details=p.entries||[];}catch{}
   const checked=Math.max(...sources.map(s=>Date.parse(s.retrievedAt)).filter(Number.isFinite));
   const enriched=applyTVDetails(matches,details,checked).map(m=>{const result={...m},c=competitions.find(c=>c.id===m.competition);for(const side of ['home','away']){const b=badgeSources(m[side],m[side+'Badge'],m.competition,c?.sport);if(b.src)result[side+'Badge']=b.src;else delete result[side+'Badge'];}for(const k of Object.keys(result))if(result[k]==null||/^score/.test(k)||k==='clock')delete result[k];return result;});
