@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-20T08:17:49.522Z",
+  "checkedAt": "2026-12-20T14:41:28.358Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -129,13 +129,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "gbl-910DB48C",
-          "competition": "gbl",
-          "date": "2026-12-20",
-          "home": "ΑΕΚ",
-          "away": "ΟΛΥΜΠΙΑΚΟΣ"
-        },
-        {
           "id": "gbl-03F94621",
           "competition": "gbl",
           "date": "2026-12-20",
@@ -144,7 +137,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 75
+      "finals": 76
     },
     {
       "competition": "greece-basket",
@@ -674,13 +667,6 @@
           "away": "SSC Napoli"
         },
         {
-          "id": "seriea-2026-12-20-ACF Fiorentina-Bologna FC 1909-155",
-          "competition": "seriea",
-          "date": "2026-12-20",
-          "home": "ACF Fiorentina",
-          "away": "Bologna FC 1909"
-        },
-        {
           "id": "seriea-2026-12-20-Genoa CFC-Udinese Calcio-156",
           "competition": "seriea",
           "date": "2026-12-20",
@@ -703,7 +689,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 144
+      "finals": 145
     },
     {
       "competition": "sl",
@@ -746,13 +732,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "sl2-2627122",
-          "competition": "sl2",
-          "date": "2026-12-20",
-          "home": "ΠΑΝΣΕΡΡΑΪΚΟΣ",
-          "away": "ΜΑΡΚΟ"
-        },
-        {
           "id": "sl2-2627127",
           "competition": "sl2",
           "date": "2026-12-20",
@@ -761,7 +740,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 124
+      "finals": 125
     },
     {
       "competition": "volley-m",
