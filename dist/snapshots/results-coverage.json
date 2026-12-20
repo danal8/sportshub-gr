@@ -1,22 +1,14 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-20T18:53:32.028Z",
+  "checkedAt": "2026-12-20T22:06:32.309Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
       "competition": "bund",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "bund-83280",
-          "competition": "bund",
-          "date": "2026-12-20",
-          "home": "FC Schalke 04",
-          "away": "Borussia Mönchengladbach"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 125
+      "finals": 126
     },
     {
       "competition": "cl",
@@ -113,17 +105,9 @@
     {
       "competition": "gbl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "gbl-03F94621",
-          "competition": "gbl",
-          "date": "2026-12-20",
-          "home": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR",
-          "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 76
+      "finals": 77
     },
     {
       "competition": "greece-basket",
@@ -411,6 +395,13 @@
           "away": "Levante UD"
         },
         {
+          "id": "laliga-2026-12-20-Athletic Club-Real Betis Balompié-160",
+          "competition": "laliga",
+          "date": "2026-12-21",
+          "home": "Athletic Club",
+          "away": "Real Betis Balompié"
+        },
+        {
           "id": "laliga-2026-12-20-Getafe CF-Levante UD-161",
           "competition": "laliga",
           "date": "2026-12-20",
@@ -509,6 +500,55 @@
           "date": "2026-12-20",
           "home": "Memphis Grizzlies",
           "away": "Phoenix Suns"
+        },
+        {
+          "id": "nba-401910152",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "Cleveland Cavaliers",
+          "away": "Utah Jazz"
+        },
+        {
+          "id": "nba-401910153",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "Miami Heat",
+          "away": "Sacramento Kings"
+        },
+        {
+          "id": "nba-401910154",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "Atlanta Hawks",
+          "away": "Oklahoma City Thunder"
+        },
+        {
+          "id": "nba-401910155",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "New Orleans Pelicans",
+          "away": "San Antonio Spurs"
+        },
+        {
+          "id": "nba-401910157",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "Milwaukee Bucks",
+          "away": "Golden State Warriors"
+        },
+        {
+          "id": "nba-401910156",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "Boston Celtics",
+          "away": "Detroit Pistons"
+        },
+        {
+          "id": "nba-401910158",
+          "competition": "nba",
+          "date": "2026-12-21",
+          "home": "LA Clippers",
+          "away": "Indiana Pacers"
         }
       ],
       "sourceError": null,
@@ -517,7 +557,15 @@
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "pl-86683",
+          "competition": "pl",
+          "date": "2026-12-21",
+          "home": "Chelsea FC",
+          "away": "Aston Villa"
+        }
+      ],
       "sourceError": null,
       "finals": 159
     },
@@ -631,7 +679,22 @@
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "sl2-2627128",
+          "competition": "sl2",
+          "date": "2026-12-21",
+          "home": "ΠΥΡΓΟΣ",
+          "away": "ΠΑΝΘΡΑΚΙΚΟΣ"
+        },
+        {
+          "id": "sl2-2627121",
+          "competition": "sl2",
+          "date": "2026-12-21",
+          "home": "ASTERAS AKTOR Β'",
+          "away": "ΠΑΝΙΩΝΙΟΣ"
+        }
+      ],
       "sourceError": null,
       "finals": 126
     },
