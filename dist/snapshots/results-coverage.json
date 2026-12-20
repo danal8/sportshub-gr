@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-20T02:13:40.980Z",
+  "checkedAt": "2026-12-20T04:38:11.491Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -525,20 +525,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910146",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Atlanta Hawks",
-          "away": "Orlando Magic"
-        },
-        {
-          "id": "nba-401910147",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Dallas Mavericks",
-          "away": "Chicago Bulls"
-        },
-        {
           "id": "nba-401910148",
           "competition": "nba",
           "date": "2026-12-20",
@@ -568,7 +554,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 412
+      "finals": 414
     },
     {
       "competition": "pl",
@@ -789,25 +775,11 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "volley-m-9-48",
-          "competition": "volley-m",
-          "date": "2026-12-19",
-          "home": "Παναθηναϊκός Α.Ο.",
-          "away": "Α.Ο.Φοίνικας Σύρου"
-        },
-        {
           "id": "volley-m-9-49",
           "competition": "volley-m",
           "date": "2026-12-20",
           "home": "Α.Ο.Φλοίσβος Members Paron",
           "away": "Ο.Φ.Η."
-        },
-        {
-          "id": "volley-m-9-51",
-          "competition": "volley-m",
-          "date": "2026-12-19",
-          "home": "Ν.Ο.Π.Ε.Ρεθύμνου",
-          "away": "Α.Ο.Καλαμάτα Affidea V.C"
         },
         {
           "id": "volley-m-9-53",
@@ -818,7 +790,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 50
+      "finals": 52
     },
     {
       "competition": "volley-w",
