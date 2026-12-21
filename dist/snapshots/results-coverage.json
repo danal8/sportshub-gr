@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-20T22:06:32.309Z",
+  "checkedAt": "2026-12-21T01:13:30.086Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -400,31 +400,10 @@
           "date": "2026-12-21",
           "home": "Athletic Club",
           "away": "Real Betis Balompié"
-        },
-        {
-          "id": "laliga-2026-12-20-Getafe CF-Levante UD-161",
-          "competition": "laliga",
-          "date": "2026-12-20",
-          "home": "Getafe CF",
-          "away": "Levante UD"
-        },
-        {
-          "id": "laliga-2026-12-20-Deportivo Alavés-Elche CF-162",
-          "competition": "laliga",
-          "date": "2026-12-20",
-          "home": "Deportivo Alavés",
-          "away": "Elche CF"
-        },
-        {
-          "id": "laliga-2026-12-20-RC Deportivo La Coruña-Real Madrid CF-168",
-          "competition": "laliga",
-          "date": "2026-12-20",
-          "home": "RC Deportivo La Coruña",
-          "away": "Real Madrid CF"
         }
       ],
       "sourceError": null,
-      "finals": 131
+      "finals": 134
     },
     {
       "competition": "ligue1",
@@ -481,27 +460,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910149",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Brooklyn Nets",
-          "away": "Washington Wizards"
-        },
-        {
-          "id": "nba-401910150",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Toronto Raptors",
-          "away": "Houston Rockets"
-        },
-        {
-          "id": "nba-401910151",
-          "competition": "nba",
-          "date": "2026-12-20",
-          "home": "Memphis Grizzlies",
-          "away": "Phoenix Suns"
-        },
-        {
           "id": "nba-401910152",
           "competition": "nba",
           "date": "2026-12-21",
@@ -552,7 +510,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 415
+      "finals": 418
     },
     {
       "competition": "pl",
@@ -649,32 +607,17 @@
           "date": "2026-12-06",
           "home": "SSC Napoli",
           "away": "US Lecce"
-        },
-        {
-          "id": "seriea-2026-12-20-Atalanta BC-SSC Napoli-154",
-          "competition": "seriea",
-          "date": "2026-12-20",
-          "home": "Atalanta BC",
-          "away": "SSC Napoli"
         }
       ],
       "sourceError": null,
-      "finals": 148
+      "finals": 149
     },
     {
       "competition": "sl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl-2026-12-20-Aris Thessaloniki-AEK",
-          "competition": "sl",
-          "date": "2026-12-20",
-          "home": "Aris Thessaloniki",
-          "away": "AEK"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 103
+      "finals": 104
     },
     {
       "competition": "sl2",
