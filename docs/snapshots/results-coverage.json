@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-21T07:21:11.948Z",
+  "checkedAt": "2026-12-21T17:00:14.094Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -572,24 +572,9 @@
     {
       "competition": "sl2",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "sl2-2627128",
-          "competition": "sl2",
-          "date": "2026-12-21",
-          "home": "ΠΥΡΓΟΣ",
-          "away": "ΠΑΝΘΡΑΚΙΚΟΣ"
-        },
-        {
-          "id": "sl2-2627121",
-          "competition": "sl2",
-          "date": "2026-12-21",
-          "home": "ASTERAS AKTOR Β'",
-          "away": "ΠΑΝΙΩΝΙΟΣ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 126
+      "finals": 128
     },
     {
       "competition": "volley-m",
