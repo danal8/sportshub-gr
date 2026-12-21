@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-21T04:39:25.878Z",
+  "checkedAt": "2026-12-21T07:21:11.948Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -458,17 +458,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910158",
-          "competition": "nba",
-          "date": "2026-12-21",
-          "home": "LA Clippers",
-          "away": "Indiana Pacers"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 424
+      "finals": 425
     },
     {
       "competition": "pl",
