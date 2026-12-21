@@ -14,8 +14,19 @@ const eliteBroadcasts = new Map([
   broadcastSource:'https://program.ert.gr/tvsports.asp',
  }],
 ]);
+// Match IDs and kickoff times from EPO; channels from the rights holder's dated guide.
+const cupBroadcasts = new Map([
+ ['greek-cup-playoffs-αρης-νικηβολου',['15:00','ΣΠΟΡ FM TV 1']],
+ ['greek-cup-playoffs-οφη-asteras',['17:00','ΣΠΟΡ FM TV 2']],
+ ['greek-cup-playoffs-κηφισια-καλαματαπς',['17:00','ΣΠΟΡ FM TV 3']],
+ ['greek-cup-playoffs-παοκ-αελαρισας',['19:00','ΣΠΟΡ FM TV 1']],
+]);
 export function withVerifiedBroadcast(id, match){
  if(match.channel)return match;
+ if(id==='greek-cup'&&match.date==='2026-12-23'){
+  const verified=cupBroadcasts.get(match.id);
+  if(verified&&match.time===verified[0])return {...match,channel:verified[1],broadcastSource:'https://www.sport-fm.gr/tv/1027436'};
+ }
  if(id==='volley-w'&&match.id==='volley-88222'&&match.date==='2026-12-20'&&match.time==='17:00')
   return {...match,channel:'ΕΡΤ2 ΣΠΟΡ',broadcastSource:'https://www.ert.gr/tv/volley-league-gynaikon-2026-2027/'};
  if(id!=='elite')return match;
@@ -46,6 +57,9 @@ const magentaDays={
   ['18:30','2 League','sl','ΟΦΗ','Καλαμάτα'],
   ['19:30','3 League','laliga','Αλαβές','Έλτσε'],
   ['19:30','4 League','laliga','Χετάφε','Λεβάντε'],
+ ],
+ '2026-12-21':[
+  ['22:00','3 League','laliga','Αθλέτικ Μπιλμπάο','Μπέτις'],
  ],
  '2026-12-23':[
   ['20:00','1 League','sl','Ολυμπιακός','ΑΕΚ'],
