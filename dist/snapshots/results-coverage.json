@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-21T17:00:14.094Z",
+  "checkedAt": "2026-12-21T23:31:39.650Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -27,7 +27,43 @@
     {
       "competition": "el",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "E-185",
+          "competition": "el",
+          "date": "2026-12-22",
+          "home": "Virtus Bologna",
+          "away": "Real Madrid"
+        },
+        {
+          "id": "E-184",
+          "competition": "el",
+          "date": "2026-12-22",
+          "home": "FC Bayern Munich",
+          "away": "Olympiacos Piraeus"
+        },
+        {
+          "id": "E-183",
+          "competition": "el",
+          "date": "2026-12-22",
+          "home": "LDLC ASVEL Villeurbanne",
+          "away": "FC Barcelona"
+        },
+        {
+          "id": "E-182",
+          "competition": "el",
+          "date": "2026-12-22",
+          "home": "Hapoel IBI Tel Aviv",
+          "away": "Partizan Mozzart Bet Belgrade"
+        },
+        {
+          "id": "E-181",
+          "competition": "el",
+          "date": "2026-12-22",
+          "home": "Besiktas Fuzul Istanbul",
+          "away": "Fenerbahce Tarfin Istanbul"
+        }
+      ],
       "sourceError": null,
       "finals": 180
     },
@@ -41,7 +77,64 @@
     {
       "competition": "eurocup",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "U-174",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Roma Basketball",
+          "away": "Kids&Us Manresa"
+        },
+        {
+          "id": "U-161",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Recoletas Salud San Pablo Burgos",
+          "away": "Baglietto Derthona Tortona"
+        },
+        {
+          "id": "U-170",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Dolomiti Energia Trento",
+          "away": "Cosea JL Bourg-en-Bresse"
+        },
+        {
+          "id": "U-169",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Slask Wroclaw",
+          "away": "NINERS Chemnitz"
+        },
+        {
+          "id": "U-162",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Aris Thessaloniki",
+          "away": "Rostock Seawolves"
+        },
+        {
+          "id": "U-173",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Lietkabelis Panevezys",
+          "away": "Balkan Botevgrad"
+        },
+        {
+          "id": "U-171",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Neptunas Klaipeda",
+          "away": "Buducnost VOLI Podgorica"
+        },
+        {
+          "id": "U-175",
+          "competition": "eurocup",
+          "date": "2026-12-22",
+          "home": "Bahcesehir College Istanbul",
+          "away": "BOSNA BH Telecom Sarajevo"
+        }
+      ],
       "sourceError": null,
       "finals": 160
     },
@@ -393,17 +486,10 @@
           "date": "2026-12-06",
           "home": "Rayo Vallecano de Madrid",
           "away": "Levante UD"
-        },
-        {
-          "id": "laliga-2026-12-20-Athletic Club-Real Betis Balompié-160",
-          "competition": "laliga",
-          "date": "2026-12-21",
-          "home": "Athletic Club",
-          "away": "Real Betis Balompié"
         }
       ],
       "sourceError": null,
-      "finals": 134
+      "finals": 135
     },
     {
       "competition": "ligue1",
@@ -458,24 +544,87 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "nba-401910159",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Charlotte Hornets",
+          "away": "Philadelphia 76ers"
+        },
+        {
+          "id": "nba-401910160",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Cleveland Cavaliers",
+          "away": "New York Knicks"
+        },
+        {
+          "id": "nba-401910161",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Orlando Magic",
+          "away": "Sacramento Kings"
+        },
+        {
+          "id": "nba-401910162",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Brooklyn Nets",
+          "away": "Portland Trail Blazers"
+        },
+        {
+          "id": "nba-401910163",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Miami Heat",
+          "away": "Chicago Bulls"
+        },
+        {
+          "id": "nba-401910166",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "San Antonio Spurs",
+          "away": "Milwaukee Bucks"
+        },
+        {
+          "id": "nba-401910164",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Minnesota Timberwolves",
+          "away": "Phoenix Suns"
+        },
+        {
+          "id": "nba-401910165",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "New Orleans Pelicans",
+          "away": "Memphis Grizzlies"
+        },
+        {
+          "id": "nba-401910167",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "Los Angeles Lakers",
+          "away": "Indiana Pacers"
+        },
+        {
+          "id": "nba-401910168",
+          "competition": "nba",
+          "date": "2026-12-22",
+          "home": "LA Clippers",
+          "away": "Denver Nuggets"
+        }
+      ],
       "sourceError": null,
       "finals": 425
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "pl-86683",
-          "competition": "pl",
-          "date": "2026-12-21",
-          "home": "Chelsea FC",
-          "away": "Aston Villa"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 159
+      "finals": 160
     },
     {
       "competition": "seriea",
