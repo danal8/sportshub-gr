@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-21T23:31:39.650Z",
+  "checkedAt": "2026-12-22T04:08:24.420Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -546,62 +546,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910159",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "Charlotte Hornets",
-          "away": "Philadelphia 76ers"
-        },
-        {
-          "id": "nba-401910160",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "Cleveland Cavaliers",
-          "away": "New York Knicks"
-        },
-        {
-          "id": "nba-401910161",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "Orlando Magic",
-          "away": "Sacramento Kings"
-        },
-        {
-          "id": "nba-401910162",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "Brooklyn Nets",
-          "away": "Portland Trail Blazers"
-        },
-        {
-          "id": "nba-401910163",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "Miami Heat",
-          "away": "Chicago Bulls"
-        },
-        {
-          "id": "nba-401910166",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "San Antonio Spurs",
-          "away": "Milwaukee Bucks"
-        },
-        {
-          "id": "nba-401910164",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "Minnesota Timberwolves",
-          "away": "Phoenix Suns"
-        },
-        {
-          "id": "nba-401910165",
-          "competition": "nba",
-          "date": "2026-12-22",
-          "home": "New Orleans Pelicans",
-          "away": "Memphis Grizzlies"
-        },
-        {
           "id": "nba-401910167",
           "competition": "nba",
           "date": "2026-12-22",
@@ -617,7 +561,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 425
+      "finals": 433
     },
     {
       "competition": "pl",
