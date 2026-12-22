@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-22T18:14:10.884Z",
+  "checkedAt": "2026-12-22T23:15:27.006Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -29,48 +29,105 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "E-185",
+          "id": "E-190",
           "competition": "el",
-          "date": "2026-12-22",
-          "home": "Virtus Bologna",
-          "away": "Real Madrid"
+          "date": "2026-12-23",
+          "home": "Armani Olimpia Milan",
+          "away": "Paris Basketball"
         },
         {
-          "id": "E-184",
+          "id": "E-189",
           "competition": "el",
-          "date": "2026-12-22",
-          "home": "FC Bayern Munich",
-          "away": "Olympiacos Piraeus"
+          "date": "2026-12-23",
+          "home": "Maccabi Rapyd Tel Aviv",
+          "away": "Anadolu Efes Istanbul"
         },
         {
-          "id": "E-183",
+          "id": "E-186",
           "competition": "el",
-          "date": "2026-12-22",
-          "home": "LDLC ASVEL Villeurbanne",
-          "away": "FC Barcelona"
+          "date": "2026-12-23",
+          "home": "Crvena Zvezda Meridianbet Belgrade",
+          "away": "Kosner Baskonia Vitoria-Gasteiz"
         },
         {
-          "id": "E-182",
+          "id": "E-188",
           "competition": "el",
-          "date": "2026-12-22",
-          "home": "Hapoel IBI Tel Aviv",
-          "away": "Partizan Mozzart Bet Belgrade"
+          "date": "2026-12-23",
+          "home": "Zalgiris Kaunas",
+          "away": "Valencia Basket"
         },
         {
-          "id": "E-181",
+          "id": "E-187",
           "competition": "el",
-          "date": "2026-12-22",
-          "home": "Besiktas Fuzul Istanbul",
-          "away": "Fenerbahce Tarfin Istanbul"
+          "date": "2026-12-23",
+          "home": "Dubai Basketball",
+          "away": "Panathinaikos AKTOR Athens"
         }
       ],
       "sourceError": null,
-      "finals": 180
+      "finals": 185
     },
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "elite-13-KRONOS BC PLASIS-KERAKOLL ΑΓΕΧ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "KRONOS BC PLASIS",
+          "away": "KERAKOLL ΑΓΕΧ"
+        },
+        {
+          "id": "elite-13-ΜΕΓΑΡΑ ΟΝΕΧ BC-ΓΣ ΣΟΦΑΔΩΝ ΒΙΚΟΣ COLA",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΜΕΓΑΡΑ ΟΝΕΧ BC",
+          "away": "ΓΣ ΣΟΦΑΔΩΝ ΒΙΚΟΣ COLA"
+        },
+        {
+          "id": "elite-13-ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ-ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ",
+          "away": "ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ"
+        },
+        {
+          "id": "elite-13-ΑΕ ΨΥΧΙΚΟΥ-INTERPLAST ΓΑΣ ΚΟΜΟΤΗΝΗΣ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΑΕ ΨΥΧΙΚΟΥ",
+          "away": "INTERPLAST ΓΑΣ ΚΟΜΟΤΗΝΗΣ"
+        },
+        {
+          "id": "elite-13-ΑΕΠΣ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ-ΑΣΑ ΑΝΑΓΕΝΝΗΣΗ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΑΕΠΣ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ",
+          "away": "ΑΣΑ ΑΝΑΓΕΝΝΗΣΗ"
+        },
+        {
+          "id": "elite-13-ΑΟ ΑΜΥΝΤΑΣ-EVERTECH ΠΑΠΑΓΟΥ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΑΟ ΑΜΥΝΤΑΣ",
+          "away": "EVERTECH ΠΑΠΑΓΟΥ"
+        },
+        {
+          "id": "elite-13-ΑΣΑ ΚΟΡΟΙΒΟΣ-ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΑΣΑ ΚΟΡΟΙΒΟΣ",
+          "away": "ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ"
+        },
+        {
+          "id": "elite-13-ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL-Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ",
+          "competition": "elite",
+          "date": "2026-12-23",
+          "home": "ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL",
+          "away": "Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ"
+        }
+      ],
       "sourceError": null,
       "finals": 96
     },
@@ -79,57 +136,64 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "U-174",
+          "id": "U-165",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Roma Basketball",
-          "away": "Kids&Us Manresa"
+          "date": "2026-12-23",
+          "home": "La Laguna Tenerife",
+          "away": "Skyliners Frankfurt"
         },
         {
-          "id": "U-161",
+          "id": "U-166",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Recoletas Salud San Pablo Burgos",
-          "away": "Baglietto Derthona Tortona"
+          "date": "2026-12-23",
+          "home": "London Lions",
+          "away": "U-BT Cluj-Napoca"
         },
         {
-          "id": "U-170",
+          "id": "U-168",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Dolomiti Energia Trento",
-          "away": "Cosea JL Bourg-en-Bresse"
+          "date": "2026-12-23",
+          "home": "Umana Reyer Venice",
+          "away": "Maxima Roma"
         },
         {
-          "id": "U-169",
+          "id": "U-163",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Slask Wroclaw",
-          "away": "NINERS Chemnitz"
+          "date": "2026-12-23",
+          "home": "Le Mans Sarthe Basket",
+          "away": "Cedevita Olimpija Ljubljana"
         },
         {
-          "id": "U-162",
+          "id": "U-176",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Aris Thessaloniki",
-          "away": "Rostock Seawolves"
+          "date": "2026-12-23",
+          "home": "ratiopharm ulm",
+          "away": "PAOK Thessaloniki"
         },
         {
-          "id": "U-173",
+          "id": "U-172",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Lietkabelis Panevezys",
-          "away": "Balkan Botevgrad"
+          "date": "2026-12-23",
+          "home": "Tofas Bursa",
+          "away": "Napoli Basketball"
         },
         {
-          "id": "U-171",
+          "id": "U-164",
           "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Neptunas Klaipeda",
-          "away": "Buducnost VOLI Podgorica"
+          "date": "2026-12-23",
+          "home": "Riga Zelli",
+          "away": "Hapoel Midtown Jerusalem"
+        },
+        {
+          "id": "U-167",
+          "competition": "eurocup",
+          "date": "2026-12-23",
+          "home": "Siauliai Basketball",
+          "away": "Turk Telekom Ankara"
         }
       ],
       "sourceError": null,
-      "finals": 161
+      "finals": 168
     },
     {
       "competition": "europa",
@@ -226,6 +290,34 @@
           "date": "2026-10-29",
           "home": "Βόλος Elabet",
           "away": "Ατρόμητος Αθηνών"
+        },
+        {
+          "id": "greek-cup-playoffs-αρης-νικηβολου",
+          "competition": "greek-cup",
+          "date": "2026-12-23",
+          "home": "Άρης",
+          "away": "Νίκη Βόλου"
+        },
+        {
+          "id": "greek-cup-playoffs-οφη-asteras",
+          "competition": "greek-cup",
+          "date": "2026-12-23",
+          "home": "ΟΦΗ",
+          "away": "Asteras AKTOR"
+        },
+        {
+          "id": "greek-cup-playoffs-κηφισια-καλαματαπς",
+          "competition": "greek-cup",
+          "date": "2026-12-23",
+          "home": "Κηφισιά TUTU DEALS",
+          "away": "Καλαμάτα ΠΣ"
+        },
+        {
+          "id": "greek-cup-playoffs-παοκ-αελαρισας",
+          "competition": "greek-cup",
+          "date": "2026-12-23",
+          "home": "ΠΑΟΚ",
+          "away": "ΑΕ Λάρισας NOVIBET"
         }
       ],
       "sourceError": null,
@@ -537,7 +629,29 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "nba-401910169",
+          "competition": "nba",
+          "date": "2026-12-23",
+          "home": "Washington Wizards",
+          "away": "Toronto Raptors"
+        },
+        {
+          "id": "nba-401910170",
+          "competition": "nba",
+          "date": "2026-12-23",
+          "home": "Oklahoma City Thunder",
+          "away": "Detroit Pistons"
+        },
+        {
+          "id": "nba-401910171",
+          "competition": "nba",
+          "date": "2026-12-23",
+          "home": "Golden State Warriors",
+          "away": "Dallas Mavericks"
+        }
+      ],
       "sourceError": null,
       "finals": 435
     },
@@ -636,7 +750,15 @@
     {
       "competition": "sl",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "sl-2026-12-05-Olympiakos Piraeus-AEK",
+          "competition": "sl",
+          "date": "2026-12-23",
+          "home": "Olympiakos Piraeus",
+          "away": "AEK"
+        }
+      ],
       "sourceError": null,
       "finals": 104
     },
@@ -657,7 +779,50 @@
     {
       "competition": "volley-w",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "volley-88230",
+          "competition": "volley-w",
+          "date": "2026-12-23",
+          "home": "Ο.Φ.Α. Απολλώνιος",
+          "away": "Ζ.Α.Ο.Ν."
+        },
+        {
+          "id": "volley-88229",
+          "competition": "volley-w",
+          "date": "2026-12-23",
+          "home": "Πανιώνιος Betsson",
+          "away": "Α.Σ.Π. Θέτις"
+        },
+        {
+          "id": "volley-88226",
+          "competition": "volley-w",
+          "date": "2026-12-23",
+          "home": "Α.Σ. Άρης",
+          "away": "Α.Ο. Μαρκοπούλου Revoil"
+        },
+        {
+          "id": "volley-88225",
+          "competition": "volley-w",
+          "date": "2026-12-23",
+          "home": "Α.Σ. Ελπίς",
+          "away": "Π.Α.Ο.Κ. F&U"
+        },
+        {
+          "id": "volley-88224",
+          "competition": "volley-w",
+          "date": "2026-12-23",
+          "home": "A.E.K.",
+          "away": "Παναθηναϊκός Α.Ο."
+        },
+        {
+          "id": "volley-88228",
+          "competition": "volley-w",
+          "date": "2026-12-23",
+          "home": "Ολυμπιακός Σ.Φ.Π.",
+          "away": "Α.Ο. Θήρας"
+        }
+      ],
       "sourceError": null,
       "finals": 66
     }
