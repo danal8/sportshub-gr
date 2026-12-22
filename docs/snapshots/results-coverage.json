@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-22T11:32:00.169Z",
+  "checkedAt": "2026-12-22T18:14:10.884Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -126,17 +126,10 @@
           "date": "2026-12-22",
           "home": "Neptunas Klaipeda",
           "away": "Buducnost VOLI Podgorica"
-        },
-        {
-          "id": "U-175",
-          "competition": "eurocup",
-          "date": "2026-12-22",
-          "home": "Bahcesehir College Istanbul",
-          "away": "BOSNA BH Telecom Sarajevo"
         }
       ],
       "sourceError": null,
-      "finals": 160
+      "finals": 161
     },
     {
       "competition": "europa",
