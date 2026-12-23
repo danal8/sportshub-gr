@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-23T10:39:33.097Z",
+  "checkedAt": "2026-12-23T17:35:48.522Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -70,66 +70,9 @@
     {
       "competition": "elite",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "elite-13-KRONOS BC PLASIS-KERAKOLL ΑΓΕΧ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "KRONOS BC PLASIS",
-          "away": "KERAKOLL ΑΓΕΧ"
-        },
-        {
-          "id": "elite-13-ΜΕΓΑΡΑ ΟΝΕΧ BC-ΓΣ ΣΟΦΑΔΩΝ ΒΙΚΟΣ COLA",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΜΕΓΑΡΑ ΟΝΕΧ BC",
-          "away": "ΓΣ ΣΟΦΑΔΩΝ ΒΙΚΟΣ COLA"
-        },
-        {
-          "id": "elite-13-ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ-ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΠΑΝΕΡΥΘΡΑΙΚΟΣ ΑΣ",
-          "away": "ΑΕΟ ΠΡΩΤΕΑΣ ΒΟΥΛΑΣ"
-        },
-        {
-          "id": "elite-13-ΑΕ ΨΥΧΙΚΟΥ-INTERPLAST ΓΑΣ ΚΟΜΟΤΗΝΗΣ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΑΕ ΨΥΧΙΚΟΥ",
-          "away": "INTERPLAST ΓΑΣ ΚΟΜΟΤΗΝΗΣ"
-        },
-        {
-          "id": "elite-13-ΑΕΠΣ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ-ΑΣΑ ΑΝΑΓΕΝΝΗΣΗ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΑΕΠΣ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ",
-          "away": "ΑΣΑ ΑΝΑΓΕΝΝΗΣΗ"
-        },
-        {
-          "id": "elite-13-ΑΟ ΑΜΥΝΤΑΣ-EVERTECH ΠΑΠΑΓΟΥ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΑΟ ΑΜΥΝΤΑΣ",
-          "away": "EVERTECH ΠΑΠΑΓΟΥ"
-        },
-        {
-          "id": "elite-13-ΑΣΑ ΚΟΡΟΙΒΟΣ-ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΑΣΑ ΚΟΡΟΙΒΟΣ",
-          "away": "ΓΣ ΛΑΥΡΙΟΥ - AΦΟΙ ΛΙΟΣΑΤΟΥ"
-        },
-        {
-          "id": "elite-13-ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL-Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ",
-          "competition": "elite",
-          "date": "2026-12-23",
-          "home": "ΠΑΝΙΩΝΙΟΣ COSMORAMA TRAVEL",
-          "away": "Α.Ε. ΓΛΑΥΚΟΥ ΕΣΠΕΡΟΥ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 96
+      "finals": 104
     },
     {
       "competition": "eurocup",
@@ -292,13 +235,6 @@
           "away": "Ατρόμητος Αθηνών"
         },
         {
-          "id": "greek-cup-playoffs-αρης-νικηβολου",
-          "competition": "greek-cup",
-          "date": "2026-12-23",
-          "home": "Άρης",
-          "away": "Νίκη Βόλου"
-        },
-        {
           "id": "greek-cup-playoffs-οφη-asteras",
           "competition": "greek-cup",
           "date": "2026-12-23",
@@ -321,7 +257,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 14
+      "finals": 15
     },
     {
       "competition": "laliga",
@@ -778,31 +714,10 @@
           "date": "2026-12-23",
           "home": "Α.Σ. Άρης",
           "away": "Α.Ο. Μαρκοπούλου Revoil"
-        },
-        {
-          "id": "volley-88225",
-          "competition": "volley-w",
-          "date": "2026-12-23",
-          "home": "Α.Σ. Ελπίς",
-          "away": "Π.Α.Ο.Κ. F&U"
-        },
-        {
-          "id": "volley-88224",
-          "competition": "volley-w",
-          "date": "2026-12-23",
-          "home": "A.E.K.",
-          "away": "Παναθηναϊκός Α.Ο."
-        },
-        {
-          "id": "volley-88228",
-          "competition": "volley-w",
-          "date": "2026-12-23",
-          "home": "Ολυμπιακός Σ.Φ.Π.",
-          "away": "Α.Ο. Θήρας"
         }
       ],
       "sourceError": null,
-      "finals": 66
+      "finals": 69
     }
   ]
 }
