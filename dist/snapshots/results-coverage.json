@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-25T15:50:00.206Z",
+  "checkedAt": "2026-12-25T20:57:42.095Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -474,13 +474,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401909097",
-          "competition": "nba",
-          "date": "2026-12-25",
-          "home": "New York Knicks",
-          "away": "San Antonio Spurs"
-        },
-        {
           "id": "nba-401909098",
           "competition": "nba",
           "date": "2026-12-25",
@@ -489,7 +482,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 453
+      "finals": 454
     },
     {
       "competition": "pl",
