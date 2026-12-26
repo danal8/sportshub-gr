@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-26T14:13:14.604Z",
+  "checkedAt": "2026-12-26T18:55:10.292Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -496,41 +496,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86689",
-          "competition": "pl",
-          "date": "2026-12-26",
-          "home": "Aston Villa",
-          "away": "Leeds United"
-        },
-        {
-          "id": "pl-86692",
-          "competition": "pl",
-          "date": "2026-12-26",
-          "home": "Everton FC",
-          "away": "Sunderland"
-        },
-        {
-          "id": "pl-86693",
-          "competition": "pl",
-          "date": "2026-12-26",
-          "home": "Fulham FC",
-          "away": "Brighton & Hove Albion"
-        },
-        {
-          "id": "pl-86695",
-          "competition": "pl",
-          "date": "2026-12-26",
-          "home": "Ipswich Town",
-          "away": "Brentford F.C."
-        },
-        {
-          "id": "pl-86698",
-          "competition": "pl",
-          "date": "2026-12-26",
-          "home": "Tottenham Hotspur FC",
-          "away": "AFC Bournemouth"
-        },
-        {
           "id": "pl-86694",
           "competition": "pl",
           "date": "2026-12-26",
@@ -546,7 +511,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 160
+      "finals": 165
     },
     {
       "competition": "seriea",
