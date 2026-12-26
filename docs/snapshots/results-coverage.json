@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-26T01:01:57.745Z",
+  "checkedAt": "2026-12-26T07:11:29.796Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -474,20 +474,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401909100",
-          "competition": "nba",
-          "date": "2026-12-26",
-          "home": "Minnesota Timberwolves",
-          "away": "Oklahoma City Thunder"
-        },
-        {
-          "id": "nba-401909101",
-          "competition": "nba",
-          "date": "2026-12-26",
-          "home": "Golden State Warriors",
-          "away": "Denver Nuggets"
-        },
-        {
           "id": "nba-401910187",
           "competition": "nba",
           "date": "2026-12-26",
@@ -503,7 +489,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 456
+      "finals": 458
     },
     {
       "competition": "pl",
