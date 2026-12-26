@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-25T20:57:42.095Z",
+  "checkedAt": "2026-12-26T01:01:57.745Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -474,20 +474,91 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401909098",
+          "id": "nba-401909100",
           "competition": "nba",
-          "date": "2026-12-25",
-          "home": "Boston Celtics",
-          "away": "Miami Heat"
+          "date": "2026-12-26",
+          "home": "Minnesota Timberwolves",
+          "away": "Oklahoma City Thunder"
+        },
+        {
+          "id": "nba-401909101",
+          "competition": "nba",
+          "date": "2026-12-26",
+          "home": "Golden State Warriors",
+          "away": "Denver Nuggets"
+        },
+        {
+          "id": "nba-401910187",
+          "competition": "nba",
+          "date": "2026-12-26",
+          "home": "Washington Wizards",
+          "away": "Portland Trail Blazers"
+        },
+        {
+          "id": "nba-401910188",
+          "competition": "nba",
+          "date": "2026-12-26",
+          "home": "Atlanta Hawks",
+          "away": "Charlotte Hornets"
         }
       ],
       "sourceError": null,
-      "finals": 454
+      "finals": 456
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "pl-86689",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Aston Villa",
+          "away": "Leeds United"
+        },
+        {
+          "id": "pl-86692",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Everton FC",
+          "away": "Sunderland"
+        },
+        {
+          "id": "pl-86693",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Fulham FC",
+          "away": "Brighton & Hove Albion"
+        },
+        {
+          "id": "pl-86695",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Ipswich Town",
+          "away": "Brentford F.C."
+        },
+        {
+          "id": "pl-86698",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Tottenham Hotspur FC",
+          "away": "AFC Bournemouth"
+        },
+        {
+          "id": "pl-86694",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Hull City",
+          "away": "FC Liverpool"
+        },
+        {
+          "id": "pl-86697",
+          "competition": "pl",
+          "date": "2026-12-26",
+          "home": "Newcastle United FC",
+          "away": "Manchester City"
+        }
+      ],
       "sourceError": null,
       "finals": 160
     },
