@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-27T15:31:14.875Z",
+  "checkedAt": "2026-12-27T19:58:25.254Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -112,45 +112,9 @@
     {
       "competition": "gbl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "gbl-C7DF534A",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΜΑΡΟΥΣΙ",
-          "away": "ΚΟΛΟΣΣΟΣ H HOTELS COLLECTION"
-        },
-        {
-          "id": "gbl-154D801B",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΚΑΡΔΙΤΣΑ ΙΑΠΩΝΙΚΗ",
-          "away": "ΔΟΞΑ ΛΕΥΚΑΔΑΣ ELABET"
-        },
-        {
-          "id": "gbl-470628F8",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΗΡΑΚΛΗΣ",
-          "away": "VIKOS ΦALCONS"
-        },
-        {
-          "id": "gbl-5E50B000",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΠΑΟΚ",
-          "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ AKTOR"
-        },
-        {
-          "id": "gbl-F50CD328",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΠΡΟΜΗΘΕΑΣ ΠΑΤΡΑΣ ΒΙΚΟΣ COLA",
-          "away": "ΑΕΚ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 79
+      "finals": 84
     },
     {
       "competition": "greece-basket",
@@ -532,20 +496,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86690",
-          "competition": "pl",
-          "date": "2026-12-27",
-          "home": "Coventry City",
-          "away": "Chelsea FC"
-        },
-        {
-          "id": "pl-86696",
-          "competition": "pl",
-          "date": "2026-12-27",
-          "home": "Manchester United FC",
-          "away": "Nottingham Forest"
-        },
-        {
           "id": "pl-86691",
           "competition": "pl",
           "date": "2026-12-27",
@@ -554,7 +504,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 167
+      "finals": 169
     },
     {
       "competition": "seriea",
