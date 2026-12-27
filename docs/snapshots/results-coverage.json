@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-27T08:22:38.911Z",
+  "checkedAt": "2026-12-27T15:31:14.875Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -114,20 +114,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "gbl-F85A1AE2",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΟΛΥΜΠΙΑΚΟΣ",
-          "away": "ΜΥΚΟΝΟΣ Betsson BC"
-        },
-        {
-          "id": "gbl-65A8A3B3",
-          "competition": "gbl",
-          "date": "2026-12-27",
-          "home": "ΠΕΡΙΣΤΕΡΙ Betsson",
-          "away": "ΑΡΗΣ"
-        },
-        {
           "id": "gbl-C7DF534A",
           "competition": "gbl",
           "date": "2026-12-27",
@@ -164,7 +150,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 77
+      "finals": 79
     },
     {
       "competition": "greece-basket",
