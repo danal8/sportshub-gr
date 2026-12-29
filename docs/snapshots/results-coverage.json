@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-28T22:19:12.002Z",
+  "checkedAt": "2026-12-29T04:17:29.309Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -574,20 +574,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910207",
-          "competition": "nba",
-          "date": "2026-12-29",
-          "home": "Toronto Raptors",
-          "away": "New Orleans Pelicans"
-        },
-        {
-          "id": "nba-401910208",
-          "competition": "nba",
-          "date": "2026-12-29",
-          "home": "Boston Celtics",
-          "away": "Cleveland Cavaliers"
-        },
-        {
           "id": "nba-401910209",
           "competition": "nba",
           "date": "2026-12-29",
@@ -603,7 +589,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 478
+      "finals": 480
     },
     {
       "competition": "pl",
