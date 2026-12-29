@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-29T12:49:54.525Z",
+  "checkedAt": "2026-12-29T20:31:33.764Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -55,17 +55,10 @@
           "date": "2026-12-29",
           "home": "Hapoel IBI Tel Aviv",
           "away": "Maccabi Rapyd Tel Aviv"
-        },
-        {
-          "id": "E-193",
-          "competition": "el",
-          "date": "2026-12-29",
-          "home": "Fenerbahce Tarfin Istanbul",
-          "away": "Panathinaikos AKTOR Athens"
         }
       ],
       "sourceError": null,
-      "finals": 190
+      "finals": 191
     },
     {
       "competition": "elite",
@@ -119,24 +112,10 @@
           "date": "2026-12-29",
           "home": "Cosea JL Bourg-en-Bresse",
           "away": "NINERS Chemnitz"
-        },
-        {
-          "id": "U-187",
-          "competition": "eurocup",
-          "date": "2026-12-29",
-          "home": "Buducnost VOLI Podgorica",
-          "away": "Dolomiti Energia Trento"
-        },
-        {
-          "id": "U-183",
-          "competition": "eurocup",
-          "date": "2026-12-29",
-          "home": "Turk Telekom Ankara",
-          "away": "London Lions"
         }
       ],
       "sourceError": null,
-      "finals": 176
+      "finals": 178
     },
     {
       "competition": "europa",
@@ -714,24 +693,10 @@
           "date": "2026-12-29",
           "home": "Α.Ο.Π. Κηφισιάς",
           "away": "Α.Ο.Φλοίσβος Members Paron"
-        },
-        {
-          "id": "volley-m-10-58",
-          "competition": "volley-m",
-          "date": "2026-12-29",
-          "home": "Α.Σ.Άρης",
-          "away": "Ν.Ο.Π.Ε.Ρεθύμνου"
-        },
-        {
-          "id": "volley-m-10-59",
-          "competition": "volley-m",
-          "date": "2026-12-29",
-          "home": "Α.Ο.Ν.Σ. Μίλων",
-          "away": "Π.Α.Ο.Κ."
         }
       ],
       "sourceError": null,
-      "finals": 54
+      "finals": 56
     },
     {
       "competition": "volley-w",
