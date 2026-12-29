@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-29T04:17:29.309Z",
+  "checkedAt": "2026-12-29T12:49:54.525Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -572,24 +572,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910209",
-          "competition": "nba",
-          "date": "2026-12-29",
-          "home": "Phoenix Suns",
-          "away": "Golden State Warriors"
-        },
-        {
-          "id": "nba-401910210",
-          "competition": "nba",
-          "date": "2026-12-29",
-          "home": "Denver Nuggets",
-          "away": "Minnesota Timberwolves"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 480
+      "finals": 482
     },
     {
       "competition": "pl",
