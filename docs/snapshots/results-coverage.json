@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-30T01:32:29.867Z",
+  "checkedAt": "2026-12-30T08:34:24.456Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -572,73 +572,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910211",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Atlanta Hawks",
-          "away": "Chicago Bulls"
-        },
-        {
-          "id": "nba-401910212",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Charlotte Hornets",
-          "away": "Orlando Magic"
-        },
-        {
-          "id": "nba-401910213",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Indiana Pacers",
-          "away": "LA Clippers"
-        },
-        {
-          "id": "nba-401910216",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Oklahoma City Thunder",
-          "away": "Milwaukee Bucks"
-        },
-        {
-          "id": "nba-401910214",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Dallas Mavericks",
-          "away": "Miami Heat"
-        },
-        {
-          "id": "nba-401910215",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Memphis Grizzlies",
-          "away": "San Antonio Spurs"
-        },
-        {
-          "id": "nba-401910217",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Portland Trail Blazers",
-          "away": "Brooklyn Nets"
-        },
-        {
-          "id": "nba-401910218",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Sacramento Kings",
-          "away": "Philadelphia 76ers"
-        },
-        {
-          "id": "nba-401910219",
-          "competition": "nba",
-          "date": "2026-12-30",
-          "home": "Los Angeles Lakers",
-          "away": "Houston Rockets"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 482
+      "finals": 491
     },
     {
       "competition": "pl",
