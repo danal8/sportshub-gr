@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-31T17:58:53.658Z",
+  "checkedAt": "2026-12-31T23:25:07.935Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -481,48 +481,56 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910226",
-          "competition": "nba",
-          "date": "2026-12-31",
-          "home": "Charlotte Hornets",
-          "away": "San Antonio Spurs"
-        },
-        {
-          "id": "nba-401910227",
-          "competition": "nba",
-          "date": "2026-12-31",
-          "home": "Atlanta Hawks",
-          "away": "Milwaukee Bucks"
-        },
-        {
-          "id": "nba-401910228",
-          "competition": "nba",
-          "date": "2026-12-31",
-          "home": "Cleveland Cavaliers",
-          "away": "LA Clippers"
-        },
-        {
-          "id": "nba-401910229",
-          "competition": "nba",
-          "date": "2026-12-31",
-          "home": "Indiana Pacers",
-          "away": "Orlando Magic"
-        },
-        {
           "id": "nba-401910230",
           "competition": "nba",
           "date": "2026-12-31",
           "home": "Minnesota Timberwolves",
           "away": "Denver Nuggets"
+        },
+        {
+          "id": "nba-401910231",
+          "competition": "nba",
+          "date": "2027-01-01",
+          "home": "Sacramento Kings",
+          "away": "Brooklyn Nets"
+        },
+        {
+          "id": "nba-401910233",
+          "competition": "nba",
+          "date": "2027-01-01",
+          "home": "Oklahoma City Thunder",
+          "away": "Miami Heat"
+        },
+        {
+          "id": "nba-401910232",
+          "competition": "nba",
+          "date": "2027-01-01",
+          "home": "New Orleans Pelicans",
+          "away": "Los Angeles Lakers"
+        },
+        {
+          "id": "nba-401910234",
+          "competition": "nba",
+          "date": "2027-01-01",
+          "home": "Phoenix Suns",
+          "away": "New York Knicks"
         }
       ],
       "sourceError": null,
-      "finals": 497
+      "finals": 501
     },
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [],
+      "awaitingResults": [
+        {
+          "id": "pl-86714",
+          "competition": "pl",
+          "date": "2027-01-01",
+          "home": "Leeds United",
+          "away": "Everton FC"
+        }
+      ],
       "sourceError": null,
       "finals": 180
     },
