@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2026-12-30T22:24:56.429Z",
+  "checkedAt": "2026-12-31T02:55:26.055Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -481,13 +481,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910220",
-          "competition": "nba",
-          "date": "2026-12-31",
-          "home": "Detroit Pistons",
-          "away": "New Orleans Pelicans"
-        },
-        {
           "id": "nba-401910221",
           "competition": "nba",
           "date": "2026-12-31",
@@ -559,7 +552,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 491
+      "finals": 492
     },
     {
       "competition": "pl",
@@ -670,17 +663,9 @@
     {
       "competition": "volley-m",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "volley-m-10-57",
-          "competition": "volley-m",
-          "date": "2026-12-30",
-          "home": "Α.Ο.Καλαμάτα Affidea V.C",
-          "away": "Ολυμπιακός Σ.Φ.Π. ΟΝΕΧ"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 59
+      "finals": 60
     },
     {
       "competition": "volley-w",
