@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2027-01-01T03:56:04.812Z",
+  "checkedAt": "2027-01-01T12:17:40.752Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -479,17 +479,9 @@
     {
       "competition": "nba",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "nba-401910234",
-          "competition": "nba",
-          "date": "2027-01-01",
-          "home": "Phoenix Suns",
-          "away": "New York Knicks"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 505
+      "finals": 506
     },
     {
       "competition": "pl",
