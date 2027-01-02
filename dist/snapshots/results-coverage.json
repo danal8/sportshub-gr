@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2027-01-02T07:46:58.548Z",
+  "checkedAt": "2027-01-02T14:53:06.418Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -566,13 +566,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "pl-86712",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "Brighton & Hove Albion",
-          "away": "Manchester United FC"
-        },
-        {
           "id": "pl-86710",
           "competition": "pl",
           "date": "2027-01-02",
@@ -616,7 +609,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 181
+      "finals": 182
     },
     {
       "competition": "seriea",
@@ -707,13 +700,6 @@
           "away": "Frosinone Calcio"
         },
         {
-          "id": "seriea-2027-01-03-Cagliari Calcio-Genoa CFC-164",
-          "competition": "seriea",
-          "date": "2027-01-02",
-          "home": "Cagliari Calcio",
-          "away": "Genoa CFC"
-        },
-        {
           "id": "seriea-2027-01-03-Torino FC-Venezia FC-165",
           "competition": "seriea",
           "date": "2027-01-02",
@@ -736,7 +722,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 149
+      "finals": 150
     },
     {
       "competition": "sl",
