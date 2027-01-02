@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2027-01-02T14:53:06.418Z",
+  "checkedAt": "2027-01-02T19:50:12.344Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -430,36 +430,15 @@
           "away": "Levante UD"
         },
         {
-          "id": "laliga-2027-01-03-Real Sociedad de Fútbol-CA Osasuna-171",
-          "competition": "laliga",
-          "date": "2027-01-02",
-          "home": "Real Sociedad de Fútbol",
-          "away": "CA Osasuna"
-        },
-        {
-          "id": "laliga-2027-01-03-Levante UD-Valencia CF-172",
-          "competition": "laliga",
-          "date": "2027-01-02",
-          "home": "Levante UD",
-          "away": "Valencia CF"
-        },
-        {
           "id": "laliga-2027-01-03-RCD Espanyol de Barcelona-FC Barcelona-177",
           "competition": "laliga",
           "date": "2027-01-02",
           "home": "RCD Espanyol de Barcelona",
           "away": "FC Barcelona"
-        },
-        {
-          "id": "laliga-2027-01-03-Rayo Vallecano de Madrid-Club Atlético de Madrid-179",
-          "competition": "laliga",
-          "date": "2027-01-02",
-          "home": "Rayo Vallecano de Madrid",
-          "away": "Club Atlético de Madrid"
         }
       ],
       "sourceError": null,
-      "finals": 135
+      "finals": 138
     },
     {
       "competition": "ligue1",
@@ -501,13 +480,6 @@
           "away": "Paris Saint-Germain FC"
         },
         {
-          "id": "ligue1-2027-01-02-Stade Brestois 29-Olympique de Marseille-127",
-          "competition": "ligue1",
-          "date": "2027-01-02",
-          "home": "Stade Brestois 29",
-          "away": "Olympique de Marseille"
-        },
-        {
           "id": "ligue1-2027-01-02-ES Troyes AC-Stade Rennais FC 1901-128",
           "competition": "ligue1",
           "date": "2027-01-02",
@@ -537,7 +509,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 121
+      "finals": 122
     },
     {
       "competition": "nations",
@@ -564,52 +536,9 @@
     {
       "competition": "pl",
       "unmatchedResults": [],
-      "awaitingResults": [
-        {
-          "id": "pl-86710",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "FC Arsenal",
-          "away": "Ipswich Town"
-        },
-        {
-          "id": "pl-86711",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "Brentford F.C.",
-          "away": "Crystal Palace FC"
-        },
-        {
-          "id": "pl-86715",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "FC Liverpool",
-          "away": "Coventry City"
-        },
-        {
-          "id": "pl-86717",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "Nottingham Forest",
-          "away": "Fulham FC"
-        },
-        {
-          "id": "pl-86718",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "Sunderland",
-          "away": "Hull City"
-        },
-        {
-          "id": "pl-86709",
-          "competition": "pl",
-          "date": "2027-01-02",
-          "home": "AFC Bournemouth",
-          "away": "Aston Villa"
-        }
-      ],
+      "awaitingResults": [],
       "sourceError": null,
-      "finals": 182
+      "finals": 188
     },
     {
       "competition": "seriea",
@@ -693,36 +622,15 @@
           "away": "US Lecce"
         },
         {
-          "id": "seriea-2027-01-03-AS Roma-Frosinone Calcio-162",
-          "competition": "seriea",
-          "date": "2027-01-02",
-          "home": "AS Roma",
-          "away": "Frosinone Calcio"
-        },
-        {
-          "id": "seriea-2027-01-03-Torino FC-Venezia FC-165",
-          "competition": "seriea",
-          "date": "2027-01-02",
-          "home": "Torino FC",
-          "away": "Venezia FC"
-        },
-        {
           "id": "seriea-2027-01-03-AC Monza-AC Milan-166",
           "competition": "seriea",
           "date": "2027-01-02",
           "home": "AC Monza",
           "away": "AC Milan"
-        },
-        {
-          "id": "seriea-2027-01-03-ACF Fiorentina-SS Lazio-169",
-          "competition": "seriea",
-          "date": "2027-01-02",
-          "home": "ACF Fiorentina",
-          "away": "SS Lazio"
         }
       ],
       "sourceError": null,
-      "finals": 150
+      "finals": 153
     },
     {
       "competition": "sl",

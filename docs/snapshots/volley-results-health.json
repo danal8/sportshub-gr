@@ -1,1 +1,1 @@
-{"checkedAt":"2027-01-02T14:52:51.134Z","results":132,"errors":[]}
+{"checkedAt":"2027-01-02T19:49:29.437Z","results":132,"errors":[{"competition":"volley-m","error":"results: The operation was aborted due to timeout"},{"competition":"volley-m","error":"https://www.volleyleague.gr/: The operation was aborted due to timeout"},{"competition":"volley-m","error":"https://www.volleyleague.gr/index.php: HTTP 502"},{"competition":"volley-m","error":"https://www.volleyleague.gr/index.php/news/all-news: HTTP 502"}]}
