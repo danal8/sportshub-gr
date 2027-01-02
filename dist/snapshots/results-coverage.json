@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "checkedAt": "2027-01-02T01:12:39.032Z",
+  "checkedAt": "2027-01-02T07:46:58.548Z",
   "note": "Awaiting results includes scheduled, postponed and unsupported fixtures; it never asserts that a match has finished.",
   "competitions": [
     {
@@ -551,41 +551,6 @@
       "unmatchedResults": [],
       "awaitingResults": [
         {
-          "id": "nba-401910237",
-          "competition": "nba",
-          "date": "2027-01-02",
-          "home": "Toronto Raptors",
-          "away": "LA Clippers"
-        },
-        {
-          "id": "nba-401910236",
-          "competition": "nba",
-          "date": "2027-01-02",
-          "home": "Detroit Pistons",
-          "away": "Orlando Magic"
-        },
-        {
-          "id": "nba-401910238",
-          "competition": "nba",
-          "date": "2027-01-02",
-          "home": "Milwaukee Bucks",
-          "away": "Philadelphia 76ers"
-        },
-        {
-          "id": "nba-401910239",
-          "competition": "nba",
-          "date": "2027-01-02",
-          "home": "Houston Rockets",
-          "away": "Dallas Mavericks"
-        },
-        {
-          "id": "nba-401910240",
-          "competition": "nba",
-          "date": "2027-01-02",
-          "home": "Utah Jazz",
-          "away": "Boston Celtics"
-        },
-        {
           "id": "nba-401910241",
           "competition": "nba",
           "date": "2027-01-02",
@@ -594,7 +559,7 @@
         }
       ],
       "sourceError": null,
-      "finals": 507
+      "finals": 512
     },
     {
       "competition": "pl",
